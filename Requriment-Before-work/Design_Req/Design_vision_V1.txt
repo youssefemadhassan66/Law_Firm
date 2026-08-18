@@ -1,0 +1,44 @@
+Combine the strongest ideas from the references without copying them:
+Large editorial hero section
+Strong navy/copper brand presentation
+Elegant serif headings with clean sans-serif body text
+Practice-area grid
+Firm statistics and credentials
+Lawyers/team profiles
+News and legal insights
+Strong contact section
+Subtle transitions and animations
+Generous spacing and professional photography
+The supplied logo gives us this approximate palette:
+Copper:      #C37B47
+Navy:        #293072
+Dark copper: #9F6E3D
+Deep navy:   #1C2354
+Warm white:  #F7F4EF
+The PDF contains three useful logo arrangements:
+Horizontal logo for the desktop header
+Stacked logo for the footer and formal presentations
+Icon-only logo for mobile, favicon and social sharing
+The PDF was exported from Adobe Illustrator, so it is likely vector artwork. An SVG export would be ideal for the website because it stays perfectly sharp at every size. We can produce an optimized web version later.
+What we should build
+mmp-law-theme/
+├── Custom header and mobile menu
+├── Homepage templates
+├── About template
+├── Practice-area templates
+├── Team templates
+├── Blog/news templates
+├── Contact template
+├── Responsive styling
+└── Lightweight JavaScript animations
+
+mmp-law-core/
+├── Practice Areas content type
+├── Lawyers content type
+├── Firm settings
+└── Secure structured fields
+The client can still edit posts, lawyers, practice areas and photographs through WordPress. They will not need to touch the design code.
+Keep Twenty Twenty-Five installed as an emergency fallback, but don’t install Avada, Elementor, Kava or random law-firm themes. If you approve this direction, the next step is to create the custom base theme and add the supplied logo assets.
+
+
+offer 30 days window return if you wish to return  

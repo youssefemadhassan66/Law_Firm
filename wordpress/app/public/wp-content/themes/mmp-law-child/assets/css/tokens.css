@@ -1,0 +1,55 @@
+:root {
+	/* Source colors are retained as fallbacks for older tooling. */
+	--mmp-color-navy: #293072;
+	--mmp-color-navy: oklch(34% 0.108 274);
+	--mmp-color-navy-deep: #1c2354;
+	--mmp-color-navy-deep: oklch(26% 0.087 274);
+	--mmp-color-copper: #c37b47;
+	--mmp-color-copper: oklch(64% 0.112 55);
+	--mmp-color-copper-dark: #9f6e3d;
+	--mmp-color-copper-dark: oklch(56% 0.09 58);
+	--mmp-color-copper-ink: #754729;
+	--mmp-color-copper-ink: oklch(43% 0.082 55);
+	--mmp-color-ivory: #f7f4ef;
+	--mmp-color-ivory: oklch(97% 0.008 75);
+	--mmp-color-paper: #fcfaf6;
+	--mmp-color-paper: oklch(98.5% 0.006 75);
+	--mmp-color-ink: #20264f;
+	--mmp-color-ink: oklch(30% 0.071 274);
+	--mmp-color-ink-soft: #555970;
+	--mmp-color-ink-soft: oklch(46% 0.035 274);
+	--mmp-color-line: #e4ded5;
+	--mmp-color-line: oklch(89% 0.015 75);
+	--mmp-color-light-text: #f6f4f2;
+	--mmp-color-light-text: oklch(96.5% 0.006 274);
+	--mmp-color-focus: #c37b47;
+	--mmp-color-focus: oklch(64% 0.112 55);
+
+	--mmp-font-display: Georgia, "Times New Roman", serif;
+	--mmp-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+	--mmp-text-xs: 0.75rem;
+	--mmp-text-sm: 0.875rem;
+	--mmp-text-body: 1rem;
+	--mmp-text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+	--mmp-text-h3: clamp(1.5rem, 2.4vw, 2.125rem);
+	--mmp-text-h2: clamp(2rem, 4vw, 3.5rem);
+	--mmp-text-h1: clamp(2.75rem, 6vw, 5.5rem);
+
+	--mmp-space-2xs: 0.25rem;
+	--mmp-space-xs: 0.5rem;
+	--mmp-space-sm: 0.75rem;
+	--mmp-space-md: 1rem;
+	--mmp-space-lg: 1.5rem;
+	--mmp-space-xl: 2rem;
+	--mmp-space-2xl: 3rem;
+	--mmp-space-3xl: clamp(4rem, 8vw, 7rem);
+	--mmp-space-section: clamp(5rem, 10vw, 9rem);
+
+	--mmp-content-max: 77.5rem;
+	--mmp-prose-max: 70ch;
+	--mmp-gutter: clamp(1.25rem, 4vw, 3rem);
+	--mmp-line: 1px solid var(--mmp-color-line);
+	--mmp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--mmp-transition-fast: 180ms var(--mmp-ease-out);
+	--mmp-z-header: 20;
+}

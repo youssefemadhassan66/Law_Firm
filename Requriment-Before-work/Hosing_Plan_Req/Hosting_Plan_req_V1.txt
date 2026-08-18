@@ -1,0 +1,13 @@
+Ask for a screenshot of Name.com → My Products, hiding passwords and payment information.
+We need to know:
+Exact hosting product and plan
+Whether it is Managed WordPress or Web Hosting
+Whether cPanel is available
+Current PHP version
+Current MySQL or MariaDB version
+Whether free SSL is enabled
+Backup frequency and retention
+Available storage
+Whether staging is supported
+Email provider and existing DNS records
+WordPress currently recommends PHP 8.3+, MariaDB 10.11+ or MySQL 8.0+, and HTTPS. We should ask Name.com to confirm the client’s exact server versions. Official WordPress requirements

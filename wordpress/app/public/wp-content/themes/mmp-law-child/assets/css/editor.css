@@ -1,0 +1,29 @@
+.editor-styles-wrapper {
+	background: var(--mmp-color-paper);
+	color: var(--mmp-color-ink);
+	font-family: var(--mmp-font-body);
+	font-size: var(--mmp-text-body);
+	line-height: 1.65;
+	padding-inline: var(--mmp-gutter);
+}
+
+.editor-styles-wrapper :where(h1, h2, h3, h4, h5, h6) {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-weight: 400;
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: var(--mmp-prose-max);
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: var(--mmp-content-max);
+}
+
+.editor-styles-wrapper a {
+	color: var(--mmp-color-navy);
+	text-decoration-color: var(--mmp-color-copper);
+}

@@ -1,0 +1,159 @@
+.site-branding {
+	max-width: 22rem;
+}
+
+.main-title {
+	font-size: clamp(1.25rem, 2vw, 1.75rem);
+	letter-spacing: -0.02em;
+}
+
+.main-title a,
+.main-title a:hover {
+	color: var(--mmp-color-navy-deep);
+}
+
+.site-description {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.main-navigation,
+.main-navigation ul ul,
+.mobile-menu-control-wrapper .menu-toggle,
+.mobile-menu-control-wrapper .menu-toggle:hover,
+.mobile-menu-control-wrapper .menu-toggle:focus,
+.has-inline-mobile-toggle #site-navigation.toggled {
+	background: var(--mmp-color-paper);
+}
+
+.main-navigation .main-nav ul li a,
+.main-navigation .menu-toggle,
+.main-navigation .menu-bar-items {
+	color: var(--mmp-color-navy-deep);
+	font-size: var(--mmp-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.045em;
+}
+
+.main-navigation .main-nav ul li a {
+	min-height: 3rem;
+	padding-inline: var(--mmp-space-md);
+}
+
+.main-navigation .main-nav ul li[class*="current-menu-"] > a,
+.main-navigation .main-nav ul li:not([class*="current-menu-"]):hover > a,
+.main-navigation .main-nav ul li:not([class*="current-menu-"]):focus > a {
+	background: transparent;
+	color: var(--mmp-color-copper-ink);
+}
+
+.menu-toggle {
+	min-height: 2.75rem;
+	min-width: 2.75rem;
+}
+
+.entry-title {
+	margin-block-end: var(--mmp-space-lg);
+	max-width: 16ch;
+}
+
+.entry-title a {
+	color: var(--mmp-color-navy-deep);
+}
+
+.entry-meta {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+}
+
+.post + .post,
+.search article + article,
+.archive article + article {
+	border-block-start: var(--mmp-line);
+	margin-block-start: var(--mmp-space-3xl);
+	padding-block-start: var(--mmp-space-3xl);
+}
+
+button,
+html input[type="button"],
+input[type="reset"],
+input[type="submit"],
+a.button,
+a.wp-block-button__link:not(.has-background) {
+	background: var(--mmp-color-navy-deep);
+	border: 1px solid var(--mmp-color-navy-deep);
+	border-radius: 0;
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-sm);
+	font-weight: 700;
+	letter-spacing: 0.045em;
+	min-height: 2.75rem;
+	padding: 0.75rem 1.25rem;
+	transition: background-color var(--mmp-transition-fast), border-color var(--mmp-transition-fast), color var(--mmp-transition-fast);
+}
+
+button:hover,
+html input[type="button"]:hover,
+input[type="reset"]:hover,
+input[type="submit"]:hover,
+a.button:hover,
+a.wp-block-button__link:not(.has-background):hover {
+	background: var(--mmp-color-copper-ink);
+	border-color: var(--mmp-color-copper-ink);
+	color: var(--mmp-color-light-text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+	background: var(--mmp-color-paper);
+	border: var(--mmp-line);
+	border-radius: 0;
+	color: var(--mmp-color-ink);
+	font-size: 1rem;
+	min-height: 2.75rem;
+	padding: 0.75rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	background: var(--mmp-color-paper);
+	border-color: var(--mmp-color-copper-ink);
+	color: var(--mmp-color-ink);
+}
+
+.paging-navigation {
+	border-block-start: var(--mmp-line);
+	margin-block-start: var(--mmp-space-3xl);
+	padding-block-start: var(--mmp-space-xl);
+}
+
+@media (max-width: 48rem) {
+	.main-navigation.toggled .main-nav {
+		border-block-start: var(--mmp-line);
+		margin-block-start: var(--mmp-space-md);
+		padding-block: var(--mmp-space-sm);
+	}
+
+	.main-navigation .main-nav ul li a {
+		padding-inline: var(--mmp-gutter);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

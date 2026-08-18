@@ -1,0 +1,88 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "navy", "name": "Navy", "color": "#293072" },
+				{ "slug": "navy-deep", "name": "Deep navy", "color": "#1c2354" },
+				{ "slug": "copper", "name": "Copper", "color": "#c37b47" },
+				{ "slug": "copper-dark", "name": "Copper dark", "color": "#9f6e3d" },
+				{ "slug": "copper-ink", "name": "Copper (text safe)", "color": "#754729" },
+				{ "slug": "ivory", "name": "Warm ivory", "color": "#f7f4ef" },
+				{ "slug": "paper", "name": "Paper", "color": "#fcfaf6" },
+				{ "slug": "ink", "name": "Ink", "color": "#20264f" },
+				{ "slug": "ink-soft", "name": "Ink soft", "color": "#555970" },
+				{ "slug": "light-text", "name": "Light text", "color": "#f6f4f2" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Display",
+					"fontFamily": "var(--mmp-font-display, Georgia, \"Times New Roman\", serif)"
+				},
+				{
+					"slug": "body",
+					"name": "Body",
+					"fontFamily": "var(--mmp-font-body, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif)"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "Micro", "size": "0.75rem" },
+				{ "slug": "small", "name": "Small", "size": "0.875rem" },
+				{ "slug": "medium", "name": "Body", "size": "1rem" },
+				{
+					"slug": "large",
+					"name": "Lead",
+					"size": "1.375rem",
+					"fluid": { "min": "1.125rem", "max": "1.375rem" }
+				},
+				{
+					"slug": "x-large",
+					"name": "Heading 3",
+					"size": "2.125rem",
+					"fluid": { "min": "1.5rem", "max": "2.125rem" }
+				},
+				{
+					"slug": "xx-large",
+					"name": "Heading 2",
+					"size": "3.5rem",
+					"fluid": { "min": "2rem", "max": "3.5rem" }
+				},
+				{
+					"slug": "display",
+					"name": "Display",
+					"size": "5.5rem",
+					"fluid": { "min": "2.75rem", "max": "5.5rem" }
+				}
+			]
+		},
+		"spacing": {
+			"customSpacingSize": false,
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "20", "name": "1 - Fine", "size": "0.5rem" },
+				{ "slug": "30", "name": "2 - Tight", "size": "1rem" },
+				{ "slug": "40", "name": "3 - Default", "size": "1.5rem" },
+				{ "slug": "50", "name": "4 - Loose", "size": "2rem" },
+				{ "slug": "60", "name": "5 - Block", "size": "3rem" },
+				{ "slug": "70", "name": "6 - Section", "size": "clamp(4rem, 8vw, 7rem)" },
+				{ "slug": "80", "name": "7 - Section wide", "size": "clamp(5rem, 10vw, 9rem)" }
+			]
+		},
+		"layout": {
+			"contentSize": "70ch",
+			"wideSize": "77.5rem"
+		}
+	}
+}

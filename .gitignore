@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# WordPress core - installed by LocalWP, never our code
+# ---------------------------------------------------------------------------
+wordpress/app/public/wp-admin/
+wordpress/app/public/wp-includes/
+wordpress/app/public/wp-*.php
+wordpress/app/public/index.php
+wordpress/app/public/xmlrpc.php
+wordpress/app/public/license.txt
+wordpress/app/public/readme.html
+wordpress/app/public/.htaccess
+wordpress/app/public/local-xdebuginfo.php
+
+# SECRETS - database credentials and auth salts. Never commit.
+wp-config.php
+wp-config.php.*
+*.sql
+*.sql.gz
+
+# LocalWP runtime
+wordpress/conf/
+wordpress/logs/
+
+# Third-party themes and plugins - reinstallable, not ours
+wordpress/app/public/wp-content/themes/generatepress/
+wordpress/app/public/wp-content/themes/twenty*/
+wordpress/app/public/wp-content/themes/index.php
+wordpress/app/public/wp-content/plugins/index.php
+wordpress/app/public/wp-content/index.php
+
+# Runtime output
+wordpress/app/public/wp-content/uploads/
+wordpress/app/public/wp-content/upgrade/
+wordpress/app/public/wp-content/cache/
+wordpress/app/public/wp-content/debug.log
+
+# Tooling noise
+.claude-flow/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+tmp/
+wordpress/app/.envrc

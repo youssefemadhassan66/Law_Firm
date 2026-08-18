@@ -1,0 +1,32 @@
+What the client needs to provide
+Before development, ask for:
+Business and content
+Final business name
+Logo in SVG or high-resolution PNG
+Brand colors and preferred fonts
+Home-page text
+About text
+Practice areas and descriptions
+Lawyer names, titles, biographies and photographs
+Office addresses
+Telephone numbers and email addresses
+Social-media links
+Initial blog posts
+Required languages, such as English and Arabic
+Privacy policy and legal disclaimer
+Avoid copying Shahid Law Firm’s text, photographs, logo or exact design. It can be a visual reference, but your client needs original branding and content.
+Features
+Confirm whether the client wants:
+Contact form
+Appointment/consultation request
+WhatsApp button
+Newsletter subscription
+Team profiles
+Practice-area pages
+Blog categories and search
+Arabic/English switching
+Google Maps
+Google Analytics
+Google Search Console
+Downloadable documents
+Multiple staff accounts

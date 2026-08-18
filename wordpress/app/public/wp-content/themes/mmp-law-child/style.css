@@ -1,0 +1,30 @@
+/*
+Theme Name: MMP Law Child
+Description: Child theme of GeneratePress carrying the Mohamed Mahmoud & Partners design system. Visual design lives in assets/css as version-controlled CSS. Customizer values are not used for the design system.
+Author: Youssef Emad
+Version: 0.1.0
+Template: generatepress
+Requires at least: 6.5
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mmp-law-child
+Tags: child-theme
+*/
+
+/* ==========================================================================
+   This file is intentionally header-only.
+
+   WordPress requires style.css to exist and to declare "Template:
+   generatepress" - that header is what makes this a child theme. The actual
+   design system is split across assets/css/ and enqueued from functions.php:
+
+     assets/css/tokens.css      design tokens (colour, type, space, motion)
+     assets/css/base.css        element defaults, GeneratePress var bridge
+     assets/css/layout.css      header, containers, content regions
+     assets/css/components.css  branding, navigation, mobile menu
+     assets/css/editor.css      block editor only, loaded via add_editor_style
+
+   Do not add rules here. Add them to the matching file above, or create a
+   new file and enqueue it in functions.php with the correct dependency.
+   ========================================================================== */
