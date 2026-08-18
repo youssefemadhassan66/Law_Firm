@@ -61,6 +61,12 @@ function mmp_child_style_manifest(): array {
 			'file'   => 'assets/css/components.css',
 			'deps'   => array( 'mmp-layout' ),
 		),
+		array(
+			'handle'    => 'mmp-home',
+			'file'      => 'assets/css/home.css',
+			'deps'      => array( 'mmp-components' ),
+			'condition' => 'is_front_page',
+		),
 	);
 }
 
@@ -81,6 +87,12 @@ function mmp_child_enqueue_styles(): void {
 	$dir_uri  = get_stylesheet_directory_uri();
 
 	foreach ( mmp_child_style_manifest() as $style ) {
+		// Page-specific stylesheets declare a conditional tag; skip when it
+		// does not apply so the front-page CSS is not shipped site-wide.
+		if ( isset( $style['condition'] ) && ! call_user_func( $style['condition'] ) ) {
+			continue;
+		}
+
 		$path = $dir_path . '/' . $style['file'];
 
 		if ( ! file_exists( $path ) ) {

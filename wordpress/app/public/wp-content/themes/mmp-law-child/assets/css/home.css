@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Front page.
+
+   Loaded only on the front page (see mmp_child_style_manifest()).
+   Logical properties only - no left/right/top/bottom.
+   ========================================================================== */
+
+.mmp-home {
+	display: block;
+}
+
+/* Shared -------------------------------------------------------------- */
+
+.mmp-eyebrow {
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-lg);
+	text-transform: uppercase;
+}
+
+/* Hero ---------------------------------------------------------------- */
+
+.mmp-hero {
+	background: var(--mmp-color-navy-deep);
+	color: var(--mmp-color-light-text);
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-hero__inner {
+	align-items: center;
+	display: grid;
+	gap: var(--mmp-space-3xl);
+	margin-inline: auto;
+	max-width: var(--mmp-content-max);
+	padding-block: var(--mmp-space-section);
+	padding-inline: var(--mmp-gutter);
+}
+
+@media (min-width: 60rem) {
+
+	.mmp-hero__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		padding-block-end: 0;
+	}
+}
+
+.mmp-hero__heading {
+	color: inherit;
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h1);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.04;
+	margin-block: 0;
+	text-wrap: balance;
+}
+
+.mmp-hero__rule {
+	background: var(--mmp-color-copper);
+	block-size: 2px;
+	inline-size: 6.5rem;
+	margin-block: var(--mmp-space-xl);
+}
+
+.mmp-hero__lede {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-lead);
+	margin-block: 0;
+	max-inline-size: 26ch;
+	opacity: 0.88;
+}
+
+.mmp-hero__media {
+	position: relative;
+}
+
+.mmp-hero__arches {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: 15rem;
+	inset-block-start: 2rem;
+	inset-inline-start: -3.5rem;
+	opacity: 0.85;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}
+
+@media (max-width: 59.999rem) {
+
+	.mmp-hero__arches {
+		display: none;
+	}
+}
+
+.mmp-hero__image {
+	aspect-ratio: 4 / 3;
+	block-size: auto;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	position: relative;
+	z-index: 2;
+}
+
+.mmp-hero__image--placeholder {
+	background:
+		linear-gradient(
+			135deg,
+			color-mix(in oklch, var(--mmp-color-copper) 22%, var(--mmp-color-navy-deep)),
+			var(--mmp-color-navy)
+		);
+	border: 1px solid color-mix(in oklch, var(--mmp-color-copper) 35%, transparent);
+}
+
+/* Firm and practice areas --------------------------------------------- */
+
+.mmp-firm {
+	background: var(--mmp-color-ivory);
+}
+
+.mmp-firm__inner {
+	display: grid;
+	gap: var(--mmp-space-3xl);
+	margin-inline: auto;
+	max-width: var(--mmp-content-max);
+	padding-block: var(--mmp-space-section);
+	padding-inline: var(--mmp-gutter);
+}
+
+@media (min-width: 60rem) {
+
+	.mmp-firm__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	}
+}
+
+.mmp-firm__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.22;
+	margin-block: 0;
+	text-wrap: balance;
+}
+
+.mmp-firm__rule {
+	background: var(--mmp-color-copper);
+	block-size: 1px;
+	inline-size: 100%;
+	margin-block: var(--mmp-space-xl);
+	max-inline-size: 28rem;
+}
+
+.mmp-firm__body {
+	color: var(--mmp-color-ink-soft);
+	margin-block: 0;
+	max-inline-size: 46ch;
+}
+
+/*
+ * Editorial numbered list, deliberately not a grid of identical cards.
+ * Hairline dividers between rows, none after the last.
+ */
+.mmp-practices {
+	list-style: none;
+	margin-block: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-practice {
+	border-block-end: var(--mmp-line);
+	display: grid;
+	gap: var(--mmp-space-lg);
+	grid-template-columns: auto minmax(0, 1fr);
+	padding-block: var(--mmp-space-xl);
+}
+
+.mmp-practice:first-child {
+	padding-block-start: 0;
+}
+
+.mmp-practice:last-child {
+	border-block-end: 0;
+	padding-block-end: 0;
+}
+
+.mmp-practice__number {
+	color: var(--mmp-color-copper);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.mmp-practice__title {
+	font-family: var(--mmp-font-display);
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.25;
+	margin-block: 0 var(--mmp-space-xs);
+}
+
+.mmp-practice__title a {
+	color: var(--mmp-color-navy-deep);
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-practice__title a:hover,
+.mmp-practice__title a:focus-visible {
+	color: var(--mmp-color-copper-ink);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.mmp-practice__summary {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+	margin-block: 0;
+	max-inline-size: 52ch;
+}
+
+.mmp-practices--empty {
+	color: var(--mmp-color-ink-soft);
+	font-style: italic;
+}
+
+/* Insights ------------------------------------------------------------ */
+
+.mmp-insights {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-insights__inner {
+	margin-inline: auto;
+	max-width: var(--mmp-content-max);
+	padding-block: var(--mmp-space-section);
+	padding-inline: var(--mmp-gutter);
+}
+
+.mmp-insights__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	line-height: 1.1;
+	margin-block: 0 var(--mmp-space-3xl);
+	text-wrap: balance;
+}
+
+.mmp-insight-list {
+	display: grid;
+	gap: var(--mmp-space-2xl);
+	list-style: none;
+	margin-block: 0;
+	padding-inline-start: 0;
+}
+
+@media (min-width: 48rem) {
+
+	.mmp-insight-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.mmp-insight__link {
+	color: inherit;
+	display: block;
+	text-decoration: none;
+}
+
+.mmp-insight__media {
+	margin-block-end: var(--mmp-space-lg);
+	overflow: hidden;
+}
+
+.mmp-insight__image {
+	aspect-ratio: 3 / 2;
+	block-size: auto;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	transition: transform var(--mmp-transition-fast);
+}
+
+.mmp-insight__link:hover .mmp-insight__image,
+.mmp-insight__link:focus-visible .mmp-insight__image {
+	transform: scale(1.03);
+}
+
+.mmp-insight__date {
+	color: var(--mmp-color-copper-ink);
+	display: block;
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.08em;
+	margin-block-end: var(--mmp-space-xs);
+	text-transform: uppercase;
+}
+
+.mmp-insight__title {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1.3;
+	margin-block: 0;
+}
+
+.mmp-insight__link:hover .mmp-insight__title,
+.mmp-insight__link:focus-visible .mmp-insight__title {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Reduced motion ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-insight__image,
+	.mmp-insight__link:hover .mmp-insight__image,
+	.mmp-insight__link:focus-visible .mmp-insight__image {
+		transform: none;
+		transition: none;
+	}
+}
