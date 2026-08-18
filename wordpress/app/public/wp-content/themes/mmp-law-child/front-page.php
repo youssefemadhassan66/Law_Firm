@@ -63,10 +63,10 @@ $mmp_hero = apply_filters(
 				 * Decorative, so hidden from assistive technology.
 				 */
 				?>
-				<svg class="mmp-hero__arches" viewBox="0 0 240 520" fill="none" aria-hidden="true" focusable="false">
-					<path d="M232 520V152C232 76.7 171.3 16 96 16S-40 76.7-40 152v368" stroke="currentColor" stroke-width="2" />
-					<path d="M196 520V160C196 99.2 146.8 50 86 50S-24 99.2-24 160v360" stroke="currentColor" stroke-width="2" />
-					<path d="M160 520V168C160 121.6 122.4 84 76 84S-8 121.6-8 168v352" stroke="currentColor" stroke-width="2" />
+				<svg class="mmp-hero__arches" viewBox="0 0 200 300" fill="none" aria-hidden="true" focusable="false">
+					<path d="M9 300V109a91 91 0 0 1 182 0v191" stroke="currentColor" stroke-width="1.5" />
+					<path d="M41 300V125a59 59 0 0 1 118 0v175" stroke="currentColor" stroke-width="1.5" />
+					<path d="M73 300V141a27 27 0 0 1 54 0v159" stroke="currentColor" stroke-width="1.5" />
 				</svg>
 
 				<?php if ( has_header_image() ) : ?>

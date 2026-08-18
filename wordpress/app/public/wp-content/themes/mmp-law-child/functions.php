@@ -23,6 +23,130 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 define( 'MMP_CHILD_VERSION', (string) wp_get_theme()->get( 'Version' ) );
 
+/* -----------------------------------------------------------------------
+ * Template awareness
+ *
+ * Several decisions - which stylesheet to load, whether to remove the
+ * sidebar, which body class to add - depend on which template WordPress
+ * actually resolved. Rather than re-guessing with is_page( 'about' ), which
+ * breaks the moment the client renames the page, we record the resolved
+ * template once and read it back.
+ *
+ * 'template_include' fires in wp-includes/template-loader.php before the
+ * template file is included, so the value is already set by the time
+ * get_header() runs wp_head() and fires 'wp_enqueue_scripts'.
+ * -------------------------------------------------------------------- */
+
+/**
+ * Store and read the template WordPress resolved for this request.
+ *
+ * @param string|null $template Absolute template path when setting, null when reading.
+ * @return string Stored template path, or an empty string before resolution.
+ */
+function mmp_child_template( ?string $template = null ): string {
+	static $resolved = '';
+
+	if ( null !== $template ) {
+		$resolved = $template;
+	}
+
+	return $resolved;
+}
+
+/**
+ * Record the resolved template.
+ *
+ * Priority 999 so we capture the final value after any other filter has had
+ * its say. The template is returned unchanged - this filter only observes.
+ *
+ * @param string $template Absolute template path.
+ * @return string The same path.
+ */
+function mmp_child_capture_template( string $template ): string {
+	mmp_child_template( $template );
+
+	return $template;
+}
+add_filter( 'template_include', 'mmp_child_capture_template', 999 );
+
+/**
+ * Whether the current request is rendering a given child-theme template.
+ *
+ * @param string $file Template file name, for example 'page-about.php'.
+ */
+function mmp_child_is_template( string $file ): bool {
+	$resolved = mmp_child_template();
+
+	return '' !== $resolved && basename( $resolved ) === $file;
+}
+
+/**
+ * Templates that render their own full-width sections.
+ *
+ * These lay out edge-to-edge colour bands and manage their own horizontal
+ * gutters, so the GeneratePress content padding has to be removed for them.
+ *
+ * @return array<int, string>
+ */
+function mmp_child_canvas_templates(): array {
+	return array(
+		'front-page.php',
+		'page-about.php',
+	);
+}
+
+/**
+ * Whether the current request uses one of the full-width templates.
+ */
+function mmp_child_is_canvas(): bool {
+	$resolved = mmp_child_template();
+
+	return '' !== $resolved
+		&& in_array( basename( $resolved ), mmp_child_canvas_templates(), true );
+}
+
+/**
+ * Whether the current request is the About template.
+ */
+function mmp_child_is_about(): bool {
+	return mmp_child_is_template( 'page-about.php' );
+}
+
+/**
+ * Flag the full-width templates on the body element so the shell stylesheet
+ * can reach GeneratePress's container, which sits outside our markup.
+ *
+ * @param array<int, string> $classes Body classes.
+ * @return array<int, string>
+ */
+function mmp_child_body_class( array $classes ): array {
+	if ( mmp_child_is_canvas() ) {
+		$classes[] = 'mmp-canvas';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'mmp_child_body_class' );
+
+/**
+ * Drop the sidebar on the full-width templates.
+ *
+ * The templates never call get_sidebar(), so nothing was rendering anyway,
+ * but leaving the layout as 'right-sidebar' left a misleading body class and
+ * GeneratePress's matching width rules in play.
+ *
+ * @param string $layout GeneratePress layout keyword.
+ * @return string
+ */
+function mmp_child_sidebar_layout( string $layout ): string {
+	return mmp_child_is_canvas() ? 'no-sidebar' : $layout;
+}
+add_filter( 'generate_sidebar_layout', 'mmp_child_sidebar_layout' );
+
+/* -----------------------------------------------------------------------
+ * Styles
+ * -------------------------------------------------------------------- */
+
 /**
  * Stylesheet manifest.
  *
@@ -37,7 +161,13 @@ define( 'MMP_CHILD_VERSION', (string) wp_get_theme()->get( 'Version' ) );
  * the 'generate-style' handle, so we win on cascade order without needing
  * specificity hacks.
  *
- * @return array<int, array{handle: string, file: string, deps: array<int, string>}>
+ * An optional 'condition' is any callable returning bool. It keeps
+ * template-specific CSS off every other page. Conditional entries all depend
+ * on 'mmp-components' rather than on each other, so a condition that does
+ * not fire can never orphan a later stylesheet; they print in manifest
+ * order.
+ *
+ * @return array<int, array{handle: string, file: string, deps: array<int, string>, condition?: callable}>
  */
 function mmp_child_style_manifest(): array {
 	return array(
@@ -62,10 +192,22 @@ function mmp_child_style_manifest(): array {
 			'deps'   => array( 'mmp-layout' ),
 		),
 		array(
+			'handle'    => 'mmp-page-shell',
+			'file'      => 'assets/css/page-shell.css',
+			'deps'      => array( 'mmp-components' ),
+			'condition' => 'mmp_child_is_canvas',
+		),
+		array(
 			'handle'    => 'mmp-home',
 			'file'      => 'assets/css/home.css',
 			'deps'      => array( 'mmp-components' ),
 			'condition' => 'is_front_page',
+		),
+		array(
+			'handle'    => 'mmp-about',
+			'file'      => 'assets/css/about.css',
+			'deps'      => array( 'mmp-components' ),
+			'condition' => 'mmp_child_is_about',
 		),
 	);
 }
@@ -87,8 +229,6 @@ function mmp_child_enqueue_styles(): void {
 	$dir_uri  = get_stylesheet_directory_uri();
 
 	foreach ( mmp_child_style_manifest() as $style ) {
-		// Page-specific stylesheets declare a conditional tag; skip when it
-		// does not apply so the front-page CSS is not shipped site-wide.
 		if ( isset( $style['condition'] ) && ! call_user_func( $style['condition'] ) ) {
 			continue;
 		}
@@ -118,6 +258,10 @@ function mmp_child_enqueue_styles(): void {
 }
 add_action( 'wp_enqueue_scripts', 'mmp_child_enqueue_styles', 20 );
 
+/* -----------------------------------------------------------------------
+ * Setup
+ * -------------------------------------------------------------------- */
+
 /**
  * Theme setup.
  */
@@ -139,3 +283,39 @@ function mmp_child_setup(): void {
 	);
 }
 add_action( 'after_setup_theme', 'mmp_child_setup' );
+
+/* -----------------------------------------------------------------------
+ * Shared template helpers
+ * -------------------------------------------------------------------- */
+
+/**
+ * Public contact destination for calls to action.
+ *
+ * Prefers a real Contact page. Falls back to the public enquiries address
+ * stored in the mmp-law-core firm settings. Returns an empty string when
+ * neither exists, so templates can omit the link rather than render one
+ * that 404s.
+ */
+function mmp_child_contact_url(): string {
+	$page = get_page_by_path( 'contact' );
+
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		$permalink = get_permalink( $page );
+
+		if ( is_string( $permalink ) && '' !== $permalink ) {
+			return $permalink;
+		}
+	}
+
+	$settings = get_option( 'mmp_firm_details', array() );
+
+	if ( is_array( $settings ) && ! empty( $settings['email'] ) ) {
+		$email = sanitize_email( (string) $settings['email'] );
+
+		if ( is_email( $email ) ) {
+			return 'mailto:' . $email;
+		}
+	}
+
+	return '';
+}

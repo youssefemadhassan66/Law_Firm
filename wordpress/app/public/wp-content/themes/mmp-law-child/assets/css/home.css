@@ -9,17 +9,6 @@
 	display: block;
 }
 
-/* Shared -------------------------------------------------------------- */
-
-.mmp-eyebrow {
-	color: var(--mmp-color-copper-ink);
-	font-size: var(--mmp-text-xs);
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	margin-block: 0 var(--mmp-space-lg);
-	text-transform: uppercase;
-}
-
 /* Hero ---------------------------------------------------------------- */
 
 .mmp-hero {
@@ -77,13 +66,18 @@
 	position: relative;
 }
 
+/*
+ * The arches sit behind the image (z-index below .mmp-hero__image) and are
+ * pulled outward so only the outer strokes clear its edge. The intent is a
+ * motif the image is resting against, not a graphic floating beside it.
+ */
 .mmp-hero__arches {
 	block-size: auto;
 	color: var(--mmp-color-copper);
-	inline-size: 15rem;
-	inset-block-start: 2rem;
-	inset-inline-start: -3.5rem;
-	opacity: 0.85;
+	inline-size: 13rem;
+	inset-block-end: 0;
+	inset-inline-start: -4.5rem;
+	opacity: 0.5;
 	pointer-events: none;
 	position: absolute;
 	z-index: 1;

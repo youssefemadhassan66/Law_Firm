@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Page shell.
+
+   Shared by every full-width template listed in mmp_child_canvas_templates().
+   Two jobs:
+
+   1. Neutralise the GeneratePress content padding so our colour bands can
+      run edge to edge. Each band re-applies the gutter on its own inner
+      wrapper, so text never touches the viewport edge.
+   2. Hold the small primitives both the home and about templates use, so
+      neither page stylesheet has to redeclare them.
+
+   Loaded only on those templates (see mmp_child_style_manifest()).
+   Logical properties only - no left/right/top/bottom.
+   ========================================================================== */
+
+/* Container reset ------------------------------------------------------ */
+
+/*
+ * .site-content is GeneratePress markup opened by get_header(), so it sits
+ * outside our template. The .mmp-canvas body class added in functions.php is
+ * the only handle we have on it from here.
+ */
+.mmp-canvas .site-content {
+	padding-inline: 0;
+}
+
+/* Inner wrapper -------------------------------------------------------- */
+
+.mmp-shell {
+	margin-inline: auto;
+	max-inline-size: var(--mmp-content-max);
+	padding-inline: var(--mmp-gutter);
+}
+
+/* Primitives ----------------------------------------------------------- */
+
+.mmp-eyebrow {
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-lg);
+	text-transform: uppercase;
+}
+
+/*
+ * On dark bands the text-safe copper is too low-contrast, so the band sets
+ * a lighter accent through this variable rather than overriding the colour
+ * in several places.
+ */
+.mmp-band--dark .mmp-eyebrow {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-rule {
+	background: var(--mmp-color-copper);
+	block-size: 2px;
+	border: 0;
+	inline-size: 6.5rem;
+	margin-block: var(--mmp-space-xl);
+	margin-inline: 0;
+}
+
+/* Text link with a copper underline that grows on hover. Underline is
+   drawn as a background so it can animate without shifting the baseline. */
+.mmp-link {
+	background-image: linear-gradient( var(--mmp-color-copper), var(--mmp-color-copper) );
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 100% 1px;
+	color: inherit;
+	font-size: var(--mmp-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	padding-block-end: 0.35em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: background-size var(--mmp-transition-fast);
+}
+
+.mmp-link:hover,
+.mmp-link:focus-visible {
+	background-size: 100% 2px;
+}
+
+/* Focus ---------------------------------------------------------------- */
+
+.mmp-canvas a:focus-visible {
+	outline: 2px solid var(--mmp-color-focus);
+	outline-offset: 3px;
+}
+
+.mmp-band--dark a:focus-visible {
+	outline-color: var(--mmp-color-copper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-link {
+		transition: none;
+	}
+}
