@@ -24,6 +24,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'MMP_CHILD_VERSION', (string) wp_get_theme()->get( 'Version' ) );
 
 /* -----------------------------------------------------------------------
+ * Includes
+ *
+ * content.php holds the read helpers the templates share. footer.php renders
+ * the site footer and registers its own hooks on load.
+ * -------------------------------------------------------------------- */
+
+require_once get_stylesheet_directory() . '/inc/content.php';
+require_once get_stylesheet_directory() . '/inc/footer.php';
+
+/* -----------------------------------------------------------------------
  * Template awareness
  *
  * Several decisions - which stylesheet to load, whether to remove the
@@ -192,21 +202,26 @@ function mmp_child_style_manifest(): array {
 			'deps'   => array( 'mmp-layout' ),
 		),
 		array(
+			'handle' => 'mmp-site',
+			'file'   => 'assets/css/site.css',
+			'deps'   => array( 'mmp-components' ),
+		),
+		array(
 			'handle'    => 'mmp-page-shell',
 			'file'      => 'assets/css/page-shell.css',
-			'deps'      => array( 'mmp-components' ),
+			'deps'      => array( 'mmp-site' ),
 			'condition' => 'mmp_child_is_canvas',
 		),
 		array(
 			'handle'    => 'mmp-home',
 			'file'      => 'assets/css/home.css',
-			'deps'      => array( 'mmp-components' ),
+			'deps'      => array( 'mmp-site' ),
 			'condition' => 'is_front_page',
 		),
 		array(
 			'handle'    => 'mmp-about',
 			'file'      => 'assets/css/about.css',
-			'deps'      => array( 'mmp-components' ),
+			'deps'      => array( 'mmp-site' ),
 			'condition' => 'mmp_child_is_about',
 		),
 	);

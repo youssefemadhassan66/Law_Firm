@@ -2,6 +2,14 @@
    Front page.
 
    Loaded only on the front page (see mmp_child_style_manifest()).
+   Depends on site.css for .mmp-shell, .mmp-eyebrow, .mmp-rule, .mmp-link,
+   .mmp-button and .mmp-band--dark.
+
+   Band rhythm: navy hero, ivory firm, paper practices, ivory people, navy
+   statement, paper insights, ivory contact. Alternating grounds carry the
+   section breaks, so no section needs a box or a border to separate it from
+   its neighbour.
+
    Logical properties only - no left/right/top/bottom.
    ========================================================================== */
 
@@ -9,31 +17,84 @@
 	display: block;
 }
 
-/* Hero ---------------------------------------------------------------- */
+/* ==========================================================================
+   Hero
+   ========================================================================== */
 
 .mmp-hero {
-	background: var(--mmp-color-navy-deep);
-	color: var(--mmp-color-light-text);
+	display: grid;
+	isolation: isolate;
+	min-block-size: min(90svh, 46rem);
 	overflow: hidden;
 	position: relative;
 }
 
-.mmp-hero__inner {
-	align-items: center;
-	display: grid;
-	gap: var(--mmp-space-3xl);
-	margin-inline: auto;
-	max-width: var(--mmp-content-max);
-	padding-block: var(--mmp-space-section);
-	padding-inline: var(--mmp-gutter);
+/*
+ * The header image, when one is set, is a ground rather than a subject: it
+ * sits behind everything at reduced opacity with a gradient over it, so the
+ * heading keeps its contrast whatever photograph the client uploads. Until
+ * one is set the band is simply deep navy, which is a finished look in its
+ * own right rather than an obvious gap.
+ */
+.mmp-hero__backdrop {
+	block-size: 100%;
+	inline-size: 100%;
+	inset: 0;
+	object-fit: cover;
+	opacity: 0.34;
+	position: absolute;
+	z-index: 0;
 }
 
-@media (min-width: 60rem) {
+.mmp-hero::after {
+	background:
+		linear-gradient(
+			to bottom,
+			color-mix(in oklch, var(--mmp-color-navy-deep) 78%, transparent) 0%,
+			color-mix(in oklch, var(--mmp-color-navy-deep) 55%, transparent) 45%,
+			var(--mmp-color-navy-deep) 100%
+		);
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}
 
-	.mmp-hero__inner {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-		padding-block-end: 0;
+/*
+ * The arch motif is anchored to the inline-end edge and bled off the bottom,
+ * so it reads as architecture the page is standing in front of rather than a
+ * decal placed on it.
+ */
+.mmp-hero__arches {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: clamp(14rem, 30vw, 26rem);
+	inset-block-end: -3rem;
+	inset-inline-end: clamp(-2rem, 2vw, 3rem);
+	opacity: 0.3;
+	pointer-events: none;
+	position: absolute;
+	z-index: 2;
+}
+
+@media (max-width: 47.999rem) {
+
+	.mmp-hero__arches {
+		display: none;
 	}
+}
+
+.mmp-hero__inner {
+	align-content: center;
+	display: grid;
+	padding-block: clamp(6rem, 16vh, 10rem) clamp(8rem, 20vh, 12rem);
+	position: relative;
+	z-index: 3;
+}
+
+.mmp-hero__eyebrow {
+	margin-block-end: var(--mmp-space-md);
 }
 
 .mmp-hero__heading {
@@ -41,76 +102,91 @@
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h1);
 	font-weight: 400;
-	letter-spacing: -0.02em;
-	line-height: 1.04;
+	letter-spacing: -0.03em;
+	line-height: 1.02;
 	margin-block: 0;
+	max-inline-size: 15ch;
 	text-wrap: balance;
-}
-
-.mmp-hero__rule {
-	background: var(--mmp-color-copper);
-	block-size: 2px;
-	inline-size: 6.5rem;
-	margin-block: var(--mmp-space-xl);
 }
 
 .mmp-hero__lede {
 	color: var(--mmp-color-light-text);
 	font-size: var(--mmp-text-lead);
+	line-height: 1.5;
 	margin-block: 0;
-	max-inline-size: 26ch;
-	opacity: 0.88;
+	max-inline-size: 44ch;
+	opacity: 0.86;
 }
 
-.mmp-hero__media {
-	position: relative;
+.mmp-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmp-space-md);
+	margin-block: var(--mmp-space-2xl) 0;
 }
 
 /*
- * The arches sit behind the image (z-index below .mmp-hero__image) and are
- * pulled outward so only the outer strokes clear its edge. The intent is a
- * motif the image is resting against, not a graphic floating beside it.
+ * Scroll cue. A link to the next section rather than a decorative glyph, so
+ * it is reachable by keyboard and announces where it goes.
  */
-.mmp-hero__arches {
-	block-size: auto;
-	color: var(--mmp-color-copper);
-	inline-size: 13rem;
-	inset-block-end: 0;
-	inset-inline-start: -4.5rem;
-	opacity: 0.5;
-	pointer-events: none;
+.mmp-hero__cue {
+	align-items: center;
+	color: var(--mmp-color-light-text);
+	display: none;
+	gap: var(--mmp-space-sm);
+	inset-block-end: var(--mmp-space-2xl);
+	inset-inline-start: 50%;
 	position: absolute;
-	z-index: 1;
+	text-decoration: none;
+	transform: translateX(-50%);
+	z-index: 4;
 }
 
-@media (max-width: 59.999rem) {
+@media (min-width: 48rem) {
 
-	.mmp-hero__arches {
-		display: none;
+	.mmp-hero__cue {
+		display: inline-flex;
+		flex-direction: column;
 	}
 }
 
-.mmp-hero__image {
-	aspect-ratio: 4 / 3;
-	block-size: auto;
+.mmp-hero__cue-text {
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.14em;
+	opacity: 0.7;
+	text-transform: uppercase;
+	transition: opacity var(--mmp-transition-fast);
+}
+
+.mmp-hero__cue-line {
+	background: var(--mmp-color-copper);
+	block-size: 2.5rem;
 	display: block;
-	inline-size: 100%;
-	object-fit: cover;
-	position: relative;
-	z-index: 2;
+	inline-size: 1px;
+	transform-origin: 50% 0;
+	animation: mmp-cue 2.4s var(--mmp-ease-out) infinite;
 }
 
-.mmp-hero__image--placeholder {
-	background:
-		linear-gradient(
-			135deg,
-			color-mix(in oklch, var(--mmp-color-copper) 22%, var(--mmp-color-navy-deep)),
-			var(--mmp-color-navy)
-		);
-	border: 1px solid color-mix(in oklch, var(--mmp-color-copper) 35%, transparent);
+.mmp-hero__cue:hover .mmp-hero__cue-text,
+.mmp-hero__cue:focus-visible .mmp-hero__cue-text {
+	opacity: 1;
 }
 
-/* Firm and practice areas --------------------------------------------- */
+@keyframes mmp-cue {
+
+	0%,
+	100% {
+		transform: scaleY(0.35);
+	}
+
+	50% {
+		transform: scaleY(1);
+	}
+}
+
+/* ==========================================================================
+   The firm
+   ========================================================================== */
 
 .mmp-firm {
 	background: var(--mmp-color-ivory);
@@ -118,49 +194,75 @@
 
 .mmp-firm__inner {
 	display: grid;
-	gap: var(--mmp-space-3xl);
-	margin-inline: auto;
-	max-width: var(--mmp-content-max);
+	gap: var(--mmp-space-xl);
 	padding-block: var(--mmp-space-section);
-	padding-inline: var(--mmp-gutter);
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 55rem) {
 
 	.mmp-firm__inner {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: var(--mmp-space-3xl);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 }
 
 .mmp-firm__heading {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
+	font-size: var(--mmp-text-h2);
 	font-weight: 400;
-	line-height: 1.22;
+	letter-spacing: -0.02em;
+	line-height: 1.06;
 	margin-block: 0;
+	max-inline-size: 16ch;
 	text-wrap: balance;
-}
-
-.mmp-firm__rule {
-	background: var(--mmp-color-copper);
-	block-size: 1px;
-	inline-size: 100%;
-	margin-block: var(--mmp-space-xl);
-	max-inline-size: 28rem;
 }
 
 .mmp-firm__body {
 	color: var(--mmp-color-ink-soft);
-	margin-block: 0;
+	font-size: var(--mmp-text-lead);
+	line-height: 1.55;
+	margin-block: 0 var(--mmp-space-lg);
 	max-inline-size: 46ch;
 }
 
-/*
- * Editorial numbered list, deliberately not a grid of identical cards.
- * Hairline dividers between rows, none after the last.
- */
+.mmp-firm__body + .mmp-firm__body {
+	font-size: var(--mmp-text-body);
+}
+
+.mmp-firm__more {
+	margin-block: var(--mmp-space-lg) 0;
+}
+
+/* ==========================================================================
+   Practice areas
+
+   An editorial numbered list, not a grid of identical cards. Each row is a
+   full-width band of its own with a hairline beneath it.
+   ========================================================================== */
+
 .mmp-practices {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-practices__inner {
+	padding-block: var(--mmp-space-section);
+}
+
+.mmp-practices__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.06;
+	margin-block: 0 var(--mmp-space-3xl);
+	max-inline-size: 18ch;
+	text-wrap: balance;
+}
+
+.mmp-practices__list {
+	border-block-start: var(--mmp-line);
 	list-style: none;
 	margin-block: 0;
 	padding-inline-start: 0;
@@ -169,38 +271,53 @@
 .mmp-practice {
 	border-block-end: var(--mmp-line);
 	display: grid;
-	gap: var(--mmp-space-lg);
+	gap: var(--mmp-space-xs) var(--mmp-space-lg);
 	grid-template-columns: auto minmax(0, 1fr);
 	padding-block: var(--mmp-space-xl);
+	transition: background-color var(--mmp-transition-fast);
 }
 
-.mmp-practice:first-child {
-	padding-block-start: 0;
+@media (min-width: 55rem) {
+
+	.mmp-practice {
+		gap: var(--mmp-space-2xl);
+		grid-template-columns: 4rem minmax(0, 20rem) minmax(0, 1fr);
+	}
+
+	/*
+	 * At this width the title and summary become two columns of one row, so
+	 * the body wrapper is unwrapped into the row grid via display: contents.
+	 */
+	.mmp-practice__body {
+		display: contents;
+	}
 }
 
-.mmp-practice:last-child {
-	border-block-end: 0;
-	padding-block-end: 0;
+.mmp-practice:hover {
+	background: color-mix(in oklch, var(--mmp-color-copper) 7%, transparent);
 }
 
 .mmp-practice__number {
 	color: var(--mmp-color-copper);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
+	font-size: 1.125rem;
 	font-variant-numeric: tabular-nums;
-	line-height: 1;
+	letter-spacing: 0.08em;
+	line-height: 1.6;
 }
 
 .mmp-practice__title {
+	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: 1.375rem;
+	font-size: clamp(1.25rem, 2vw, 1.625rem);
 	font-weight: 400;
-	line-height: 1.25;
-	margin-block: 0 var(--mmp-space-xs);
+	line-height: 1.2;
+	margin-block: 0;
+	text-wrap: balance;
 }
 
 .mmp-practice__title a {
-	color: var(--mmp-color-navy-deep);
+	color: inherit;
 	text-decoration: none;
 	transition: color var(--mmp-transition-fast);
 }
@@ -208,33 +325,171 @@
 .mmp-practice__title a:hover,
 .mmp-practice__title a:focus-visible {
 	color: var(--mmp-color-copper-ink);
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
 }
 
 .mmp-practice__summary {
 	color: var(--mmp-color-ink-soft);
 	font-size: var(--mmp-text-sm);
+	line-height: 1.6;
 	margin-block: 0;
-	max-inline-size: 52ch;
+	max-inline-size: 54ch;
 }
 
-.mmp-practices--empty {
+/* ==========================================================================
+   People
+
+   A scroll-snapping rail rather than a scripted carousel: no JavaScript, no
+   hidden slides, and every profile stays reachable by keyboard and screen
+   reader. Below the breakpoint it becomes an ordinary stacked grid.
+   ========================================================================== */
+
+.mmp-people {
+	background: var(--mmp-color-ivory);
+	overflow: hidden;
+}
+
+.mmp-people__inner {
+	display: grid;
+	gap: var(--mmp-space-2xl);
+	padding-block: var(--mmp-space-section);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-people__inner {
+		align-items: start;
+		gap: var(--mmp-space-3xl);
+		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+	}
+}
+
+.mmp-people__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.12;
+	margin-block: 0 var(--mmp-space-lg);
+	max-inline-size: 18ch;
+	text-wrap: balance;
+}
+
+.mmp-people__body {
 	color: var(--mmp-color-ink-soft);
-	font-style: italic;
+	margin-block: 0 var(--mmp-space-xl);
+	max-inline-size: 38ch;
 }
 
-/* Insights ------------------------------------------------------------ */
+.mmp-people__more {
+	margin-block: 0;
+}
+
+/*
+ * The rail itself and the card internals are shared components in site.css.
+ * Only the horizontal behaviour is front-page specific: at this width the
+ * grid becomes a single scroll-snapping row instead of wrapping.
+ */
+@media (min-width: 62rem) {
+
+	.mmp-people__rail {
+		gap: var(--mmp-space-xl);
+		grid-auto-columns: 15rem;
+		grid-auto-flow: column;
+		grid-template-columns: none;
+		overflow-x: auto;
+		padding-block-end: var(--mmp-space-md);
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+
+	.mmp-person {
+		scroll-snap-align: start;
+	}
+}
+
+/* ==========================================================================
+   Statement
+   ========================================================================== */
+
+.mmp-statement {
+	position: relative;
+}
+
+.mmp-statement__inner {
+	padding-block: var(--mmp-space-3xl);
+}
+
+.mmp-statement__figure {
+	margin: 0;
+	margin-inline: auto;
+	max-inline-size: 46rem;
+	position: relative;
+}
+
+/*
+ * An opening quotation mark set large and low-contrast behind the text. The
+ * character comes from the stylesheet rather than the markup so it is never
+ * read out.
+ */
+.mmp-statement__figure::before {
+	color: var(--mmp-color-copper);
+	content: "\201C";
+	font-family: var(--mmp-font-display);
+	font-size: 9rem;
+	inset-block-start: -3.5rem;
+	inset-inline-start: -1rem;
+	line-height: 1;
+	opacity: 0.28;
+	position: absolute;
+	z-index: 0;
+}
+
+.mmp-statement__quote {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-statement__quote p {
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.28;
+	margin-block: 0;
+	text-wrap: balance;
+}
+
+.mmp-statement__source {
+	color: var(--mmp-color-copper);
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.14em;
+	margin-block-start: var(--mmp-space-xl);
+	position: relative;
+	text-transform: uppercase;
+	z-index: 1;
+}
+
+/* ==========================================================================
+   Insights
+   ========================================================================== */
 
 .mmp-insights {
 	background: var(--mmp-color-paper);
 }
 
 .mmp-insights__inner {
-	margin-inline: auto;
-	max-width: var(--mmp-content-max);
 	padding-block: var(--mmp-space-section);
-	padding-inline: var(--mmp-gutter);
+}
+
+.mmp-insights__head {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmp-space-lg);
+	justify-content: space-between;
+	margin-block-end: var(--mmp-space-3xl);
 }
 
 .mmp-insights__heading {
@@ -242,9 +497,19 @@
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h2);
 	font-weight: 400;
-	line-height: 1.1;
-	margin-block: 0 var(--mmp-space-3xl);
+	letter-spacing: -0.02em;
+	line-height: 1.06;
+	margin-block: 0;
 	text-wrap: balance;
+}
+
+.mmp-insights__head .mmp-eyebrow {
+	flex-basis: 100%;
+	margin-block-end: 0;
+}
+
+.mmp-insights__more {
+	margin-block: 0;
 }
 
 .mmp-insight-list {
@@ -279,19 +544,19 @@
 	display: block;
 	inline-size: 100%;
 	object-fit: cover;
-	transition: transform var(--mmp-transition-fast);
+	transition: transform 600ms var(--mmp-ease-out);
 }
 
 .mmp-insight__link:hover .mmp-insight__image,
 .mmp-insight__link:focus-visible .mmp-insight__image {
-	transform: scale(1.03);
+	transform: scale(1.04);
 }
 
 .mmp-insight__date {
 	color: var(--mmp-color-copper-ink);
 	display: block;
 	font-size: var(--mmp-text-xs);
-	letter-spacing: 0.08em;
+	letter-spacing: 0.1em;
 	margin-block-end: var(--mmp-space-xs);
 	text-transform: uppercase;
 }
@@ -311,14 +576,31 @@
 	text-underline-offset: 0.2em;
 }
 
-/* Reduced motion ------------------------------------------------------- */
+/* ==========================================================================
+   Motion
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+	.mmp-hero__cue-line {
+		animation: none;
+		transform: scaleY(1);
+	}
 
 	.mmp-insight__image,
 	.mmp-insight__link:hover .mmp-insight__image,
 	.mmp-insight__link:focus-visible .mmp-insight__image {
 		transform: none;
 		transition: none;
+	}
+
+	.mmp-practice,
+	.mmp-practice__title a,
+	.mmp-hero__cue-text {
+		transition: none;
+	}
+
+	.mmp-people__rail {
+		scroll-snap-type: none;
 	}
 }

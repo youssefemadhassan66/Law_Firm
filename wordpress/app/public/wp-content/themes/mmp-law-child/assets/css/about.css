@@ -2,14 +2,13 @@
    About page.
 
    Loaded only on page-about.php (see mmp_child_style_manifest()).
-   Depends on page-shell.css for .mmp-shell, .mmp-eyebrow, .mmp-rule
-   and .mmp-link.
+   Depends on site.css for .mmp-shell, .mmp-eyebrow, .mmp-rule, .mmp-link,
+   .mmp-band--dark, the people cards and the closing contact band.
 
-   Band rhythm across the page - paper, ivory, paper, navy - so each section
-   reads as a separate statement without needing boxes or borders. The deep
-   navy is saved for the closing call to action; the home page owns the navy
-   hero, and repeating it here would flatten the difference between the two
-   pages.
+   Band rhythm: navy header, ivory story, paper principles, ivory people,
+   then the shared ivory contact band. The dark header is short rather than
+   full height - it marks the top of the page the way the front-page hero
+   does, without competing with it.
 
    Logical properties only - no left/right/top/bottom.
    ========================================================================== */
@@ -20,33 +19,29 @@
 
 /* Header --------------------------------------------------------------- */
 
-.mmp-about__header {
-	background: var(--mmp-color-paper);
-	border-block-end: var(--mmp-line);
-}
-
 .mmp-about__header-inner {
-	padding-block: var(--mmp-space-section) var(--mmp-space-3xl);
+	padding-block: var(--mmp-space-3xl);
 }
 
 .mmp-about__heading {
-	color: var(--mmp-color-navy);
+	color: inherit;
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h2);
 	font-weight: 400;
-	letter-spacing: -0.02em;
-	line-height: 1.06;
+	letter-spacing: -0.025em;
+	line-height: 1.04;
 	margin-block: 0;
-	max-inline-size: 18ch;
+	max-inline-size: 16ch;
 	text-wrap: balance;
 }
 
 .mmp-about__lede {
-	color: var(--mmp-color-ink-soft);
+	color: var(--mmp-color-light-text);
 	font-size: var(--mmp-text-lead);
 	line-height: 1.5;
 	margin-block: 0;
 	max-inline-size: 46ch;
+	opacity: 0.86;
 }
 
 /* Story ---------------------------------------------------------------- */
@@ -74,8 +69,8 @@
 	 */
 	.mmp-about__story-label {
 		align-self: start;
-		position: sticky;
 		inset-block-start: var(--mmp-space-xl);
+		position: sticky;
 	}
 }
 
@@ -120,7 +115,6 @@
 
 .mmp-principles {
 	background: var(--mmp-color-paper);
-	border-block-start: var(--mmp-line);
 }
 
 .mmp-principles__inner {
@@ -128,7 +122,7 @@
 }
 
 .mmp-principles__heading {
-	color: var(--mmp-color-navy);
+	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h3);
 	font-weight: 400;
@@ -160,7 +154,7 @@
 }
 
 .mmp-principle__number {
-	color: var(--mmp-color-copper-ink);
+	color: var(--mmp-color-copper);
 	display: block;
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-sm);
@@ -169,7 +163,7 @@
 }
 
 .mmp-principle__title {
-	color: var(--mmp-color-navy);
+	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h3);
 	font-weight: 400;
@@ -184,7 +178,10 @@
 	max-inline-size: 38ch;
 }
 
-/* People --------------------------------------------------------------- */
+/* People ---------------------------------------------------------------
+   Cards themselves are the shared component in site.css. Only the band and
+   its heading belong here.
+   --------------------------------------------------------------------- */
 
 .mmp-people {
 	background: var(--mmp-color-ivory);
@@ -195,7 +192,7 @@
 }
 
 .mmp-people__heading {
-	color: var(--mmp-color-navy);
+	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
 	font-size: var(--mmp-text-h3);
 	font-weight: 400;
@@ -203,108 +200,4 @@
 	margin-block: 0 var(--mmp-space-3xl);
 	max-inline-size: 24ch;
 	text-wrap: balance;
-}
-
-.mmp-people__list {
-	display: grid;
-	gap: var(--mmp-space-2xl) var(--mmp-space-xl);
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-	list-style: none;
-	margin-block: 0;
-	padding-inline-start: 0;
-}
-
-.mmp-person__link {
-	color: inherit;
-	display: block;
-	text-decoration: none;
-}
-
-.mmp-person__media {
-	aspect-ratio: 3 / 4;
-	background: var(--mmp-color-paper);
-	margin-block-end: var(--mmp-space-md);
-	overflow: hidden;
-	position: relative;
-}
-
-.mmp-person__image {
-	block-size: 100%;
-	display: block;
-	inline-size: 100%;
-	object-fit: cover;
-	transition: transform 600ms var(--mmp-ease-out);
-}
-
-.mmp-person__image--placeholder {
-	background:
-		linear-gradient(
-			160deg,
-			var(--mmp-color-navy-deep) 0%,
-			var(--mmp-color-navy) 55%,
-			var(--mmp-color-copper-dark) 100%
-		);
-	opacity: 0.35;
-}
-
-.mmp-person__link:hover .mmp-person__image,
-.mmp-person__link:focus-visible .mmp-person__image {
-	transform: scale(1.03);
-}
-
-.mmp-person__name {
-	color: var(--mmp-color-navy);
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-body);
-	font-weight: 400;
-	line-height: 1.3;
-	margin-block: 0 0.25rem;
-}
-
-.mmp-person__position {
-	color: var(--mmp-color-ink-soft);
-	font-size: var(--mmp-text-sm);
-	margin-block: 0;
-}
-
-/* Closing call to action ------------------------------------------------ */
-
-.mmp-about__cta {
-	background: var(--mmp-color-navy-deep);
-	color: var(--mmp-color-light-text);
-}
-
-.mmp-about__cta-inner {
-	align-items: baseline;
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--mmp-space-xl);
-	justify-content: space-between;
-	padding-block: var(--mmp-space-3xl);
-}
-
-.mmp-about__cta-heading {
-	color: inherit;
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
-	font-weight: 400;
-	line-height: 1.1;
-	margin-block: 0;
-	max-inline-size: 20ch;
-}
-
-.mmp-about__cta-link {
-	color: var(--mmp-color-light-text);
-}
-
-/* Motion --------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-
-	.mmp-person__image,
-	.mmp-person__link:hover .mmp-person__image,
-	.mmp-person__link:focus-visible .mmp-person__image {
-		transform: none;
-		transition: none;
-	}
 }

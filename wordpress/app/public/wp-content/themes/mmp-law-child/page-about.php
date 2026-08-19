@@ -10,7 +10,9 @@
  * - Title and the narrative body come from the page itself, so the client
  *   edits them in Gutenberg.
  * - The lede uses the page excerpt when one is set.
- * - People come from the mmp_lawyer post type registered by mmp-law-core.
+ * - People come from the mmp_lawyer post type registered by mmp-law-core, and
+ *   render through the same card partial as the front page.
+ * - The closing contact band is the shared one from inc/content.php.
  * - The three principles are placeholder copy pending the client's own
  *   wording, filterable via 'mmp_about_principles' so they can later move
  *   into content without editing this template.
@@ -50,9 +52,16 @@ get_header();
 		}
 		?>
 
-		<section class="mmp-about__header" aria-labelledby="mmp-about-heading">
+		<?php
+		/*
+		 * Every page on the site opens on a dark band: the front page with a
+		 * tall hero, inner pages with a short header like this one. Keeping
+		 * that consistent is what makes the two read as one site.
+		 */
+		?>
+		<section class="mmp-about__header mmp-band--dark" aria-labelledby="mmp-about-heading">
 			<div class="mmp-shell mmp-about__header-inner">
-				<p class="mmp-eyebrow"><?php esc_html_e( 'About', 'mmp-law-child' ); ?></p>
+				<p class="mmp-eyebrow"><?php esc_html_e( 'About the firm', 'mmp-law-child' ); ?></p>
 
 				<h1 id="mmp-about-heading" class="mmp-about__heading"><?php the_title(); ?></h1>
 
@@ -162,20 +171,11 @@ get_header();
 		<?php
 	endif;
 
-	$mmp_people = new WP_Query(
-		array(
-			'post_type'              => 'mmp_lawyer',
-			'post_status'            => 'publish',
-			'posts_per_page'         => 12,
-			'orderby'                => array(
-				'menu_order' => 'ASC',
-				'title'      => 'ASC',
-			),
-			'ignore_sticky_posts'    => true,
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-		)
-	);
+	/*
+	 * People. Hidden entirely until real profiles exist - inventing
+	 * practitioners would misrepresent the firm.
+	 */
+	$mmp_people = mmp_child_lawyers_query( 12 );
 
 	if ( $mmp_people->have_posts() ) :
 		?>
@@ -190,43 +190,11 @@ get_header();
 					</h2>
 				</div>
 
-				<ul class="mmp-people__list" role="list">
+				<ul class="mmp-people__rail" role="list">
 					<?php
 					while ( $mmp_people->have_posts() ) :
 						$mmp_people->the_post();
-
-						$mmp_position = (string) get_post_meta( get_the_ID(), 'mmp_position', true );
-						?>
-						<li class="mmp-person">
-							<a class="mmp-person__link" href="<?php the_permalink(); ?>">
-
-								<div class="mmp-person__media">
-									<?php if ( has_post_thumbnail() ) : ?>
-										<?php
-										the_post_thumbnail(
-											'medium_large',
-											array(
-												'class'    => 'mmp-person__image',
-												'loading'  => 'lazy',
-												'decoding' => 'async',
-												'alt'      => '',
-											)
-										);
-										?>
-									<?php else : ?>
-										<span class="mmp-person__image mmp-person__image--placeholder" aria-hidden="true"></span>
-									<?php endif; ?>
-								</div>
-
-								<h3 class="mmp-person__name"><?php the_title(); ?></h3>
-
-								<?php if ( '' !== $mmp_position ) : ?>
-									<p class="mmp-person__position"><?php echo esc_html( $mmp_position ); ?></p>
-								<?php endif; ?>
-
-							</a>
-						</li>
-						<?php
+						mmp_child_person_card();
 					endwhile;
 
 					wp_reset_postdata();
@@ -238,24 +206,11 @@ get_header();
 		<?php
 	endif;
 
-	$mmp_contact_url = mmp_child_contact_url();
+	mmp_child_contact_band(
+		__( 'Speak with the firm.', 'mmp-law-child' ),
+		__( 'Initial enquiries are handled in confidence by a senior lawyer, not a form queue.', 'mmp-law-child' )
+	);
 	?>
-
-	<section class="mmp-about__cta mmp-band--dark" aria-labelledby="mmp-about-cta-heading">
-		<div class="mmp-shell mmp-about__cta-inner">
-
-			<h2 id="mmp-about-cta-heading" class="mmp-about__cta-heading">
-				<?php esc_html_e( 'Speak with the firm.', 'mmp-law-child' ); ?>
-			</h2>
-
-			<?php if ( '' !== $mmp_contact_url ) : ?>
-				<a class="mmp-link mmp-about__cta-link" href="<?php echo esc_url( $mmp_contact_url ); ?>">
-					<?php esc_html_e( 'Make an enquiry', 'mmp-law-child' ); ?>
-				</a>
-			<?php endif; ?>
-
-		</div>
-	</section>
 
 </main>
 

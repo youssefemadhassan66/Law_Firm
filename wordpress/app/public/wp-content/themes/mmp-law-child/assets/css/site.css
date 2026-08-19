@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Site-wide primitives and footer.
+
+   Loaded on every request (see mmp_child_style_manifest()), because the
+   footer renders on every template and needs the same shell, band and link
+   primitives the page templates use.
+
+   Template-specific layout stays in home.css / about.css. Nothing here should
+   assume it is on a particular page.
+
+   Logical properties only - no left/right/top/bottom.
+   ========================================================================== */
+
+/* Inner wrapper -------------------------------------------------------- */
+
+.mmp-shell {
+	margin-inline: auto;
+	max-inline-size: var(--mmp-content-max);
+	padding-inline: var(--mmp-gutter);
+}
+
+/* Bands ---------------------------------------------------------------- */
+
+/*
+ * Any full-width section on a dark ground. Setting the text colour once here
+ * means the accent overrides below can key off a single class instead of
+ * being repeated per section.
+ */
+.mmp-band--dark {
+	background: var(--mmp-color-navy-deep);
+	color: var(--mmp-color-light-text);
+}
+
+.mmp-band--dark h1,
+.mmp-band--dark h2,
+.mmp-band--dark h3 {
+	color: inherit;
+}
+
+/* Primitives ----------------------------------------------------------- */
+
+.mmp-eyebrow {
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-lg);
+	text-transform: uppercase;
+}
+
+/*
+ * On dark bands the text-safe copper is too dark to read, so the brand copper
+ * takes over. It only ever carries small accent text there, never body copy.
+ */
+.mmp-band--dark .mmp-eyebrow {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-rule {
+	background: var(--mmp-color-copper);
+	block-size: 2px;
+	border: 0;
+	inline-size: 6.5rem;
+	margin-block: var(--mmp-space-xl);
+	margin-inline: 0;
+}
+
+/*
+ * Text link with a copper underline that thickens on hover. Drawn as a
+ * background image rather than text-decoration so it can animate without
+ * shifting the baseline.
+ */
+.mmp-link {
+	background-image: linear-gradient( var(--mmp-color-copper), var(--mmp-color-copper) );
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 100% 1px;
+	color: inherit;
+	display: inline-block;
+	font-size: var(--mmp-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	padding-block-end: 0.35em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: background-size var(--mmp-transition-fast);
+}
+
+.mmp-link:hover,
+.mmp-link:focus-visible {
+	background-size: 100% 2px;
+}
+
+/*
+ * Buttons are declared here rather than reusing the .button styles in
+ * components.css: those target editor and form controls, and inheriting them
+ * would tie the site chrome to block-editor markup.
+ */
+.mmp-button {
+	background: var(--mmp-color-copper-ink);
+	border: 1px solid var(--mmp-color-copper-ink);
+	color: var(--mmp-color-light-text);
+	display: inline-block;
+	font-size: var(--mmp-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	padding-block: 0.85rem;
+	padding-inline: 1.75rem;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition:
+		background-color var(--mmp-transition-fast),
+		border-color var(--mmp-transition-fast),
+		color var(--mmp-transition-fast);
+}
+
+.mmp-button:hover,
+.mmp-button:focus-visible {
+	background: var(--mmp-color-navy-deep);
+	border-color: var(--mmp-color-navy-deep);
+	color: var(--mmp-color-light-text);
+}
+
+.mmp-button--ghost {
+	background: transparent;
+	border-color: currentColor;
+	color: inherit;
+}
+
+.mmp-button--ghost:hover,
+.mmp-button--ghost:focus-visible {
+	background: var(--mmp-color-copper);
+	border-color: var(--mmp-color-copper);
+	color: var(--mmp-color-navy-deep);
+}
+
+.mmp-band--dark .mmp-button {
+	background: var(--mmp-color-copper);
+	border-color: var(--mmp-color-copper);
+	color: var(--mmp-color-navy-deep);
+}
+
+.mmp-band--dark .mmp-button:hover,
+.mmp-band--dark .mmp-button:focus-visible {
+	background: var(--mmp-color-light-text);
+	border-color: var(--mmp-color-light-text);
+	color: var(--mmp-color-navy-deep);
+}
+
+.mmp-band--dark .mmp-button--ghost {
+	background: transparent;
+	border-color: currentColor;
+	color: inherit;
+}
+
+/* Available to screen readers, removed from the visual layout. */
+.mmp-visually-hidden {
+	block-size: 1px;
+	clip-path: inset(50%);
+	inline-size: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	white-space: nowrap;
+}
+
+/* Focus ---------------------------------------------------------------- */
+
+.mmp-home a:focus-visible,
+.mmp-about a:focus-visible,
+.mmp-footer a:focus-visible {
+	outline: 2px solid var(--mmp-color-focus);
+	outline-offset: 3px;
+}
+
+.mmp-band--dark a:focus-visible {
+	outline-color: var(--mmp-color-copper);
+}
+
+/* ==========================================================================
+   People
+
+   Shared by the front-page rail and the About page grid. The base is a plain
+   responsive grid; front-page.php's stylesheet converts it to a horizontal
+   rail at its own breakpoint. Card internals live here so the two pages
+   cannot drift apart.
+   ========================================================================== */
+
+.mmp-people__rail {
+	display: grid;
+	gap: var(--mmp-space-2xl) var(--mmp-space-xl);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+	list-style: none;
+	margin-block: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-person__link {
+	color: inherit;
+	display: block;
+	text-decoration: none;
+}
+
+.mmp-person__media {
+	aspect-ratio: 3 / 4;
+	background: var(--mmp-color-paper);
+	margin-block-end: var(--mmp-space-md);
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-person__image {
+	block-size: 100%;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	transition: transform 600ms var(--mmp-ease-out);
+}
+
+/*
+ * Shown only while a profile has no portrait. Deliberately abstract rather
+ * than a silhouette or an avatar: a placeholder face on a lawyer's card reads
+ * as a real person at a glance.
+ */
+.mmp-person__image--placeholder {
+	background:
+		linear-gradient(
+			160deg,
+			var(--mmp-color-navy-deep) 0%,
+			var(--mmp-color-navy) 55%,
+			var(--mmp-color-copper-dark) 100%
+		);
+	opacity: 0.35;
+}
+
+.mmp-person__link:hover .mmp-person__image,
+.mmp-person__link:focus-visible .mmp-person__image {
+	transform: scale(1.04);
+}
+
+.mmp-person__name {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.3;
+	margin-block: 0 0.25rem;
+}
+
+.mmp-person__position {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+	margin-block: 0;
+}
+
+/* ==========================================================================
+   Contact band
+
+   Rendered by mmp_child_contact_band(), so it closes both the front page and
+   the About page identically.
+   ========================================================================== */
+
+.mmp-contact {
+	background: var(--mmp-color-ivory);
+	border-block-start: var(--mmp-line);
+}
+
+.mmp-contact__inner {
+	display: grid;
+	gap: var(--mmp-space-2xl);
+	padding-block: var(--mmp-space-3xl);
+}
+
+@media (min-width: 55rem) {
+
+	.mmp-contact__inner {
+		align-items: center;
+		gap: var(--mmp-space-3xl);
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	}
+}
+
+.mmp-contact__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.12;
+	margin-block: 0 var(--mmp-space-md);
+	max-inline-size: 22ch;
+	text-wrap: balance;
+}
+
+.mmp-contact__body {
+	color: var(--mmp-color-ink-soft);
+	margin-block: 0;
+	max-inline-size: 46ch;
+}
+
+.mmp-contact__actions {
+	display: grid;
+	gap: var(--mmp-space-md);
+	justify-items: start;
+}
+
+.mmp-contact__line {
+	font-size: var(--mmp-text-sm);
+	margin-block: 0;
+}
+
+.mmp-contact__line a {
+	color: var(--mmp-color-navy-deep);
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-contact__line a:hover,
+.mmp-contact__line a:focus-visible {
+	color: var(--mmp-color-copper-ink);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+/*
+ * Rendered on 'generate_before_footer', which fires after GeneratePress has
+ * closed its own containers, so this is already full width on every template
+ * and needs no container reset.
+ */
+.mmp-footer {
+	position: relative;
+}
+
+.mmp-footer__inner {
+	display: grid;
+	gap: var(--mmp-space-2xl);
+	padding-block: var(--mmp-space-3xl);
+}
+
+@media (min-width: 48rem) {
+
+	.mmp-footer__inner {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+
+	/* Brand column is wider: it carries the summary paragraph. */
+	.mmp-footer__inner {
+		gap: var(--mmp-space-3xl) var(--mmp-space-2xl);
+		grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+	}
+}
+
+.mmp-footer__brand {
+	position: relative;
+}
+
+/*
+ * Second and final use of the arch motif. Small, low contrast, and sitting
+ * behind the wordmark rather than beside it, so it reads as a watermark and
+ * not as a repeat of the hero graphic.
+ */
+.mmp-footer__mark {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: 5.5rem;
+	inset-block-start: -0.75rem;
+	inset-inline-start: -1.25rem;
+	opacity: 0.22;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+.mmp-footer__wordmark {
+	font-family: var(--mmp-font-display);
+	font-size: 1.375rem;
+	line-height: 1.2;
+	margin-block: 0 var(--mmp-space-md);
+	max-inline-size: 20ch;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-footer__wordmark a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mmp-footer__wordmark a:hover {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-footer__summary {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-sm);
+	line-height: 1.6;
+	margin-block: 0 var(--mmp-space-lg);
+	max-inline-size: 40ch;
+	opacity: 0.78;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-footer__social {
+	margin-block: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-footer__heading {
+	color: var(--mmp-color-copper);
+	font-family: var(--mmp-font-body);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-lg);
+	text-transform: uppercase;
+}
+
+.mmp-footer__menu {
+	list-style: none;
+	margin-block: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-footer__menu li {
+	margin-block-end: var(--mmp-space-sm);
+}
+
+.mmp-footer__menu a,
+.mmp-footer__line a {
+	color: inherit;
+	font-size: var(--mmp-text-sm);
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-footer__menu a:hover,
+.mmp-footer__menu a:focus-visible,
+.mmp-footer__line a:hover,
+.mmp-footer__line a:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-footer__address {
+	font-size: var(--mmp-text-sm);
+	font-style: normal;
+	line-height: 1.6;
+	margin-block: 0 var(--mmp-space-md);
+	max-inline-size: 26ch;
+	opacity: 0.85;
+}
+
+.mmp-footer__line {
+	font-size: var(--mmp-text-sm);
+	margin-block: 0 var(--mmp-space-md);
+	opacity: 0.85;
+}
+
+.mmp-footer__line:last-child {
+	margin-block-end: 0;
+}
+
+.mmp-footer__line .mmp-button {
+	margin-block-start: var(--mmp-space-xs);
+	opacity: 1;
+}
+
+/* GeneratePress footer bar --------------------------------------------- */
+
+/*
+ * GeneratePress renders the copyright line in .site-footer, immediately after
+ * our markup. Toning it into the same dark ground keeps it reading as the
+ * base of one footer rather than a second, lighter strip.
+ */
+.site-footer {
+	background: var(--mmp-color-navy-deep);
+	color: var(--mmp-color-light-text);
+}
+
+.site-footer .site-info {
+	border-block-start: 1px solid rgb(255 255 255 / 12%);
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.06em;
+	margin-inline: auto;
+	max-inline-size: var(--mmp-content-max);
+	padding-block: var(--mmp-space-lg);
+	padding-inline: var(--mmp-gutter);
+}
+
+.site-footer .site-info a {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-copyright {
+	opacity: 0.7;
+}
+
+/* Motion ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-link,
+	.mmp-button,
+	.mmp-footer__menu a,
+	.mmp-footer__line a,
+	.mmp-contact__line a {
+		transition: none;
+	}
+
+	.mmp-person__image,
+	.mmp-person__link:hover .mmp-person__image,
+	.mmp-person__link:focus-visible .mmp-person__image {
+		transform: none;
+		transition: none;
+	}
+}
