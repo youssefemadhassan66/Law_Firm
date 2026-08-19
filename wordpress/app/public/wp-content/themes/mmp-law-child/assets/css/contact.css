@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Contact page.
+
+   Loaded only on page-contact.php (see mmp_child_style_manifest()).
+   Depends on site.css for .mmp-shell, .mmp-eyebrow, .mmp-rule, .mmp-link,
+   .mmp-button and .mmp-band--dark.
+
+   Band rhythm: navy header, paper direct routes, ivory enquiry. Three bands
+   only. A contact page that scrolls is a contact page that has buried its
+   telephone number, so nothing is here that does not help someone get in
+   touch. The shared closing contact band is deliberately omitted - it would
+   invite the reader to the page they are already reading.
+
+   Several rules below clear physical margins that neither GeneratePress nor
+   the user-agent stylesheet expresses logically. They are marked where they
+   appear; removing them breaks the moment the site runs in Arabic.
+
+   Logical properties only - no left/right/top/bottom.
+   ========================================================================== */
+
+/*
+ * Local tokens, following the same convention as --mmp-header-h in
+ * header.css: declared here because tokens.css is reviewed separately, and
+ * to be folded into it once approved. The error red is the only hue on the
+ * site outside the navy/copper/paper palette, which is the point - a
+ * validation message has to read as an interruption.
+ */
+:root {
+	--mmp-color-error: #a3242b;
+	--mmp-color-error: oklch(48% 0.16 25);
+	--mmp-field-bg: var(--mmp-color-paper);
+}
+
+.mmp-contact-page {
+	display: block;
+}
+
+/* Header --------------------------------------------------------------- */
+
+/*
+ * The site header floats over this band on canvas templates, so the leading
+ * padding has to clear it as well as space the content.
+ */
+.mmp-contact-page__header-inner {
+	padding-block: calc(var(--mmp-header-h) + var(--mmp-space-3xl)) var(--mmp-space-3xl);
+}
+
+.mmp-contact-page__heading {
+	color: inherit;
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1.04;
+	margin-block: 0;
+	max-inline-size: 14ch;
+	text-wrap: balance;
+}
+
+.mmp-contact-page__lede {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-lead);
+	line-height: 1.5;
+	margin-block: 0;
+	max-inline-size: 46ch;
+	opacity: 0.86;
+}
+
+/* Direct routes --------------------------------------------------------
+   Above the form on purpose. Someone with a live problem wants a telephone
+   number, not a text box.
+   --------------------------------------------------------------------- */
+
+.mmp-routes {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-routes__inner {
+	padding-block: var(--mmp-space-section) var(--mmp-space-3xl);
+}
+
+.mmp-routes__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.15;
+	margin-block: 0 var(--mmp-space-2xl);
+	max-inline-size: 22ch;
+	text-wrap: balance;
+}
+
+/*
+ * margin-inline: 0 is not redundant. GeneratePress ships
+ * `ul { margin: 0 0 1.5em 3em }`, a physical left margin that neither
+ * margin-block nor padding-inline-start clears.
+ */
+.mmp-routes__list {
+	display: grid;
+	gap: var(--mmp-space-xl) var(--mmp-space-2xl);
+	list-style: none;
+	margin-block: 0;
+	margin-inline: 0;
+	padding-inline-start: 0;
+}
+
+@media (min-width: 40rem) {
+
+	.mmp-routes__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-routes__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.mmp-route {
+	border-block-start: var(--mmp-line);
+	padding-block-start: var(--mmp-space-md);
+}
+
+.mmp-route__label {
+	color: var(--mmp-color-copper-ink);
+	font-family: var(--mmp-font-body);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-sm);
+	text-transform: uppercase;
+}
+
+.mmp-route__value {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: 1.125rem;
+	line-height: 1.4;
+	margin-block: 0;
+}
+
+/*
+ * The address arrives as a textarea value rendered through nl2br(), so it is
+ * a run of <br> inside one paragraph. Slightly tighter leading keeps it
+ * reading as a postal block rather than as prose.
+ */
+.mmp-route__value--address {
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.mmp-route__value a {
+	color: inherit;
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-route__value a:hover,
+.mmp-route__value a:focus-visible {
+	color: var(--mmp-color-copper-ink);
+}
+
+.mmp-route__aside {
+	margin-block: var(--mmp-space-sm) 0;
+}
+
+/* Enquiry band ---------------------------------------------------------- */
+
+.mmp-enquiry {
+	background: var(--mmp-color-ivory);
+}
+
+.mmp-enquiry__inner {
+	display: grid;
+	gap: var(--mmp-space-3xl);
+	padding-block: var(--mmp-space-section);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-enquiry__inner {
+		align-items: start;
+		gap: var(--mmp-space-3xl);
+		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+	}
+}
+
+.mmp-enquiry__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h3);
+	font-weight: 400;
+	line-height: 1.15;
+	margin-block: 0;
+	max-inline-size: 16ch;
+	text-wrap: balance;
+}
+
+/*
+ * Carries .entry-content as well, so block editor output inherits the
+ * spacing already defined in layout.css. Only the measure is set here.
+ */
+.mmp-enquiry__prose {
+	color: var(--mmp-color-ink);
+	margin-block-start: var(--mmp-space-lg);
+	max-inline-size: 42ch;
+}
+
+.mmp-enquiry__prose > :first-child {
+	margin-block-start: 0;
+}
+
+/*
+ * The handling note. Smaller and set off by a copper rule: it is a
+ * professional caveat, so it has to be readable and unmissable without
+ * competing with the form beside it.
+ */
+.mmp-enquiry__note {
+	border-inline-start: 2px solid var(--mmp-color-copper);
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+	line-height: 1.6;
+	margin-block: var(--mmp-space-xl) 0;
+	max-inline-size: 44ch;
+	padding-inline-start: var(--mmp-space-md);
+}
+
+/* Notices --------------------------------------------------------------- */
+
+.mmp-notice {
+	border-inline-start: 3px solid var(--mmp-color-copper);
+	font-size: var(--mmp-text-body);
+	line-height: 1.5;
+	margin-block: 0 var(--mmp-space-xl);
+	max-inline-size: 52ch;
+	padding-block: var(--mmp-space-sm);
+	padding-inline-start: var(--mmp-space-md);
+}
+
+.mmp-notice--sent {
+	color: var(--mmp-color-navy-deep);
+}
+
+.mmp-notice--error {
+	border-inline-start-color: var(--mmp-color-error);
+	color: var(--mmp-color-error);
+}
+
+/* Form ------------------------------------------------------------------ */
+
+/*
+ * The honeypot. Moved off-screen rather than display:none, because some bots
+ * skip hidden fields. A negative inset never produces a scrollbar, so this
+ * cannot widen the page the way a positive offset would.
+ */
+.mmp-form__trap {
+	block-size: 1px;
+	inline-size: 1px;
+	inset-inline-start: -10000px;
+	overflow: hidden;
+	position: absolute;
+}
+
+.mmp-form__grid {
+	display: grid;
+	gap: var(--mmp-space-lg);
+}
+
+@media (min-width: 40rem) {
+
+	.mmp-form__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mmp-field--wide {
+		grid-column: 1 / -1;
+	}
+}
+
+/*
+ * Every field is a <p>, so the inherited bottom margin has to go: the grid
+ * gap above is what spaces them, and leaving both would double the rhythm.
+ */
+.mmp-field {
+	display: grid;
+	gap: var(--mmp-space-2xs);
+	margin-block: 0;
+}
+
+.mmp-field__label {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-body);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.mmp-field__required {
+	color: var(--mmp-color-copper-ink);
+	margin-inline-start: 0.25em;
+}
+
+/*
+ * GeneratePress styles form controls with `border: 1px solid` and no colour,
+ * which resolves to currentColor and gives near-black boxes. Everything here
+ * is a deliberate override of that, not decoration for its own sake.
+ */
+.mmp-field__control {
+	background: var(--mmp-field-bg);
+	border: 1px solid var(--mmp-color-line);
+	border-radius: 0;
+	color: var(--mmp-color-ink);
+	font-family: var(--mmp-font-body);
+	font-size: var(--mmp-text-body);
+	inline-size: 100%;
+	line-height: 1.5;
+	max-inline-size: 100%;
+	padding-block: 0.7rem;
+	padding-inline: 0.85rem;
+	transition:
+		border-color var(--mmp-transition-fast),
+		box-shadow var(--mmp-transition-fast);
+}
+
+.mmp-field__control--text {
+	line-height: 1.6;
+	resize: vertical;
+}
+
+/*
+ * A select inherits none of the input padding on its own in every engine, and
+ * the default arrow sits on the physical right. Left to the engine so it
+ * follows the writing direction rather than being drawn in by hand.
+ */
+.mmp-field__control--select {
+	appearance: auto;
+	block-size: auto;
+}
+
+.mmp-field__control:hover {
+	border-color: var(--mmp-color-ink-soft);
+}
+
+/*
+ * The focus ring is drawn as a border colour change plus a box-shadow rather
+ * than an outline, because an outline on a control this size reads as a
+ * second border. The shadow is what carries the required contrast.
+ */
+.mmp-field__control:focus-visible {
+	border-color: var(--mmp-color-copper);
+	box-shadow: 0 0 0 2px var(--mmp-color-copper);
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.mmp-field__control[aria-invalid="true"] {
+	border-color: var(--mmp-color-error);
+}
+
+.mmp-field__error {
+	color: var(--mmp-color-error);
+	font-size: var(--mmp-text-sm);
+	line-height: 1.4;
+}
+
+/* Consent row ----------------------------------------------------------- */
+
+/*
+ * Laid out as a grid rather than an inline run so the message can sit under
+ * the label without lining up beneath the checkbox.
+ */
+.mmp-field--check {
+	align-items: start;
+	column-gap: var(--mmp-space-sm);
+	grid-template-columns: auto minmax(0, 1fr);
+	margin-block-start: var(--mmp-space-xl);
+	max-inline-size: 52ch;
+}
+
+.mmp-field__check {
+	block-size: 1.15rem;
+	inline-size: 1.15rem;
+	margin-block-start: 0.15rem;
+}
+
+.mmp-field__consent {
+	color: var(--mmp-color-ink);
+	font-size: var(--mmp-text-sm);
+	line-height: 1.55;
+}
+
+/*
+ * The error belongs to the whole row, so it spans both columns instead of
+ * being indented under the label.
+ */
+.mmp-field--check .mmp-field__error {
+	grid-column: 1 / -1;
+}
+
+/* Submit ---------------------------------------------------------------- */
+
+.mmp-form__actions {
+	margin-block: var(--mmp-space-xl) 0;
+}
+
+/*
+ * .mmp-button was written for anchors. On a <button> the font does not
+ * inherit and the pointer cursor is not implied, so both are restated.
+ */
+.mmp-form .mmp-button {
+	cursor: pointer;
+	font-family: var(--mmp-font-body);
+}
+
+/* Focus ----------------------------------------------------------------- */
+
+/*
+ * site.css scopes the link focus ring to .mmp-home, .mmp-about and
+ * .mmp-footer, none of which wrap this template.
+ */
+.mmp-contact-page a:focus-visible {
+	outline: 2px solid var(--mmp-color-focus);
+	outline-offset: 3px;
+}
+
+/* Motion ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-field__control,
+	.mmp-route__value a {
+		transition: none;
+	}
+}

@@ -35,6 +35,14 @@ require_once get_stylesheet_directory() . '/inc/content.php';
 require_once get_stylesheet_directory() . '/inc/header.php';
 require_once get_stylesheet_directory() . '/inc/footer.php';
 
+/*
+ * The enquiry form is the one piece of behaviour in the theme. It registers
+ * its own admin-post handlers on load. See the file header for why it is
+ * here rather than in mmp-law-core, and what to delete if a form plugin is
+ * licensed later.
+ */
+require_once get_stylesheet_directory() . '/inc/contact-form.php';
+
 /* -----------------------------------------------------------------------
  * Template awareness
  *
@@ -104,6 +112,7 @@ function mmp_child_canvas_templates(): array {
 	return array(
 		'front-page.php',
 		'page-about.php',
+		'page-contact.php',
 	);
 }
 
@@ -122,6 +131,13 @@ function mmp_child_is_canvas(): bool {
  */
 function mmp_child_is_about(): bool {
 	return mmp_child_is_template( 'page-about.php' );
+}
+
+/**
+ * Whether the current request is the Contact template.
+ */
+function mmp_child_is_contact(): bool {
+	return mmp_child_is_template( 'page-contact.php' );
 }
 
 /**
@@ -230,6 +246,12 @@ function mmp_child_style_manifest(): array {
 			'file'      => 'assets/css/about.css',
 			'deps'      => array( 'mmp-site' ),
 			'condition' => 'mmp_child_is_about',
+		),
+		array(
+			'handle'    => 'mmp-contact',
+			'file'      => 'assets/css/contact.css',
+			'deps'      => array( 'mmp-site' ),
+			'condition' => 'mmp_child_is_contact',
 		),
 	);
 }
