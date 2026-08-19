@@ -19,8 +19,14 @@
 
 /* Header --------------------------------------------------------------- */
 
+/*
+ * The header floats over this band on canvas templates, so the leading
+ * padding has to clear it as well as space the content. The front-page hero
+ * needs no equivalent: its own leading padding already exceeds the header
+ * height and its content is vertically centred.
+ */
 .mmp-about__header-inner {
-	padding-block: var(--mmp-space-3xl);
+	padding-block: calc(var(--mmp-header-h) + var(--mmp-space-3xl)) var(--mmp-space-3xl);
 }
 
 .mmp-about__heading {
@@ -137,6 +143,7 @@
 	gap: var(--mmp-space-2xl);
 	list-style: none;
 	margin-block: 0;
+	margin-inline: 0;
 	padding-inline-start: 0;
 }
 

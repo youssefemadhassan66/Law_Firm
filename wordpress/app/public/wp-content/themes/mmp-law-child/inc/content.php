@@ -342,3 +342,20 @@ function mmp_child_insights_query( int $limit = 3 ): WP_Query {
 		)
 	);
 }
+
+/**
+ * LinkedIn glyph.
+ *
+ * Inline rather than an icon font or a sprite so it inherits currentColor and
+ * costs no extra request. Decorative here: every call site pairs it with a
+ * visually hidden label, so it is hidden from assistive technology.
+ */
+function mmp_child_linkedin_icon(): void {
+	echo '<svg class="mmp-icon mmp-icon--linkedin" viewBox="0 0 24 24" fill="currentColor"'
+		. ' aria-hidden="true" focusable="false">'
+		. '<path d="M6.94 5.5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0Z" />'
+		. '<path d="M3.2 8.98h3.6V21H3.2V8.98Z" />'
+		. '<path d="M9.06 8.98h3.45v1.64h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.31 2.36 4.31 5.42V21h-3.6'
+		. 'v-5.89c0-1.41-.03-3.22-1.98-3.22-1.98 0-2.28 1.53-2.28 3.11V21H9.06V8.98Z" />'
+		. '</svg>';
+}

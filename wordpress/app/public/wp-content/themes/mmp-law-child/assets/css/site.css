@@ -14,6 +14,7 @@
 /* Inner wrapper -------------------------------------------------------- */
 
 .mmp-shell {
+	inline-size: 100%;
 	margin-inline: auto;
 	max-inline-size: var(--mmp-content-max);
 	padding-inline: var(--mmp-gutter);
@@ -193,6 +194,7 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
 	list-style: none;
 	margin-block: 0;
+	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
@@ -427,6 +429,7 @@
 .mmp-footer__menu {
 	list-style: none;
 	margin-block: 0;
+	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
@@ -483,6 +486,14 @@
 .site-footer {
 	background: var(--mmp-color-navy-deep);
 	color: var(--mmp-color-light-text);
+
+	/*
+	 * GeneratePress separates the footer bar from the content above it with a
+	 * top margin. Our footer is directly above it and shares its background,
+	 * so that margin showed as a strip of page background cutting the dark
+	 * band in two.
+	 */
+	margin-block-start: 0;
 }
 
 .site-footer .site-info {
@@ -520,5 +531,151 @@
 	.mmp-person__link:focus-visible .mmp-person__image {
 		transform: none;
 		transition: none;
+	}
+}
+
+/* ==========================================================================
+   Pill button
+
+   The rounded counterpart to .mmp-button. Used where the call to action sits
+   inside a column of text rather than at the end of a band - the footer
+   enquiry link and the overlay menu - so it reads as an invitation rather
+   than as the page's primary action.
+   ========================================================================== */
+
+.mmp-pill {
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	color: inherit;
+	display: inline-block;
+	font-size: var(--mmp-text-sm);
+	letter-spacing: 0.1em;
+	padding-block: 0.8rem;
+	padding-inline: 1.9rem;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition:
+		background-color var(--mmp-transition-fast),
+		color var(--mmp-transition-fast);
+}
+
+.mmp-pill:hover,
+.mmp-pill:focus-visible {
+	background: var(--mmp-color-copper);
+	border-color: var(--mmp-color-copper);
+	color: var(--mmp-color-navy-deep);
+}
+
+/* ==========================================================================
+   Footer additions
+   ========================================================================== */
+
+.mmp-footer__social-link {
+	align-items: center;
+	color: inherit;
+	display: inline-flex;
+	font-size: var(--mmp-text-sm);
+	gap: var(--mmp-space-sm);
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-footer__social-link:hover,
+.mmp-footer__social-link:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-footer__social-link span {
+	text-decoration: underline;
+	text-decoration-color: rgb(255 255 255 / 30%);
+	text-underline-offset: 0.25em;
+}
+
+.mmp-footer__invite {
+	font-size: var(--mmp-text-sm);
+	line-height: 1.6;
+	margin-block: 0 var(--mmp-space-lg);
+	max-inline-size: 34ch;
+	opacity: 0.8;
+}
+
+/*
+ * The enquiry pill is the one element in the footer that should not fade
+ * with the surrounding text.
+ */
+.mmp-footer__line .mmp-pill {
+	margin-block-start: var(--mmp-space-xs);
+	opacity: 1;
+}
+
+/* Back to top ----------------------------------------------------------
+   A plain anchor to the site container, so it works before nav.js runs and
+   without JavaScript at all. The script only adds .is-visible and the smooth
+   scroll.
+   --------------------------------------------------------------------- */
+
+.mmp-to-top {
+	align-items: center;
+	background: var(--mmp-color-navy-deep);
+	block-size: 2.75rem;
+	border: 1px solid rgb(255 255 255 / 20%);
+	color: var(--mmp-color-light-text);
+	display: flex;
+	inline-size: 2.75rem;
+	inset-block-end: var(--mmp-space-lg);
+	inset-inline-end: var(--mmp-space-lg);
+	justify-content: center;
+	position: fixed;
+	text-decoration: none;
+	transition:
+		background-color var(--mmp-transition-fast),
+		opacity var(--mmp-transition-fast),
+		transform var(--mmp-transition-fast);
+	z-index: var(--mmp-z-header);
+}
+
+.mmp-to-top:hover,
+.mmp-to-top:focus-visible {
+	background: var(--mmp-color-copper);
+	color: var(--mmp-color-navy-deep);
+}
+
+/*
+ * Out of the way until the reader has scrolled. Only applied once scripts are
+ * running, so a script-less page keeps a permanently visible control rather
+ * than one that can never appear.
+ */
+.js .mmp-to-top {
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(0.5rem);
+}
+
+.js .mmp-to-top.is-visible {
+	opacity: 1;
+	pointer-events: auto;
+	transform: none;
+}
+
+/* Chevron drawn from two borders rather than shipped as an icon. */
+.mmp-to-top__arrow {
+	block-size: 0.55rem;
+	border-block-start: 1.5px solid currentColor;
+	border-inline-start: 1.5px solid currentColor;
+	display: block;
+	inline-size: 0.55rem;
+	transform: translateY(0.15rem) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-pill,
+	.mmp-footer__social-link,
+	.mmp-to-top {
+		transition: none;
+	}
+
+	.js .mmp-to-top {
+		transform: none;
 	}
 }

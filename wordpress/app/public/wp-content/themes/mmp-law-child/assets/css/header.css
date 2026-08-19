@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Site header and overlay menu.
+
+   Loaded on every request. Depends on site.css for .mmp-shell,
+   .mmp-visually-hidden and the focus rules.
+
+   The header is fixed to the top of the viewport on every template. On the
+   two templates that open with a full-width dark band it starts transparent
+   and sits over that band; everywhere else it carries its own background and
+   the site container is padded to clear it.
+
+   Progressive enhancement: the overlay panel is only hidden once the document
+   has been marked as running scripts (html.js, set by the inline flag in
+   inc/header.php). Without scripts the menu button is hidden and the panel
+   renders as a plain block of links under the header, so navigation still
+   works.
+
+   Logical properties only - no left/right/top/bottom.
+   ========================================================================== */
+
+/*
+ * Belongs in tokens.css once this phase is reviewed. Kept local for now so
+ * the token file stays under its current owner.
+ */
+:root {
+	--mmp-header-h: 4.5rem;
+	--mmp-z-menu: 60;
+}
+
+@media (min-width: 62rem) {
+
+	:root {
+		--mmp-header-h: 5.75rem;
+	}
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.mmp-header {
+	inline-size: 100%;
+	inset-block-start: 0;
+	inset-inline: 0;
+	position: fixed;
+	transition:
+		background-color var(--mmp-transition-fast),
+		box-shadow var(--mmp-transition-fast);
+	z-index: var(--mmp-z-header);
+}
+
+.mmp-header__inner {
+	align-items: center;
+	color: var(--mmp-color-light-text);
+	display: flex;
+	gap: var(--mmp-space-lg);
+	justify-content: space-between;
+	min-block-size: var(--mmp-header-h);
+}
+
+/*
+ * Transparent over the opening dark band. A soft gradient rather than a flat
+ * fill so the header edge does not draw a line across a hero photograph.
+ */
+.mmp-header--floats {
+	background: linear-gradient(
+		to bottom,
+		color-mix(in oklch, var(--mmp-color-navy-deep) 55%, transparent) 0%,
+		transparent 100%
+	);
+}
+
+.mmp-header--solid,
+.mmp-header.is-scrolled {
+	background: var(--mmp-color-navy-deep);
+	box-shadow: 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+/* Clearance for the templates the header does not float over. */
+.mmp-header-fixed #page {
+	padding-block-start: var(--mmp-header-h);
+}
+
+/* Brand ---------------------------------------------------------------- */
+
+.mmp-brand {
+	align-items: baseline;
+	color: inherit;
+	column-gap: var(--mmp-space-sm);
+	display: flex;
+	flex-wrap: wrap;
+	text-decoration: none;
+}
+
+.mmp-brand__logo {
+	block-size: auto;
+	display: block;
+	inline-size: auto;
+	max-block-size: calc(var(--mmp-header-h) - 2rem);
+	max-inline-size: min(60vw, 16rem);
+}
+
+.mmp-brand__name {
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+	letter-spacing: 0.06em;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+/*
+ * The tagline is the second line of the wordmark, not a sentence. It is
+ * dropped on narrow screens where it would wrap and stop reading as a mark.
+ */
+.mmp-brand__tagline {
+	display: none;
+	font-size: var(--mmp-text-xs);
+	letter-spacing: 0.22em;
+	opacity: 0.7;
+	text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+
+	.mmp-brand__tagline {
+		display: inline;
+	}
+}
+
+.mmp-header__brand:hover .mmp-brand__name,
+.mmp-header__brand:focus-visible .mmp-brand__name {
+	color: var(--mmp-color-copper);
+}
+
+/* Actions -------------------------------------------------------------- */
+
+.mmp-header__actions {
+	align-items: center;
+	display: flex;
+	gap: var(--mmp-space-md);
+}
+
+@media (min-width: 48rem) {
+
+	.mmp-header__actions {
+		gap: var(--mmp-space-lg);
+	}
+}
+
+.mmp-header__cta {
+	color: inherit;
+	display: none;
+	font-size: var(--mmp-text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color var(--mmp-transition-fast);
+}
+
+/*
+ * Hidden on small screens rather than shrunk: the same link is the first
+ * thing in the overlay, so nothing is lost by dropping it from the bar.
+ */
+@media (min-width: 48rem) {
+
+	.mmp-header__cta {
+		display: inline-block;
+	}
+}
+
+.mmp-header__cta:hover,
+.mmp-header__cta:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-header__social {
+	align-items: center;
+	color: inherit;
+	display: inline-flex;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-header__social:hover,
+.mmp-header__social:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-icon {
+	block-size: 1.25rem;
+	display: block;
+	inline-size: 1.25rem;
+}
+
+/*
+ * Hairline separators between the three action items, drawn on the elements
+ * that follow the first one so no extra markup is needed.
+ */
+@media (min-width: 48rem) {
+
+	.mmp-header__social,
+	.mmp-header__toggle {
+		border-inline-start: 1px solid rgb(255 255 255 / 24%);
+		padding-inline-start: var(--mmp-space-lg);
+	}
+}
+
+/* Menu button ---------------------------------------------------------- */
+
+.mmp-header__toggle {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	gap: var(--mmp-space-sm);
+	padding-block: 0.35rem;
+	padding-inline: 0;
+	transition: color var(--mmp-transition-fast);
+}
+
+.no-js .mmp-header__toggle {
+	display: none;
+}
+
+/*
+ * components.css styles bare <button> elements, including a filled hover
+ * state. These two controls are chrome rather than form buttons, so the
+ * background is cleared explicitly in every state, not just the base one.
+ */
+.mmp-header__toggle:hover,
+.mmp-header__toggle:focus-visible {
+	background: none;
+	color: var(--mmp-color-copper);
+}
+
+.mmp-header__toggle-text {
+	font-family: var(--mmp-font-display);
+	font-size: 1.0625rem;
+	letter-spacing: 0.02em;
+}
+
+/*
+ * Two rules of unequal length. The shorter one is the tell that this is a
+ * menu control rather than a decorative mark, and it lines up with the
+ * asymmetry already used by .mmp-rule elsewhere on the site.
+ */
+.mmp-header__burger {
+	block-size: 0.5rem;
+	border-block-end: 1.5px solid currentColor;
+	border-block-start: 1.5px solid currentColor;
+	display: block;
+	inline-size: 1.25rem;
+}
+
+.mmp-header__toggle:hover .mmp-header__burger {
+	border-block-end-color: var(--mmp-color-copper);
+}
+
+/* ==========================================================================
+   Overlay menu
+   ========================================================================== */
+
+.mmp-menu {
+	inset: 0;
+	position: fixed;
+	z-index: var(--mmp-z-menu);
+}
+
+/*
+ * Only hidden once scripts are confirmed. Kept in the accessibility tree
+ * position it occupies rather than display:none so the transition has
+ * something to animate; nav.js sets inert while it is closed, which is what
+ * actually keeps it out of the tab order.
+ */
+.js .mmp-menu {
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		opacity 320ms var(--mmp-ease-out),
+		visibility 0s linear 320ms;
+	visibility: hidden;
+}
+
+.js .mmp-menu[data-open="true"] {
+	opacity: 1;
+	pointer-events: auto;
+	transition:
+		opacity 320ms var(--mmp-ease-out),
+		visibility 0s;
+	visibility: visible;
+}
+
+/*
+ * Without scripts the panel is simply the next band on the page, below the
+ * fixed header, and the close button has nothing to do.
+ */
+.no-js .mmp-menu {
+	position: static;
+}
+
+.no-js .mmp-menu__close {
+	display: none;
+}
+
+.mmp-menu__panel {
+	background: var(--mmp-color-navy-deep);
+	block-size: 100%;
+	color: var(--mmp-color-light-text);
+	display: grid;
+	grid-template-rows: auto 1fr;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	position: relative;
+}
+
+.no-js .mmp-menu__panel {
+	block-size: auto;
+	padding-block-start: var(--mmp-header-h);
+}
+
+/* Top row -------------------------------------------------------------- */
+
+.mmp-menu__top {
+	align-items: center;
+	display: flex;
+	gap: var(--mmp-space-lg);
+	justify-content: space-between;
+	min-block-size: var(--mmp-header-h);
+}
+
+.no-js .mmp-menu__top {
+	display: none;
+}
+
+.mmp-menu__controls {
+	align-items: center;
+	display: flex;
+	gap: var(--mmp-space-lg);
+}
+
+.mmp-menu__social {
+	align-items: center;
+	color: inherit;
+	display: inline-flex;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-menu__social:hover,
+.mmp-menu__social:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+.mmp-menu__close {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	gap: var(--mmp-space-sm);
+	padding-block: 0.35rem;
+	padding-inline: 0;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-menu__close:hover,
+.mmp-menu__close:focus-visible {
+	background: none;
+	color: var(--mmp-color-copper);
+}
+
+.mmp-menu__close-text {
+	font-family: var(--mmp-font-display);
+	font-size: 1.0625rem;
+	letter-spacing: 0.02em;
+}
+
+.mmp-menu__cross {
+	block-size: 1rem;
+	display: block;
+	inline-size: 1rem;
+	position: relative;
+}
+
+.mmp-menu__cross::before,
+.mmp-menu__cross::after {
+	background: currentColor;
+	block-size: 1.5px;
+	content: "";
+	inline-size: 100%;
+	inset-block-start: 50%;
+	inset-inline-start: 0;
+	position: absolute;
+}
+
+.mmp-menu__cross::before {
+	transform: rotate(45deg);
+}
+
+.mmp-menu__cross::after {
+	transform: rotate(-45deg);
+}
+
+/* Body ----------------------------------------------------------------- */
+
+.mmp-menu__body {
+	align-content: center;
+	display: grid;
+	gap: var(--mmp-space-2xl);
+	padding-block: var(--mmp-space-2xl);
+	position: relative;
+	z-index: 1;
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-menu__body {
+		align-items: center;
+		gap: var(--mmp-space-3xl);
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	}
+}
+
+/*
+ * The nav column has to be allowed to shrink: a grid item defaults to a
+ * min-inline-size of its widest content, and one long menu label would push
+ * the aside column off the panel rather than wrap.
+ */
+.mmp-menu__nav {
+	min-inline-size: 0;
+}
+
+.mmp-menu__list {
+	list-style: none;
+	margin-block: 0;
+	margin-inline: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-menu__list li {
+	border-block-end: 1px solid rgb(255 255 255 / 10%);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-menu__list li {
+		border-block-end: 0;
+	}
+}
+
+.mmp-menu__list a {
+	color: inherit;
+	display: block;
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.75rem, 5vw, 3.25rem);
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	padding-block: var(--mmp-space-sm);
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-menu__list a {
+		padding-block: 0.35rem;
+	}
+}
+
+.mmp-menu__list a:hover,
+.mmp-menu__list a:focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+/* The page you are already on is marked rather than left as a live link. */
+.mmp-menu__list .current-menu-item > a,
+.mmp-menu__list .current_page_item > a {
+	color: var(--mmp-color-copper);
+}
+
+/*
+ * Items rise into place one after another when the panel opens. The delay is
+ * capped at six items; anything past that arrives with the sixth rather than
+ * making the last item of a long menu wait.
+ */
+.js .mmp-menu__list li {
+	opacity: 0;
+	transform: translateY(0.75rem);
+	transition:
+		opacity 420ms var(--mmp-ease-out),
+		transform 420ms var(--mmp-ease-out);
+}
+
+.js .mmp-menu[data-open="true"] .mmp-menu__list li {
+	opacity: 1;
+	transform: none;
+}
+
+.js .mmp-menu__list li:nth-child(1) { transition-delay: 80ms; }
+.js .mmp-menu__list li:nth-child(2) { transition-delay: 130ms; }
+.js .mmp-menu__list li:nth-child(3) { transition-delay: 180ms; }
+.js .mmp-menu__list li:nth-child(4) { transition-delay: 230ms; }
+.js .mmp-menu__list li:nth-child(5) { transition-delay: 280ms; }
+.js .mmp-menu__list li:nth-child(n+6) { transition-delay: 330ms; }
+
+/* Aside ---------------------------------------------------------------- */
+
+.mmp-menu__aside {
+	border-block-start: 1px solid rgb(255 255 255 / 14%);
+	padding-block-start: var(--mmp-space-xl);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-menu__aside {
+		border-block-start: 0;
+		border-inline-start: 1px solid rgb(255 255 255 / 14%);
+		padding-block-start: 0;
+		padding-inline-start: var(--mmp-space-2xl);
+	}
+}
+
+.mmp-menu__label {
+	color: var(--mmp-color-copper);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-xs);
+	text-transform: uppercase;
+}
+
+.mmp-menu__address {
+	font-size: var(--mmp-text-sm);
+	font-style: normal;
+	line-height: 1.6;
+	margin-block: 0 var(--mmp-space-lg);
+	max-inline-size: 26ch;
+	opacity: 0.85;
+}
+
+.mmp-menu__line {
+	font-size: var(--mmp-text-sm);
+	margin-block: 0 var(--mmp-space-lg);
+}
+
+.mmp-menu__line:last-child {
+	margin-block-end: 0;
+}
+
+.mmp-menu__line a:not(.mmp-pill) {
+	color: inherit;
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-menu__line a:not(.mmp-pill):hover,
+.mmp-menu__line a:not(.mmp-pill):focus-visible {
+	color: var(--mmp-color-copper);
+}
+
+/*
+ * Third and last use of the arch motif. Large, very low contrast and behind
+ * the panel content, where it works as a ground rather than as a graphic.
+ */
+.mmp-menu__mark {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: clamp(12rem, 26vw, 22rem);
+	inset-block-end: -2rem;
+	inset-inline-end: -2rem;
+	opacity: 0.12;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+.no-js .mmp-menu__mark {
+	display: none;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-header,
+	.mmp-header__cta,
+	.mmp-header__social,
+	.mmp-header__toggle,
+	.mmp-menu__close,
+	.mmp-menu__social,
+	.mmp-menu__list a,
+	.mmp-menu__line a {
+		transition: none;
+	}
+
+	.js .mmp-menu {
+		transition: none;
+	}
+
+	.js .mmp-menu__list li {
+		opacity: 1;
+		transform: none;
+		transition: none;
+		transition-delay: 0s;
+	}
+}

@@ -26,11 +26,13 @@ define( 'MMP_CHILD_VERSION', (string) wp_get_theme()->get( 'Version' ) );
 /* -----------------------------------------------------------------------
  * Includes
  *
- * content.php holds the read helpers the templates share. footer.php renders
- * the site footer and registers its own hooks on load.
+ * content.php holds the read helpers the templates share. header.php and
+ * footer.php render the site chrome and register their own hooks on load.
+ * header.php also unhooks the GeneratePress header and navigation.
  * -------------------------------------------------------------------- */
 
 require_once get_stylesheet_directory() . '/inc/content.php';
+require_once get_stylesheet_directory() . '/inc/header.php';
 require_once get_stylesheet_directory() . '/inc/footer.php';
 
 /* -----------------------------------------------------------------------
@@ -207,6 +209,11 @@ function mmp_child_style_manifest(): array {
 			'deps'   => array( 'mmp-components' ),
 		),
 		array(
+			'handle' => 'mmp-header',
+			'file'   => 'assets/css/header.css',
+			'deps'   => array( 'mmp-site' ),
+		),
+		array(
 			'handle'    => 'mmp-page-shell',
 			'file'      => 'assets/css/page-shell.css',
 			'deps'      => array( 'mmp-site' ),
@@ -272,6 +279,43 @@ function mmp_child_enqueue_styles(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'mmp_child_enqueue_styles', 20 );
+
+/* -----------------------------------------------------------------------
+ * Scripts
+ * -------------------------------------------------------------------- */
+
+/**
+ * Enqueue the header script.
+ *
+ * Deferred rather than loaded in the head: everything it touches is markup,
+ * not layout, and the one thing that has to run before first paint - the
+ * no-js class swap - is printed inline by inc/header.php instead.
+ *
+ * No dependencies, so nothing here pulls jQuery onto the front end.
+ */
+function mmp_child_enqueue_scripts(): void {
+	$path = get_stylesheet_directory() . '/assets/js/nav.js';
+
+	if ( ! file_exists( $path ) ) {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			error_log( '[mmp-law-child] Missing script: assets/js/nav.js' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
+		return;
+	}
+
+	wp_enqueue_script(
+		'mmp-nav',
+		get_stylesheet_directory_uri() . '/assets/js/nav.js',
+		array(),
+		(string) filemtime( $path ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mmp_child_enqueue_scripts', 20 );
 
 /* -----------------------------------------------------------------------
  * Setup

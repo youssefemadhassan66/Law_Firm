@@ -25,33 +25,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Fallback footer navigation.
- *
- * Used when no menu has been assigned to a location yet, so the footer is
- * never an empty column on a fresh install. Lists published top-level pages
- * only, which is the closest honest approximation of a site menu.
- */
-function mmp_child_footer_menu_fallback(): void {
-	$links = wp_list_pages(
-		array(
-			'title_li'    => '',
-			'depth'       => 1,
-			'sort_column' => 'menu_order, post_title',
-			'echo'        => false,
-		)
-	);
-
-	if ( ! is_string( $links ) || '' === trim( $links ) ) {
-		return;
-	}
-
-	printf(
-		'<ul class="mmp-footer__menu">%s</ul>',
-		wp_kses_post( $links )
-	);
-}
-
-/**
  * Render the site footer.
  */
 function mmp_child_render_footer(): void {
@@ -82,6 +55,18 @@ function mmp_child_render_footer(): void {
 		__( 'Sunday to Thursday, 9:00 to 17:00', 'mmp-law-child' )
 	);
 
+	/**
+	 * Invitation line above the enquiry button.
+	 *
+	 * PLACEHOLDER - pending the client's own wording.
+	 *
+	 * @param string $invite Short line introducing the enquiry button.
+	 */
+	$invite = (string) apply_filters(
+		'mmp_footer_invite',
+		__( 'Tell us where you stand and we will tell you what it means, in writing, before any engagement begins.', 'mmp-law-child' )
+	);
+
 	$has_office = '' !== $firm['address'] || '' !== $hours;
 	$has_reach  = '' !== $firm['phone'] || '' !== $firm['email'] || '' !== $contact_url;
 	?>
@@ -103,9 +88,10 @@ function mmp_child_render_footer(): void {
 
 				<?php if ( '' !== $firm['linkedin_url'] ) : ?>
 					<p class="mmp-footer__social">
-						<a class="mmp-link" href="<?php echo esc_url( $firm['linkedin_url'] ); ?>"
+						<a class="mmp-footer__social-link" href="<?php echo esc_url( $firm['linkedin_url'] ); ?>"
 							rel="noopener noreferrer" target="_blank">
-							<?php esc_html_e( 'Follow the firm on LinkedIn', 'mmp-law-child' ); ?>
+							<?php mmp_child_linkedin_icon(); ?>
+							<span><?php esc_html_e( 'Follow the firm on LinkedIn', 'mmp-law-child' ); ?></span>
 						</a>
 					</p>
 				<?php endif; ?>
@@ -116,17 +102,7 @@ function mmp_child_render_footer(): void {
 					<?php esc_html_e( 'Site', 'mmp-law-child' ); ?>
 				</h2>
 
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => '',
-						'menu_class'     => 'mmp-footer__menu',
-						'depth'          => 1,
-						'fallback_cb'    => 'mmp_child_footer_menu_fallback',
-					)
-				);
-				?>
+				<?php mmp_child_nav_menu( 'mmp-footer__menu' ); ?>
 			</nav>
 
 			<?php if ( $has_office ) : ?>
@@ -156,6 +132,10 @@ function mmp_child_render_footer(): void {
 				<div class="mmp-footer__reach">
 					<h2 class="mmp-footer__heading"><?php esc_html_e( 'Get in touch', 'mmp-law-child' ); ?></h2>
 
+					<?php if ( '' !== $invite ) : ?>
+						<p class="mmp-footer__invite"><?php echo esc_html( $invite ); ?></p>
+					<?php endif; ?>
+
 					<?php if ( '' !== $firm['phone'] ) : ?>
 						<p class="mmp-footer__line">
 							<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $firm['phone'] ) ); ?>">
@@ -174,7 +154,7 @@ function mmp_child_render_footer(): void {
 
 					<?php if ( '' !== $contact_url ) : ?>
 						<p class="mmp-footer__line">
-							<a class="mmp-button mmp-button--ghost" href="<?php echo esc_url( $contact_url ); ?>">
+							<a class="mmp-pill" href="<?php echo esc_url( $contact_url ); ?>">
 								<?php esc_html_e( 'Make an enquiry', 'mmp-law-child' ); ?>
 							</a>
 						</p>
@@ -183,6 +163,19 @@ function mmp_child_render_footer(): void {
 			<?php endif; ?>
 
 		</div>
+
+		<?php
+		/*
+		 * A real anchor rather than a scripted button, so it works with
+		 * JavaScript unavailable. nav.js only adds the visibility class and
+		 * the smooth scroll; #page is GeneratePress's site container, which
+		 * is present on every template.
+		 */
+		?>
+		<a class="mmp-to-top" href="#page" data-mmp-to-top>
+			<span class="mmp-to-top__arrow" aria-hidden="true"></span>
+			<span class="mmp-visually-hidden"><?php esc_html_e( 'Back to top', 'mmp-law-child' ); ?></span>
+		</a>
 	</footer>
 	<?php
 }

@@ -265,6 +265,7 @@
 	border-block-start: var(--mmp-line);
 	list-style: none;
 	margin-block: 0;
+	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
@@ -517,6 +518,7 @@
 	gap: var(--mmp-space-2xl);
 	list-style: none;
 	margin-block: 0;
+	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
