@@ -171,6 +171,138 @@ get_header();
 		<?php
 	endif;
 
+	/**
+	 * How an engagement runs.
+	 *
+	 * PLACEHOLDER copy pending the client's own wording. Deliberately about
+	 * process rather than history: nothing here asserts a founding date, a
+	 * headcount or a credential the firm has not given us.
+	 *
+	 * Rendered as a description list rather than a third numbered grid - the
+	 * principles above already carry that shape, and repeating it would make
+	 * the page read as one template applied twice.
+	 *
+	 * @param array<int, array{stage: string, body: string}> $stages Engagement stages.
+	 */
+	$mmp_stages = (array) apply_filters(
+		'mmp_about_engagement',
+		array(
+			array(
+				'stage' => __( 'The first conversation', 'mmp-law-child' ),
+				'body'  => __( 'A senior lawyer hears the matter directly. You leave that conversation knowing whether this is a firm that should be acting for you.', 'mmp-law-child' ),
+			),
+			array(
+				'stage' => __( 'Scope in writing', 'mmp-law-child' ),
+				'body'  => __( 'Before any work begins you receive the question being answered, who will answer it and what it will cost. Nothing starts on an open brief.', 'mmp-law-child' ),
+			),
+			array(
+				'stage' => __( 'The work itself', 'mmp-law-child' ),
+				'body'  => __( 'The lawyers who scoped the matter are the lawyers who run it. When the position changes you hear it then, not in a closing report.', 'mmp-law-child' ),
+			),
+			array(
+				'stage' => __( 'What you are left with', 'mmp-law-child' ),
+				'body'  => __( 'Written advice built to be acted on and re-read months later: the position, the exposure and the decision we would take in your place.', 'mmp-law-child' ),
+			),
+		)
+	);
+
+	if ( array() !== $mmp_stages ) :
+		?>
+		<section class="mmp-engagement mmp-band--dark" aria-labelledby="mmp-engagement-heading">
+			<div class="mmp-shell mmp-engagement__inner">
+
+				<div class="mmp-engagement__head">
+					<p class="mmp-eyebrow"><?php esc_html_e( 'Working with us', 'mmp-law-child' ); ?></p>
+
+					<h2 id="mmp-engagement-heading" class="mmp-engagement__heading">
+						<?php esc_html_e( 'How an engagement actually runs.', 'mmp-law-child' ); ?>
+					</h2>
+				</div>
+
+				<dl class="mmp-engagement__list">
+					<?php
+					foreach ( $mmp_stages as $mmp_stage ) :
+						if ( empty( $mmp_stage['stage'] ) ) {
+							continue;
+						}
+						?>
+						<div class="mmp-stage">
+							<dt class="mmp-stage__name">
+								<?php echo esc_html( (string) $mmp_stage['stage'] ); ?>
+							</dt>
+
+							<dd class="mmp-stage__body">
+								<?php echo esc_html( (string) ( $mmp_stage['body'] ?? '' ) ); ?>
+							</dd>
+						</div>
+						<?php
+					endforeach;
+					?>
+				</dl>
+
+			</div>
+		</section>
+		<?php
+	endif;
+
+	/*
+	 * Practice scope. Titles only, no summaries: the front page and the
+	 * practices page both carry the descriptions, and repeating them here
+	 * would turn this into a third copy of the same list. Real mmp_practice
+	 * entries link through; the generic fallbacks render as plain text.
+	 */
+	$mmp_scope     = mmp_child_practice_items( 8 );
+	$mmp_scope_url = mmp_child_page_url( 'our-practices' );
+
+	if ( array() !== $mmp_scope ) :
+		?>
+		<section class="mmp-scope" aria-labelledby="mmp-scope-heading">
+			<div class="mmp-shell mmp-scope__inner">
+
+				<div class="mmp-scope__head">
+					<p class="mmp-eyebrow"><?php esc_html_e( 'Practice areas', 'mmp-law-child' ); ?></p>
+
+					<h2 id="mmp-scope-heading" class="mmp-scope__heading">
+						<?php esc_html_e( 'Where the firm is instructed.', 'mmp-law-child' ); ?>
+					</h2>
+
+					<?php if ( '' !== $mmp_scope_url ) : ?>
+						<p class="mmp-scope__more">
+							<a class="mmp-link" href="<?php echo esc_url( $mmp_scope_url ); ?>">
+								<?php esc_html_e( 'See what each area covers', 'mmp-law-child' ); ?>
+							</a>
+						</p>
+					<?php endif; ?>
+				</div>
+
+				<ul class="mmp-scope__list" role="list">
+					<?php
+					foreach ( $mmp_scope as $mmp_scope_item ) :
+						if ( empty( $mmp_scope_item['title'] ) ) {
+							continue;
+						}
+
+						$mmp_scope_item_url = (string) ( $mmp_scope_item['url'] ?? '' );
+						?>
+						<li class="mmp-scope__item">
+							<?php if ( '' !== $mmp_scope_item_url ) : ?>
+								<a href="<?php echo esc_url( $mmp_scope_item_url ); ?>">
+									<?php echo esc_html( (string) $mmp_scope_item['title'] ); ?>
+								</a>
+							<?php else : ?>
+								<?php echo esc_html( (string) $mmp_scope_item['title'] ); ?>
+							<?php endif; ?>
+						</li>
+						<?php
+					endforeach;
+					?>
+				</ul>
+
+			</div>
+		</section>
+		<?php
+	endif;
+
 	/*
 	 * People. Hidden entirely until real profiles exist - inventing
 	 * practitioners would misrepresent the firm.
