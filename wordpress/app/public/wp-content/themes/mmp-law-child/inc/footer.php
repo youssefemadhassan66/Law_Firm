@@ -78,7 +78,7 @@ function mmp_child_render_footer(): void {
 
 				<p class="mmp-footer__wordmark">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-						<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+						<?php echo esc_html( mmp_child_brand_name() ); ?>
 					</a>
 				</p>
 
@@ -201,7 +201,7 @@ function mmp_child_copyright( $copyright ): string {
 				/* translators: 1: current year, 2: site name. */
 				__( '&copy; %1$s %2$s. All rights reserved.', 'mmp-law-child' ),
 				wp_date( 'Y' ),
-				get_bloginfo( 'name' )
+				mmp_child_brand_name()
 			)
 		)
 	);

@@ -10,15 +10,15 @@
 			"defaultGradients": false,
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "navy", "name": "Navy", "color": "#293072" },
-				{ "slug": "navy-deep", "name": "Deep navy", "color": "#1c2354" },
-				{ "slug": "copper", "name": "Copper", "color": "#c37b47" },
-				{ "slug": "copper-dark", "name": "Copper dark", "color": "#9f6e3d" },
-				{ "slug": "copper-ink", "name": "Copper (text safe)", "color": "#754729" },
+				{ "slug": "navy", "name": "Navy", "color": "#04112b" },
+				{ "slug": "navy-deep", "name": "Deep navy", "color": "#04112b" },
+				{ "slug": "copper", "name": "Copper", "color": "#e6894e" },
+				{ "slug": "copper-dark", "name": "Copper dark", "color": "#77503c" },
+				{ "slug": "copper-ink", "name": "Copper (text safe)", "color": "#77503c" },
 				{ "slug": "ivory", "name": "Warm ivory", "color": "#f7f4ef" },
 				{ "slug": "paper", "name": "Paper", "color": "#fcfaf6" },
-				{ "slug": "ink", "name": "Ink", "color": "#20264f" },
-				{ "slug": "ink-soft", "name": "Ink soft", "color": "#555970" },
+				{ "slug": "ink", "name": "Ink", "color": "#04112b" },
+				{ "slug": "ink-soft", "name": "Ink soft", "color": "#4a5366" },
 				{ "slug": "light-text", "name": "Light text", "color": "#f6f4f2" }
 			]
 		},

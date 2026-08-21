@@ -66,18 +66,29 @@ add_action( 'init', 'mmp_child_unhook_generatepress_header' );
 /**
  * Whether the header should start transparent and sit over the page.
  *
- * True on the templates that open with a full-width dark band - the front
- * page hero and the About header - because there the header reads as part of
- * that band. Everywhere else it needs its own background, and the site
- * container needs padding to clear it.
+ * True only on templates that open with a full-width dark band, because there
+ * the header reads as part of that band. Some full-width pages (Practice
+ * Areas and Latest News) deliberately open on ivory and must start below a
+ * solid header so the wordmark and menu retain contrast.
  */
 function mmp_child_header_is_overlay(): bool {
+	$dark_opening_templates = array(
+		'front-page.php',
+		'page-about.php',
+		'page-contact.php',
+		'page-people.php',
+		'page-our-insights.php',
+	);
+
 	/**
 	 * Filter whether the header floats over the opening band.
 	 *
 	 * @param bool $overlay Whether the header is transparent over the page.
 	 */
-	return (bool) apply_filters( 'mmp_header_overlay', mmp_child_is_canvas() );
+	return (bool) apply_filters(
+		'mmp_header_overlay',
+		in_array( basename( mmp_child_template() ), $dark_opening_templates, true )
+	);
 }
 
 /**
@@ -132,15 +143,31 @@ add_action( 'wp_head', 'mmp_child_print_js_flag', 1 );
  * -------------------------------------------------------------------- */
 
 /**
+ * Public-facing firm name.
+ *
+ * Kept independent from the temporary LocalWP site title so the supplied
+ * identity never renders with "law-firm-local" as its accessible name.
+ */
+function mmp_child_brand_name(): string {
+	return (string) apply_filters(
+		'mmp_brand_name',
+		__( 'Mohamed Mahmoud & Partners', 'mmp-law-child' )
+	);
+}
+
+/**
  * The site wordmark, linked home.
  *
- * Uses the custom logo when one has been set in the Customizer, and the site
- * title otherwise, so the header is never empty on a fresh install.
+ * Uses the custom logo when one has been set in the Customizer. Until then,
+ * the supplied horizontal brand lockup ships with the child theme, so a fresh
+ * install presents the real identity instead of a temporary text wordmark.
  *
  * @param string $class Class attribute for the anchor.
  */
 function mmp_child_brand( string $class ): void {
 	$logo_id = (int) get_theme_mod( 'custom_logo' );
+	$bundled = get_stylesheet_directory() . '/assets/images/mmp-logo-horizontal.png';
+	$name    = mmp_child_brand_name();
 	?>
 	<a class="<?php echo esc_attr( $class ); ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 		<?php
@@ -151,23 +178,21 @@ function mmp_child_brand( string $class ): void {
 				false,
 				array(
 					'class' => 'mmp-brand__logo',
-					'alt'   => esc_attr( get_bloginfo( 'name' ) ),
+					'alt'   => esc_attr( $name ),
 				)
 			);
-		} else {
+		} elseif ( file_exists( $bundled ) ) {
+			$size = wp_getimagesize( $bundled );
+
 			printf(
-				'<span class="mmp-brand__name">%s</span>',
-				esc_html( get_bloginfo( 'name' ) )
+				'<img class="mmp-brand__logo" src="%1$s" alt="%2$s"%3$s%4$s decoding="async" />',
+				esc_url( get_stylesheet_directory_uri() . '/assets/images/mmp-logo-horizontal.png' ),
+				esc_attr( $name ),
+				is_array( $size ) ? ' width="' . esc_attr( (string) $size[0] ) . '"' : '',
+				is_array( $size ) ? ' height="' . esc_attr( (string) $size[1] ) . '"' : ''
 			);
-
-			$tagline = trim( (string) get_bloginfo( 'description' ) );
-
-			if ( '' !== $tagline ) {
-				printf(
-					'<span class="mmp-brand__tagline">%s</span>',
-					esc_html( $tagline )
-				);
-			}
+		} else {
+			printf( '<span class="mmp-brand__name">%s</span>', esc_html( $name ) );
 		}
 		?>
 	</a>
@@ -227,9 +252,9 @@ function mmp_child_nav_menu( string $class ): void {
  * Fallback navigation, used when no menu has been assigned to the primary
  * location yet.
  *
- * Lists published top-level pages, which is the closest honest approximation
- * of a site menu, so neither the header nor the footer is ever an empty
- * column on a fresh install.
+ * Uses the approved information architecture and friendly public labels.
+ * A menu assigned in WordPress still takes priority; this is only the clean
+ * default before the client creates one.
  *
  * The list class is read back out of the arguments wp_nav_menu passes in,
  * so the fallback inherits whatever class the caller asked for instead of
@@ -238,20 +263,78 @@ function mmp_child_nav_menu( string $class ): void {
  * @param array<string, mixed> $args Arguments wp_nav_menu was called with.
  */
 function mmp_child_menu_fallback( array $args = array() ): void {
-	$links = wp_list_pages(
+	$class = isset( $args['menu_class'] ) ? (string) $args['menu_class'] : '';
+	$items = array(
 		array(
-			'title_li'    => '',
-			'depth'       => 1,
-			'sort_column' => 'menu_order, post_title',
-			'echo'        => false,
-		)
+			'label'   => __( 'Home', 'mmp-law-child' ),
+			'url'     => home_url( '/' ),
+			'current' => is_front_page(),
+		),
+	);
+	$pages = array(
+		'about'         => __( 'About', 'mmp-law-child' ),
+		'our-practices' => __( 'Practice Areas', 'mmp-law-child' ),
+		'people'        => __( 'Lawyers', 'mmp-law-child' ),
+		'latest-news'   => __( 'Latest News', 'mmp-law-child' ),
+		'our-insights'  => __( 'Our Insights', 'mmp-law-child' ),
 	);
 
-	if ( ! is_string( $links ) || '' === trim( $links ) ) {
-		return;
+	foreach ( $pages as $slug => $label ) {
+		$page = get_page_by_path( $slug );
+
+		if ( ! $page instanceof WP_Post || 'publish' !== $page->post_status ) {
+			continue;
+		}
+
+		$url = get_permalink( $page );
+
+		if ( is_string( $url ) ) {
+			$items[] = array(
+				'label'   => $label,
+				'url'     => $url,
+				'current' => is_page( $page->ID ),
+			);
+		}
 	}
 
-	$class = isset( $args['menu_class'] ) ? (string) $args['menu_class'] : '';
+	$posts_page = (int) get_option( 'page_for_posts' );
+
+	if ( 0 < $posts_page && 'publish' === get_post_status( $posts_page ) ) {
+		$url = get_permalink( $posts_page );
+
+		if ( is_string( $url ) ) {
+			$items[] = array(
+				'label'   => __( 'Insights', 'mmp-law-child' ),
+				'url'     => $url,
+				'current' => is_home(),
+			);
+		}
+	}
+
+	$contact = get_page_by_path( 'contact' );
+
+	if ( $contact instanceof WP_Post && 'publish' === $contact->post_status ) {
+		$url = get_permalink( $contact );
+
+		if ( is_string( $url ) ) {
+			$items[] = array(
+				'label'   => __( 'Contact', 'mmp-law-child' ),
+				'url'     => $url,
+				'current' => is_page( $contact->ID ),
+			);
+		}
+	}
+
+	$links = '';
+
+	foreach ( $items as $item ) {
+		$links .= sprintf(
+			'<li class="menu-item%1$s"><a href="%2$s">%3$s</a></li>',
+			$item['current'] ? ' current-menu-item current_page_item' : '',
+			esc_url( (string) $item['url'] ),
+			esc_html( (string) $item['label'] )
+		);
+	}
 
 	printf(
 		'<ul class="%1$s">%2$s</ul>',
@@ -268,8 +351,6 @@ function mmp_child_menu_fallback( array $args = array() ): void {
  * Render the site header.
  */
 function mmp_child_render_header(): void {
-	$contact_url = mmp_child_contact_url();
-
 	$classes = array(
 		'mmp-header',
 		mmp_child_header_is_overlay() ? 'mmp-header--floats' : 'mmp-header--solid',
@@ -280,16 +361,11 @@ function mmp_child_render_header(): void {
 
 			<?php mmp_child_brand( 'mmp-header__brand mmp-brand' ); ?>
 
+			<nav class="mmp-header__nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'mmp-law-child' ); ?>">
+				<?php mmp_child_nav_menu( 'mmp-header__nav-list' ); ?>
+			</nav>
+
 			<div class="mmp-header__actions">
-
-				<?php if ( '' !== $contact_url ) : ?>
-					<a class="mmp-header__cta" href="<?php echo esc_url( $contact_url ); ?>">
-						<?php esc_html_e( 'Get in touch', 'mmp-law-child' ); ?>
-					</a>
-				<?php endif; ?>
-
-				<?php mmp_child_linkedin_link( 'mmp-header__social' ); ?>
-
 				<button class="mmp-header__toggle" type="button"
 					aria-expanded="false" aria-controls="mmp-menu" data-mmp-menu-open>
 					<span class="mmp-header__burger" aria-hidden="true"></span>

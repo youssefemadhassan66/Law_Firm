@@ -1,233 +1,252 @@
-/* ==========================================================================
-   Contact page.
+/* Editorial Contact page and secured enquiry form presentation. */
 
-   Loaded only on page-contact.php (see mmp_child_style_manifest()).
-   Depends on site.css for .mmp-shell, .mmp-eyebrow, .mmp-rule, .mmp-link,
-   .mmp-button and .mmp-band--dark.
-
-   Band rhythm: navy header, paper direct routes, ivory enquiry. Three bands
-   only. A contact page that scrolls is a contact page that has buried its
-   telephone number, so nothing is here that does not help someone get in
-   touch. The shared closing contact band is deliberately omitted - it would
-   invite the reader to the page they are already reading.
-
-   Several rules below clear physical margins that neither GeneratePress nor
-   the user-agent stylesheet expresses logically. They are marked where they
-   appear; removing them breaks the moment the site runs in Arabic.
-
-   Logical properties only - no left/right/top/bottom.
-   ========================================================================== */
-
-/*
- * Local tokens, following the same convention as --mmp-header-h in
- * header.css: declared here because tokens.css is reviewed separately, and
- * to be folded into it once approved. The error red is the only hue on the
- * site outside the navy/copper/paper palette, which is the point - a
- * validation message has to read as an interruption.
- */
 :root {
 	--mmp-color-error: #a3242b;
-	--mmp-color-error: oklch(48% 0.16 25);
 	--mmp-field-bg: var(--mmp-color-paper);
 }
 
 .mmp-contact-page {
-	display: block;
-}
-
-/* Header --------------------------------------------------------------- */
-
-/*
- * The site header floats over this band on canvas templates, so the leading
- * padding has to clear it as well as space the content.
- */
-.mmp-contact-page__header-inner {
-	padding-block: calc(var(--mmp-header-h) + var(--mmp-space-3xl)) var(--mmp-space-3xl);
-}
-
-.mmp-contact-page__heading {
-	color: inherit;
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h2);
-	font-weight: 400;
-	letter-spacing: -0.025em;
-	line-height: 1.04;
-	margin-block: 0;
-	max-inline-size: 14ch;
-	text-wrap: balance;
-}
-
-.mmp-contact-page__lede {
-	color: var(--mmp-color-light-text);
-	font-size: var(--mmp-text-lead);
-	line-height: 1.5;
-	margin-block: 0;
-	max-inline-size: 46ch;
-	opacity: 0.86;
-}
-
-/* Direct routes --------------------------------------------------------
-   Above the form on purpose. Someone with a live problem wants a telephone
-   number, not a text box.
-   --------------------------------------------------------------------- */
-
-.mmp-routes {
-	background: var(--mmp-color-paper);
-}
-
-.mmp-routes__inner {
-	padding-block: var(--mmp-space-section) var(--mmp-space-3xl);
-}
-
-.mmp-routes__heading {
-	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
-	font-weight: 400;
-	line-height: 1.15;
-	margin-block: 0 var(--mmp-space-2xl);
-	max-inline-size: 22ch;
-	text-wrap: balance;
-}
-
-/*
- * margin-inline: 0 is not redundant. GeneratePress ships
- * `ul { margin: 0 0 1.5em 3em }`, a physical left margin that neither
- * margin-block nor padding-inline-start clears.
- */
-.mmp-routes__list {
-	display: grid;
-	gap: var(--mmp-space-xl) var(--mmp-space-2xl);
-	list-style: none;
-	margin-block: 0;
-	margin-inline: 0;
-	padding-inline-start: 0;
-}
-
-@media (min-width: 40rem) {
-
-	.mmp-routes__list {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 62rem) {
-
-	.mmp-routes__list {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-}
-
-.mmp-route {
-	border-block-start: var(--mmp-line);
-	padding-block-start: var(--mmp-space-md);
-}
-
-.mmp-route__label {
-	color: var(--mmp-color-copper-ink);
-	font-family: var(--mmp-font-body);
-	font-size: var(--mmp-text-xs);
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	margin-block: 0 var(--mmp-space-sm);
-	text-transform: uppercase;
-}
-
-.mmp-route__value {
-	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-display);
-	font-size: 1.125rem;
-	line-height: 1.4;
-	margin-block: 0;
-}
-
-/*
- * The address arrives as a textarea value rendered through nl2br(), so it is
- * a run of <br> inside one paragraph. Slightly tighter leading keeps it
- * reading as a postal block rather than as prose.
- */
-.mmp-route__value--address {
-	font-size: 1rem;
-	line-height: 1.5;
-}
-
-.mmp-route__value a {
-	color: inherit;
-	text-decoration: none;
-	transition: color var(--mmp-transition-fast);
-}
-
-.mmp-route__value a:hover,
-.mmp-route__value a:focus-visible {
-	color: var(--mmp-color-copper-ink);
-}
-
-.mmp-route__aside {
-	margin-block: var(--mmp-space-sm) 0;
-}
-
-/* Enquiry band ---------------------------------------------------------- */
-
-.mmp-enquiry {
 	background: var(--mmp-color-ivory);
 }
 
-.mmp-enquiry__inner {
+/* Image-led hero ------------------------------------------------------ */
+
+.mmp-contact-hero {
+	overflow: hidden;
+}
+
+.mmp-contact-hero__inner {
+	display: grid;
+	padding-block-start: calc(var(--mmp-header-h) + var(--mmp-space-xl));
+}
+
+.mmp-contact-hero__copy {
+	align-self: center;
+	padding-block: var(--mmp-space-2xl) var(--mmp-space-3xl);
+}
+
+.mmp-contact-hero__heading {
+	color: inherit;
+	font-family: var(--mmp-font-display);
+	font-size: clamp(3rem, 8.5vw, 5rem);
+	font-weight: 400;
+	letter-spacing: -0.035em;
+	line-height: 1.04;
+	margin-block: 0;
+	hyphens: none;
+	max-inline-size: 9em;
+	overflow-wrap: normal;
+	text-wrap: balance;
+	word-break: normal;
+}
+
+.mmp-contact-hero__lede {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-lead);
+	line-height: 1.45;
+	margin-block: 0;
+	max-inline-size: 32ch;
+	opacity: 0.86;
+}
+
+.mmp-contact-hero__media {
+	--mmp-contact-arch-radius: clamp(5rem, 25vw, 7.25rem);
+	aspect-ratio: 4 / 3;
+	margin-block: 0;
+	margin-inline: 0 calc(-1 * var(--mmp-gutter));
+	overflow: visible;
+	position: relative;
+}
+
+.mmp-contact-hero__frame {
+	block-size: 100%;
+	border-start-start-radius: var(--mmp-contact-arch-radius);
+	overflow: hidden;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-contact-hero__image {
+	block-size: 100%;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	object-position: 54% 54%;
+}
+
+.mmp-contact-hero__arch-lines {
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 2;
+}
+
+.mmp-contact-hero__arch-lines span {
+	--mmp-contact-arch-offset: 0rem;
+	block-size: 100%;
+	border-block-start: 1.5px solid currentColor;
+	border-inline-start: 1.5px solid currentColor;
+	border-start-start-radius: calc(var(--mmp-contact-arch-radius) + var(--mmp-contact-arch-offset));
+	color: var(--mmp-color-copper);
+	inline-size: calc(var(--mmp-contact-arch-radius) + var(--mmp-contact-arch-offset));
+	inset-block-start: 0;
+	inset-inline-start: calc(-1 * var(--mmp-contact-arch-offset));
+	position: absolute;
+}
+
+.mmp-contact-hero__arch-lines span:nth-child(2) {
+	--mmp-contact-arch-offset: 0.8rem;
+}
+
+.mmp-contact-hero__arch-lines span:nth-child(3) {
+	--mmp-contact-arch-offset: 1.6rem;
+}
+
+.mmp-contact-hero__arch-lines span:nth-child(4) {
+	--mmp-contact-arch-offset: 2.4rem;
+}
+
+@media (min-width: 56rem) {
+
+	.mmp-contact-hero__inner {
+		grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+		max-inline-size: none;
+		padding-block-start: calc(var(--mmp-header-h) + 1rem);
+		padding-inline-end: 0;
+		padding-inline-start: clamp(3rem, 7vw, 7rem);
+	}
+
+	.mmp-contact-hero__copy {
+		align-self: start;
+		padding-block: clamp(2.5rem, 4.5vw, 4.75rem) var(--mmp-space-2xl);
+		padding-inline-end: clamp(2rem, 4vw, 4.5rem);
+	}
+
+	.mmp-contact-hero__heading {
+		font-size: clamp(2.8rem, 4.65vw, 5.1rem);
+		max-inline-size: none;
+	}
+
+	.mmp-contact-hero__lede {
+		font-size: clamp(1rem, 1.15vw, 1.2rem);
+		max-inline-size: 29ch;
+	}
+
+	.mmp-contact-hero__media {
+		--mmp-contact-arch-radius: clamp(7rem, 10.5vw, 11rem);
+		align-self: end;
+		aspect-ratio: auto;
+		block-size: clamp(20rem, 31vw, 34rem);
+		margin-inline: 0;
+	}
+}
+
+/* Details + form ------------------------------------------------------ */
+
+.mmp-contact-layout {
+	background: var(--mmp-color-ivory);
+}
+
+.mmp-contact-layout__inner {
 	display: grid;
 	gap: var(--mmp-space-3xl);
 	padding-block: var(--mmp-space-section);
 }
 
-@media (min-width: 62rem) {
-
-	.mmp-enquiry__inner {
-		align-items: start;
-		gap: var(--mmp-space-3xl);
-		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-	}
-}
-
+.mmp-contact-details__heading,
 .mmp-enquiry__heading {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
+	font-size: var(--mmp-text-h2);
 	font-weight: 400;
-	line-height: 1.15;
+	letter-spacing: -0.03em;
+	line-height: 1.08;
 	margin-block: 0;
-	max-inline-size: 16ch;
+	max-inline-size: 13ch;
 	text-wrap: balance;
 }
 
-/*
- * Carries .entry-content as well, so block editor output inherits the
- * spacing already defined in layout.css. Only the measure is set here.
- */
-.mmp-enquiry__prose {
-	color: var(--mmp-color-ink);
+.mmp-contact-details__prose {
+	color: var(--mmp-color-ink-soft);
+	line-height: 1.65;
 	margin-block-start: var(--mmp-space-lg);
-	max-inline-size: 42ch;
+	max-inline-size: 40ch;
 }
 
-.mmp-enquiry__prose > :first-child {
-	margin-block-start: 0;
+.mmp-contact-details__list {
+	border-block-start: var(--mmp-line);
+	margin-block: var(--mmp-space-2xl) 0;
+	margin-inline: 0;
 }
 
-/*
- * The handling note. Smaller and set off by a copper rule: it is a
- * professional caveat, so it has to be readable and unmissable without
- * competing with the form beside it.
- */
-.mmp-enquiry__note {
+.mmp-contact-detail {
+	border-block-end: var(--mmp-line);
+	padding-block: var(--mmp-space-lg);
+}
+
+.mmp-contact-detail dt {
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block-end: var(--mmp-space-xs);
+	text-transform: uppercase;
+}
+
+.mmp-contact-detail dd {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: 1.1rem;
+	line-height: 1.55;
+	margin-block: 0;
+	margin-inline: 0;
+}
+
+.mmp-contact-detail dd a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mmp-contact-detail .mmp-link {
+	margin-block-start: var(--mmp-space-md);
+}
+
+.mmp-contact-details__note {
 	border-inline-start: 2px solid var(--mmp-color-copper);
 	color: var(--mmp-color-ink-soft);
 	font-size: var(--mmp-text-sm);
-	line-height: 1.6;
-	margin-block: var(--mmp-space-xl) 0;
+	line-height: 1.65;
+	margin-block: var(--mmp-space-2xl) 0;
 	max-inline-size: 44ch;
 	padding-inline-start: var(--mmp-space-md);
 }
 
-/* Notices --------------------------------------------------------------- */
+.mmp-enquiry__form {
+	background: var(--mmp-color-paper);
+	box-shadow: 0 1.5rem 4rem rgb(28 35 84 / 8%);
+	padding-block: clamp(2rem, 4vw, 3.5rem);
+	padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.mmp-enquiry__heading {
+	margin-block-end: var(--mmp-space-2xl);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-contact-layout__inner {
+		align-items: start;
+		gap: clamp(4rem, 8vw, 8rem);
+		grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+	}
+
+	.mmp-contact-details {
+		inset-block-start: calc(var(--mmp-header-h) + var(--mmp-space-xl));
+		position: sticky;
+	}
+}
+
+/* Notices ------------------------------------------------------------ */
 
 .mmp-notice {
 	border-inline-start: 3px solid var(--mmp-color-copper);
@@ -248,13 +267,8 @@
 	color: var(--mmp-color-error);
 }
 
-/* Form ------------------------------------------------------------------ */
+/* Secured form ------------------------------------------------------- */
 
-/*
- * The honeypot. Moved off-screen rather than display:none, because some bots
- * skip hidden fields. A negative inset never produces a scrollbar, so this
- * cannot widen the page the way a positive offset would.
- */
 .mmp-form__trap {
 	block-size: 1px;
 	inline-size: 1px;
@@ -268,7 +282,7 @@
 	gap: var(--mmp-space-lg);
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 42rem) {
 
 	.mmp-form__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -279,19 +293,14 @@
 	}
 }
 
-/*
- * Every field is a <p>, so the inherited bottom margin has to go: the grid
- * gap above is what spaces them, and leaving both would double the rhythm.
- */
 .mmp-field {
 	display: grid;
-	gap: var(--mmp-space-2xs);
+	gap: var(--mmp-space-xs);
 	margin-block: 0;
 }
 
 .mmp-field__label {
 	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-body);
 	font-size: var(--mmp-text-xs);
 	font-weight: 600;
 	letter-spacing: 0.1em;
@@ -300,17 +309,13 @@
 
 .mmp-field__required {
 	color: var(--mmp-color-copper-ink);
-	margin-inline-start: 0.25em;
+	margin-inline-start: 0.2em;
 }
 
-/*
- * GeneratePress styles form controls with `border: 1px solid` and no colour,
- * which resolves to currentColor and gives near-black boxes. Everything here
- * is a deliberate override of that, not decoration for its own sake.
- */
 .mmp-field__control {
-	background: var(--mmp-field-bg);
-	border: 1px solid var(--mmp-color-line);
+	background: transparent;
+	border: 0;
+	border-block-end: 1px solid var(--mmp-color-line);
 	border-radius: 0;
 	color: var(--mmp-color-ink);
 	font-family: var(--mmp-font-body);
@@ -318,40 +323,27 @@
 	inline-size: 100%;
 	line-height: 1.5;
 	max-inline-size: 100%;
-	padding-block: 0.7rem;
-	padding-inline: 0.85rem;
-	transition:
-		border-color var(--mmp-transition-fast),
-		box-shadow var(--mmp-transition-fast);
+	padding-block: 0.65rem;
+	padding-inline: 0;
+	transition: border-color var(--mmp-transition-fast), box-shadow var(--mmp-transition-fast);
 }
 
 .mmp-field__control--text {
+	background: color-mix(in srgb, var(--mmp-color-ivory) 60%, transparent);
+	border: 1px solid var(--mmp-color-line);
 	line-height: 1.6;
+	padding-block: 0.85rem;
+	padding-inline: 0.85rem;
 	resize: vertical;
-}
-
-/*
- * A select inherits none of the input padding on its own in every engine, and
- * the default arrow sits on the physical right. Left to the engine so it
- * follows the writing direction rather than being drawn in by hand.
- */
-.mmp-field__control--select {
-	appearance: auto;
-	block-size: auto;
 }
 
 .mmp-field__control:hover {
 	border-color: var(--mmp-color-ink-soft);
 }
 
-/*
- * The focus ring is drawn as a border colour change plus a box-shadow rather
- * than an outline, because an outline on a control this size reads as a
- * second border. The shadow is what carries the required contrast.
- */
 .mmp-field__control:focus-visible {
 	border-color: var(--mmp-color-copper);
-	box-shadow: 0 0 0 2px var(--mmp-color-copper);
+	box-shadow: 0 2px 0 var(--mmp-color-copper);
 	outline: 2px solid transparent;
 	outline-offset: 2px;
 }
@@ -366,12 +358,6 @@
 	line-height: 1.4;
 }
 
-/* Consent row ----------------------------------------------------------- */
-
-/*
- * Laid out as a grid rather than an inline run so the message can sit under
- * the label without lining up beneath the checkbox.
- */
 .mmp-field--check {
 	align-items: start;
 	column-gap: var(--mmp-space-sm);
@@ -381,6 +367,7 @@
 }
 
 .mmp-field__check {
+	accent-color: var(--mmp-color-copper-ink);
 	block-size: 1.15rem;
 	inline-size: 1.15rem;
 	margin-block-start: 0.15rem;
@@ -392,46 +379,27 @@
 	line-height: 1.55;
 }
 
-/*
- * The error belongs to the whole row, so it spans both columns instead of
- * being indented under the label.
- */
 .mmp-field--check .mmp-field__error {
 	grid-column: 1 / -1;
 }
-
-/* Submit ---------------------------------------------------------------- */
 
 .mmp-form__actions {
 	margin-block: var(--mmp-space-xl) 0;
 }
 
-/*
- * .mmp-button was written for anchors. On a <button> the font does not
- * inherit and the pointer cursor is not implied, so both are restated.
- */
 .mmp-form .mmp-button {
 	cursor: pointer;
 	font-family: var(--mmp-font-body);
 }
 
-/* Focus ----------------------------------------------------------------- */
-
-/*
- * site.css scopes the link focus ring to .mmp-home, .mmp-about and
- * .mmp-footer, none of which wrap this template.
- */
 .mmp-contact-page a:focus-visible {
 	outline: 2px solid var(--mmp-color-focus);
 	outline-offset: 3px;
 }
 
-/* Motion ---------------------------------------------------------------- */
-
 @media (prefers-reduced-motion: reduce) {
 
-	.mmp-field__control,
-	.mmp-route__value a {
+	.mmp-field__control {
 		transition: none;
 	}
 }

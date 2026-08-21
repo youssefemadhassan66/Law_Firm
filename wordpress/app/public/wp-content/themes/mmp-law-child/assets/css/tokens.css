@@ -1,29 +1,22 @@
 :root {
-	/* Source colors are retained as fallbacks for older tooling. */
-	--mmp-color-navy: #293072;
-	--mmp-color-navy: oklch(34% 0.108 274);
-	--mmp-color-navy-deep: #1c2354;
-	--mmp-color-navy-deep: oklch(26% 0.087 274);
-	--mmp-color-copper: #c37b47;
-	--mmp-color-copper: oklch(64% 0.112 55);
-	--mmp-color-copper-dark: #9f6e3d;
-	--mmp-color-copper-dark: oklch(56% 0.09 58);
-	--mmp-color-copper-ink: #754729;
-	--mmp-color-copper-ink: oklch(43% 0.082 55);
+	/* Approved August 2026 palette. Exact hex values are intentional. */
+	--mmp-color-navy: #04112b;
+	--mmp-color-navy-deep: #04112b;
+	--mmp-color-copper: #e6894e;
+	--mmp-color-copper-light: #e6894e;
+	--mmp-color-copper-dark: #77503c;
+	--mmp-color-copper-ink: #77503c;
 	--mmp-color-ivory: #f7f4ef;
 	--mmp-color-ivory: oklch(97% 0.008 75);
 	--mmp-color-paper: #fcfaf6;
 	--mmp-color-paper: oklch(98.5% 0.006 75);
-	--mmp-color-ink: #20264f;
-	--mmp-color-ink: oklch(30% 0.071 274);
-	--mmp-color-ink-soft: #555970;
-	--mmp-color-ink-soft: oklch(46% 0.035 274);
+	--mmp-color-ink: #04112b;
+	--mmp-color-ink-soft: #4a5366;
 	--mmp-color-line: #e4ded5;
 	--mmp-color-line: oklch(89% 0.015 75);
 	--mmp-color-light-text: #f6f4f2;
 	--mmp-color-light-text: oklch(96.5% 0.006 274);
-	--mmp-color-focus: #c37b47;
-	--mmp-color-focus: oklch(64% 0.112 55);
+	--mmp-color-focus: #e6894e;
 
 	--mmp-font-display: Georgia, "Times New Roman", serif;
 	--mmp-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;

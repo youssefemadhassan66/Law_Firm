@@ -1,196 +1,329 @@
-/* ==========================================================================
-   About page.
-
-   Loaded only on page-about.php (see mmp_child_style_manifest()).
-   Depends on site.css for .mmp-shell, .mmp-eyebrow, .mmp-rule, .mmp-link,
-   .mmp-band--dark, the people cards and the closing contact band.
-
-   Band rhythm: navy header, ivory story, paper principles, navy engagement,
-   paper scope, ivory people, then the shared ivory contact band. No two
-   adjacent bands share a colour, and the engagement band keeps a long page
-   from drifting through four consecutive shades of off-white. The dark
-   header is short rather than full height - it marks the top of the page
-   the way the front-page hero does, without competing with it.
-
-   Logical properties only - no left/right/top/bottom.
-   ========================================================================== */
+/* Editorial About page. Logical properties keep the layout RTL-ready. */
 
 .mmp-about {
-	display: block;
-}
-
-/* Header --------------------------------------------------------------- */
-
-/*
- * The header floats over this band on canvas templates, so the leading
- * padding has to clear it as well as space the content. The front-page hero
- * needs no equivalent: its own leading padding already exceeds the header
- * height and its content is vertically centred.
- */
-.mmp-about__header-inner {
-	padding-block: calc(var(--mmp-header-h) + var(--mmp-space-3xl)) var(--mmp-space-3xl);
-}
-
-.mmp-about__heading {
-	color: inherit;
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h2);
-	font-weight: 400;
-	letter-spacing: -0.025em;
-	line-height: 1.04;
-	margin-block: 0;
-	max-inline-size: 16ch;
-	text-wrap: balance;
-}
-
-.mmp-about__lede {
-	color: var(--mmp-color-light-text);
-	font-size: var(--mmp-text-lead);
-	line-height: 1.5;
-	margin-block: 0;
-	max-inline-size: 46ch;
-	opacity: 0.86;
-}
-
-/* Story ---------------------------------------------------------------- */
-
-.mmp-about__story {
 	background: var(--mmp-color-ivory);
 }
 
-.mmp-about__story-inner {
+/* Image-led hero ------------------------------------------------------ */
+
+.mmp-about-hero {
+	overflow: hidden;
+}
+
+.mmp-about-hero__inner {
 	display: grid;
-	gap: var(--mmp-space-xl);
+	padding-block-start: calc(var(--mmp-header-h) + var(--mmp-space-xl));
+}
+
+.mmp-about-hero__copy {
+	align-self: center;
+	padding-block: var(--mmp-space-2xl) var(--mmp-space-3xl);
+}
+
+.mmp-about-hero__heading {
+	color: inherit;
+	font-family: var(--mmp-font-display);
+	font-size: clamp(3rem, 8.5vw, 5rem);
+	font-weight: 400;
+	letter-spacing: -0.035em;
+	line-height: 1.04;
+	margin-block: 0;
+	max-inline-size: 9em;
+	text-wrap: balance;
+}
+
+.mmp-about-hero__lede {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-lead);
+	line-height: 1.45;
+	margin-block: 0;
+	max-inline-size: 31ch;
+	opacity: 0.86;
+}
+
+.mmp-about-hero__media {
+	--mmp-about-arch-radius: clamp(5rem, 25vw, 7.25rem);
+	aspect-ratio: 4 / 3;
+	margin-block: 0;
+	margin-inline: 0 calc(-1 * var(--mmp-gutter));
+	overflow: visible;
+	position: relative;
+}
+
+.mmp-about-hero__frame {
+	block-size: 100%;
+	border-start-start-radius: var(--mmp-about-arch-radius);
+	overflow: hidden;
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-about-hero__image {
+	block-size: 100%;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	object-position: 54% 52%;
+}
+
+.mmp-about-hero__arch-lines {
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 2;
+}
+
+.mmp-about-hero__arch-lines span {
+	--mmp-about-arch-offset: 0rem;
+	block-size: 100%;
+	border-block-start: 1.5px solid currentColor;
+	border-inline-start: 1.5px solid currentColor;
+	border-start-start-radius: calc(var(--mmp-about-arch-radius) + var(--mmp-about-arch-offset));
+	color: var(--mmp-color-copper);
+	inline-size: calc(var(--mmp-about-arch-radius) + var(--mmp-about-arch-offset));
+	inset-block-start: 0;
+	inset-inline-start: calc(-1 * var(--mmp-about-arch-offset));
+	position: absolute;
+}
+
+.mmp-about-hero__arch-lines span:nth-child(2) {
+	--mmp-about-arch-offset: 0.8rem;
+}
+
+.mmp-about-hero__arch-lines span:nth-child(3) {
+	--mmp-about-arch-offset: 1.6rem;
+}
+
+.mmp-about-hero__arch-lines span:nth-child(4) {
+	--mmp-about-arch-offset: 2.4rem;
+}
+
+@media (min-width: 56rem) {
+
+	.mmp-about-hero__inner {
+		grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+		max-inline-size: none;
+		padding-block-start: calc(var(--mmp-header-h) + 1rem);
+		padding-inline-end: 0;
+		padding-inline-start: clamp(3rem, 7vw, 7rem);
+	}
+
+	.mmp-about-hero__copy {
+		align-self: start;
+		padding-block: clamp(2.5rem, 4.5vw, 4.75rem) var(--mmp-space-2xl);
+		padding-inline-end: clamp(2rem, 4vw, 4.5rem);
+	}
+
+	.mmp-about-hero__heading {
+		font-size: clamp(2.8rem, 4.65vw, 5.1rem);
+		max-inline-size: none;
+	}
+
+	.mmp-about-hero__lede {
+		font-size: clamp(1rem, 1.15vw, 1.2rem);
+		max-inline-size: 29ch;
+	}
+
+	.mmp-about-hero__media {
+		--mmp-about-arch-radius: clamp(7rem, 10.5vw, 11rem);
+		align-self: end;
+		aspect-ratio: auto;
+		block-size: clamp(20rem, 31vw, 34rem);
+		margin-inline: 0;
+	}
+}
+
+/* Firm story --------------------------------------------------------- */
+
+.mmp-about-story {
+	background: var(--mmp-color-ivory);
+}
+
+.mmp-about-story__inner {
+	display: grid;
+	gap: var(--mmp-space-2xl);
 	padding-block: var(--mmp-space-section);
 }
 
-@media (min-width: 55rem) {
-
-	.mmp-about__story-inner {
-		gap: var(--mmp-space-3xl);
-		grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-	}
-
-	/*
-	 * The section label tracks the reader down the narrative rather than
-	 * scrolling away at the top of a long page.
-	 */
-	.mmp-about__story-label {
-		align-self: start;
-		inset-block-start: var(--mmp-space-xl);
-		position: sticky;
-	}
-}
-
-.mmp-about__story-label {
-	color: var(--mmp-color-copper-ink);
-	font-family: var(--mmp-font-body);
-	font-size: var(--mmp-text-xs);
-	font-weight: 600;
-	letter-spacing: 0.14em;
+.mmp-about-story__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(2rem, 4vw, 3.45rem);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1.08;
 	margin-block: 0;
-	text-transform: uppercase;
+	max-inline-size: 17ch;
+	text-wrap: balance;
 }
 
-/*
- * The prose column carries .entry-content as well, so block editor content
- * inherits the spacing rules already defined in layout.css. Only the measure
- * and the opening size are set here.
- */
-.mmp-about__prose {
-	color: var(--mmp-color-ink);
-	max-inline-size: var(--mmp-prose-max);
+.mmp-about-story__prose {
+	border-block-start: 1px solid color-mix(in srgb, var(--mmp-color-copper) 65%, transparent);
+	color: var(--mmp-color-ink-soft);
+	font-size: 1.03rem;
+	line-height: 1.75;
+	max-inline-size: 61ch;
+	padding-block-start: var(--mmp-space-lg);
 }
 
-.mmp-about__prose > :first-child {
+.mmp-about-story__prose > :first-child {
 	margin-block-start: 0;
 }
 
-.mmp-about__prose > p:first-of-type {
+.mmp-about-story__prose > p:first-of-type {
+	color: var(--mmp-color-ink);
 	font-size: var(--mmp-text-lead);
-	line-height: 1.5;
+	line-height: 1.55;
 }
 
-.mmp-about__prose h2,
-.mmp-about__prose h3 {
-	color: var(--mmp-color-navy);
-	font-family: var(--mmp-font-display);
-	font-weight: 400;
-	letter-spacing: -0.01em;
+@media (min-width: 62rem) {
+
+	.mmp-about-story__inner {
+		gap: clamp(4rem, 8vw, 8.5rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+	}
 }
 
-/* Principles ----------------------------------------------------------- */
-
-.mmp-principles {
-	background: var(--mmp-color-paper);
-}
+/* Principles --------------------------------------------------------- */
 
 .mmp-principles__inner {
+	display: grid;
+	gap: var(--mmp-space-3xl);
 	padding-block: var(--mmp-space-section);
 }
 
 .mmp-principles__heading {
-	color: var(--mmp-color-navy-deep);
+	color: inherit;
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
+	font-size: var(--mmp-text-h2);
 	font-weight: 400;
-	line-height: 1.15;
-	margin-block: 0 var(--mmp-space-3xl);
-	max-inline-size: 24ch;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	margin-block: 0;
+	max-inline-size: 14ch;
 	text-wrap: balance;
 }
 
 .mmp-principles__list {
-	display: grid;
-	gap: var(--mmp-space-2xl);
+	border-block-start: 1px solid rgb(255 255 255 / 18%);
 	list-style: none;
 	margin-block: 0;
 	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
-@media (min-width: 52rem) {
-
-	.mmp-principles__list {
-		gap: var(--mmp-space-xl);
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
 .mmp-principle {
-	border-block-start: var(--mmp-line);
-	padding-block-start: var(--mmp-space-lg);
+	align-items: start;
+	border-block-end: 1px solid rgb(255 255 255 / 18%);
+	display: grid;
+	gap: var(--mmp-space-lg);
+	grid-template-columns: 3rem minmax(0, 1fr);
+	padding-block: var(--mmp-space-xl);
 }
 
 .mmp-principle__number {
 	color: var(--mmp-color-copper);
-	display: block;
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-sm);
-	letter-spacing: 0.1em;
-	margin-block-end: var(--mmp-space-md);
+	font-size: 1.65rem;
+	line-height: 1;
 }
 
 .mmp-principle__title {
-	color: var(--mmp-color-navy-deep);
+	color: inherit;
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
+	font-size: clamp(1.45rem, 2.3vw, 2rem);
 	font-weight: 400;
 	line-height: 1.15;
-	margin-block: 0 var(--mmp-space-sm);
+	margin-block: 0 var(--mmp-space-xs);
 }
 
 .mmp-principle__body {
-	color: var(--mmp-color-ink-soft);
-	line-height: 1.6;
+	color: var(--mmp-color-light-text);
+	line-height: 1.65;
 	margin-block: 0;
-	max-inline-size: 38ch;
+	max-inline-size: 42ch;
+	opacity: 0.72;
 }
 
-/* People ---------------------------------------------------------------
-   Cards themselves are the shared component in site.css. Only the band and
-   its heading belong here.
-   --------------------------------------------------------------------- */
+@media (min-width: 62rem) {
+
+	.mmp-principles__inner {
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	}
+}
+
+/* Practice scope ----------------------------------------------------- */
+
+.mmp-scope {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-scope__inner {
+	display: grid;
+	gap: var(--mmp-space-3xl);
+	padding-block: var(--mmp-space-section);
+}
+
+.mmp-scope__heading,
+.mmp-people__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	line-height: 1.08;
+	margin-block: 0 var(--mmp-space-xl);
+	max-inline-size: 15ch;
+	text-wrap: balance;
+}
+
+.mmp-scope__list {
+	border-block-start: var(--mmp-line);
+	list-style: none;
+	margin-block: 0;
+	margin-inline: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-scope__item {
+	align-items: baseline;
+	border-block-end: var(--mmp-line);
+	display: grid;
+	gap: var(--mmp-space-lg);
+	grid-template-columns: 2.7rem minmax(0, 1fr);
+	padding-block: var(--mmp-space-lg);
+}
+
+.mmp-scope__item > span {
+	color: var(--mmp-color-copper-ink);
+	font-family: var(--mmp-font-display);
+	font-size: 1.25rem;
+}
+
+.mmp-scope__item a,
+.mmp-scope__item strong {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.25rem, 2vw, 1.7rem);
+	font-weight: 400;
+	line-height: 1.25;
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast);
+}
+
+.mmp-scope__item a:hover,
+.mmp-scope__item a:focus-visible {
+	color: var(--mmp-color-copper-ink);
+}
+
+@media (min-width: 62rem) {
+
+	.mmp-scope__inner {
+		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+	}
+}
+
+/* People ------------------------------------------------------------- */
 
 .mmp-people {
 	background: var(--mmp-color-ivory);
@@ -201,171 +334,10 @@
 }
 
 .mmp-people__heading {
-	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
-	font-weight: 400;
-	line-height: 1.15;
-	margin-block: 0 var(--mmp-space-3xl);
-	max-inline-size: 24ch;
-	text-wrap: balance;
-}
-
-/* Engagement -----------------------------------------------------------
-   A dark band between the two pale ones, so a long page has a second
-   anchor rather than drifting through four shades of off-white.
-
-   Laid out as description rows, not as a third numbered grid: the
-   principles above already use that shape and repeating it would make the
-   page read as one template applied twice.
-   --------------------------------------------------------------------- */
-
-.mmp-engagement__inner {
-	padding-block: var(--mmp-space-section);
-}
-
-.mmp-engagement__head {
 	margin-block-end: var(--mmp-space-3xl);
 }
 
-.mmp-engagement__heading {
-	color: inherit;
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
-	font-weight: 400;
-	line-height: 1.15;
-	margin-block: 0;
-	max-inline-size: 24ch;
-	text-wrap: balance;
-}
-
-/*
- * Hairlines are a translucent white rather than --mmp-color-line, which is
- * a warm grey tuned for the pale bands and reads as a dirty smudge on navy.
- */
-.mmp-engagement__list {
-	border-block-start: 1px solid rgb(255 255 255 / 16%);
-	margin-block: 0;
-	margin-inline: 0;
-}
-
-.mmp-stage {
-	border-block-end: 1px solid rgb(255 255 255 / 16%);
-	display: grid;
-	gap: var(--mmp-space-xs) var(--mmp-space-lg);
-	padding-block: var(--mmp-space-xl);
-}
-
-@media (min-width: 55rem) {
-
-	.mmp-stage {
-		gap: var(--mmp-space-2xl);
-		grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-	}
-}
-
-.mmp-stage__name {
-	color: inherit;
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-lead);
-	font-weight: 400;
-	line-height: 1.25;
-}
-
-/*
- * User agents indent <dd> by 40px. That is a physical left margin, so it
- * survives margin-block and would break the moment the site runs in Arabic.
- */
-.mmp-stage__body {
-	color: var(--mmp-color-light-text);
-	line-height: 1.6;
-	margin-block: 0;
-	margin-inline: 0;
-	max-inline-size: 52ch;
-	opacity: 0.78;
-}
-
-/* Practice scope -------------------------------------------------------
-   Titles only. The front page and the practices page both carry the
-   summaries; a third copy would be padding, not information.
-   --------------------------------------------------------------------- */
-
-.mmp-scope {
-	background: var(--mmp-color-paper);
-}
-
-.mmp-scope__inner {
-	padding-block: var(--mmp-space-section);
-}
-
-.mmp-scope__head {
-	margin-block-end: var(--mmp-space-2xl);
-}
-
-.mmp-scope__heading {
-	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h3);
-	font-weight: 400;
-	line-height: 1.15;
-	margin-block: 0;
-	max-inline-size: 24ch;
-	text-wrap: balance;
-}
-
-.mmp-scope__more {
-	margin-block: var(--mmp-space-lg) 0;
-}
-
-/*
- * margin-inline: 0 is not redundant. GeneratePress ships
- * `ul { margin: 0 0 1.5em 3em }`, a physical left margin that neither
- * margin-block nor padding-inline-start clears.
- */
-.mmp-scope__list {
-	display: grid;
-	list-style: none;
-	margin-block: 0;
-	margin-inline: 0;
-	padding-inline-start: 0;
-}
-
-@media (min-width: 40rem) {
-
-	.mmp-scope__list {
-		column-gap: var(--mmp-space-2xl);
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 62rem) {
-
-	.mmp-scope__list {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-.mmp-scope__item {
-	border-block-start: var(--mmp-line);
-	color: var(--mmp-color-navy-deep);
-	font-family: var(--mmp-font-display);
-	font-size: 1.125rem;
-	line-height: 1.3;
-	padding-block: var(--mmp-space-md);
-}
-
-.mmp-scope__item a {
-	color: inherit;
-	text-decoration: none;
-	transition: color var(--mmp-transition-fast);
-}
-
-.mmp-scope__item a:hover,
-.mmp-scope__item a:focus-visible {
-	color: var(--mmp-color-copper-ink);
-}
-
-/* Motion ---------------------------------------------------------------- */
+/* Motion ------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
 

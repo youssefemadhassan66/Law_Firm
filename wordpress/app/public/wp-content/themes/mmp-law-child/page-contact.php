@@ -1,25 +1,9 @@
 <?php
 /**
- * Contact page template.
+ * Editorial Contact page.
  *
- * WordPress picks this up automatically for the page with the slug "contact"
- * (template hierarchy: page-{slug}.php). Nothing here is tied to a page ID.
- *
- * Content ownership:
- * - Title and the introductory body come from the page itself, so the client
- *   edits them in Gutenberg.
- * - The lede uses the page excerpt when one is set.
- * - Telephone, email, address, map and LinkedIn all come from the mmp-law-core
- *   firm settings. Every one of them is optional, and the whole "direct
- *   routes" band hides itself when none has been filled in - an office panel
- *   with three blank rows is worse than no panel.
- * - The enquiry form itself lives in inc/contact-form.php.
- *
- * The closing mmp_child_contact_band() used by the front page and About is
- * deliberately absent: on the contact page it would be an invitation to go
- * to the page the reader is already on.
- *
- * PHP baseline: 8.1.
+ * Firm details come from mmp-law-core and the enquiry form remains in the
+ * existing secured form component. This template is presentation only.
  *
  * @package MMP_Law_Child
  */
@@ -36,222 +20,115 @@ $mmp_phone   = $mmp_details['phone'];
 $mmp_address = $mmp_details['address'];
 $mmp_map     = $mmp_details['map_url'];
 $mmp_social  = $mmp_details['linkedin_url'];
-
-/*
- * Whether anything at all is available for the direct-routes band. Checked
- * once here rather than repeated inside the markup.
- */
-$mmp_has_routes = '' !== $mmp_phone
-	|| ( '' !== $mmp_email && is_email( $mmp_email ) )
-	|| '' !== $mmp_address
-	|| '' !== $mmp_social;
 ?>
 
 <main id="mmp-contact-page" class="mmp-contact-page">
-
 	<?php
 	while ( have_posts() ) :
 		the_post();
 
-		$mmp_lede = has_excerpt() ? get_the_excerpt() : '';
-
-		if ( '' === $mmp_lede ) {
-			/**
-			 * Fallback lede for the contact page header.
-			 *
-			 * PLACEHOLDER - used only until the page excerpt is filled in.
-			 *
-			 * @param string $lede Introductory sentence.
-			 */
-			$mmp_lede = (string) apply_filters(
-				'mmp_contact_lede',
-				__( 'Tell us what has happened. A lawyer reads every enquiry that arrives here.', 'mmp-law-child' )
-			);
-		}
+		$mmp_page_title = trim( (string) get_the_title() );
+		$mmp_heading    = ( '' !== $mmp_page_title && 'contact' !== strtolower( $mmp_page_title ) )
+			? $mmp_page_title
+			: __( 'Begin with a conversation.', 'mmp-law-child' );
+		$mmp_heading    = (string) apply_filters( 'mmp_contact_hero_heading', $mmp_heading );
+		$mmp_lede       = has_excerpt()
+			? get_the_excerpt()
+			: __( 'Tell us the outline. We will listen carefully and respond directly.', 'mmp-law-child' );
+		$mmp_hero_image = (string) apply_filters(
+			'mmp_contact_hero_image',
+			get_stylesheet_directory_uri() . '/assets/images/contact-office.jpg'
+		);
 		?>
 
-		<?php
-		/*
-		 * Every page opens on a dark band: the front page with a tall hero,
-		 * inner pages with a short header like this one.
-		 */
-		?>
-		<section class="mmp-contact-page__header mmp-band--dark" aria-labelledby="mmp-contact-page-heading">
-			<div class="mmp-shell mmp-contact-page__header-inner">
-				<p class="mmp-eyebrow"><?php esc_html_e( 'Contact', 'mmp-law-child' ); ?></p>
+		<section class="mmp-contact-hero mmp-band--dark" aria-labelledby="mmp-contact-heading">
+			<div class="mmp-shell mmp-contact-hero__inner">
+				<div class="mmp-contact-hero__copy">
+					<p class="mmp-eyebrow"><?php esc_html_e( 'Contact', 'mmp-law-child' ); ?></p>
+					<h1 id="mmp-contact-heading" class="mmp-contact-hero__heading"><?php echo esc_html( $mmp_heading ); ?></h1>
+					<hr class="mmp-rule" />
+					<p class="mmp-contact-hero__lede"><?php echo esc_html( $mmp_lede ); ?></p>
+				</div>
 
-				<h1 id="mmp-contact-page-heading" class="mmp-contact-page__heading"><?php the_title(); ?></h1>
-
-				<hr class="mmp-rule" />
-
-				<p class="mmp-contact-page__lede"><?php echo esc_html( $mmp_lede ); ?></p>
+				<figure class="mmp-contact-hero__media">
+					<div class="mmp-contact-hero__arch-lines" aria-hidden="true">
+						<span></span><span></span><span></span><span></span>
+					</div>
+					<div class="mmp-contact-hero__frame">
+						<img class="mmp-contact-hero__image" src="<?php echo esc_url( $mmp_hero_image ); ?>"
+							alt="" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" />
+					</div>
+				</figure>
 			</div>
 		</section>
 
-		<?php
-		/*
-		 * Direct routes before the form. Someone with a live problem wants a
-		 * telephone number, not a text box; making them scroll past a form to
-		 * find one would be a small daily insult to the firm's actual clients.
-		 */
-		if ( $mmp_has_routes ) :
-			?>
-			<section class="mmp-routes" aria-labelledby="mmp-routes-heading">
-				<div class="mmp-shell mmp-routes__inner">
+		<section class="mmp-contact-layout" id="mmp-enquiry" aria-labelledby="mmp-enquiry-heading">
+			<div class="mmp-shell mmp-contact-layout__inner">
+				<aside class="mmp-contact-details" aria-labelledby="mmp-contact-details-heading">
+					<p class="mmp-eyebrow"><?php esc_html_e( 'Direct contact', 'mmp-law-child' ); ?></p>
+					<h2 id="mmp-contact-details-heading" class="mmp-contact-details__heading"><?php esc_html_e( 'Reach the office.', 'mmp-law-child' ); ?></h2>
 
-					<h2 id="mmp-routes-heading" class="mmp-routes__heading">
-						<?php esc_html_e( 'Reach the office directly.', 'mmp-law-child' ); ?>
-					</h2>
+					<?php if ( '' !== trim( (string) get_the_content() ) ) : ?>
+						<div class="mmp-contact-details__prose entry-content"><?php the_content(); ?></div>
+					<?php endif; ?>
 
-					<ul class="mmp-routes__list" role="list">
-
+					<dl class="mmp-contact-details__list">
 						<?php if ( '' !== $mmp_phone ) : ?>
-							<li class="mmp-route">
-								<h3 class="mmp-route__label"><?php esc_html_e( 'Telephone', 'mmp-law-child' ); ?></h3>
-
-								<p class="mmp-route__value">
-									<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $mmp_phone ) ); ?>">
-										<?php echo esc_html( $mmp_phone ); ?>
-									</a>
-								</p>
-							</li>
+							<div class="mmp-contact-detail">
+								<dt><?php esc_html_e( 'Telephone', 'mmp-law-child' ); ?></dt>
+								<dd><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $mmp_phone ) ); ?>"><?php echo esc_html( $mmp_phone ); ?></a></dd>
+							</div>
 						<?php endif; ?>
 
 						<?php if ( '' !== $mmp_email && is_email( $mmp_email ) ) : ?>
-							<li class="mmp-route">
-								<h3 class="mmp-route__label"><?php esc_html_e( 'Email', 'mmp-law-child' ); ?></h3>
-
-								<?php
-								/*
-								 * antispambot() entity-encodes the visible address. It is not
-								 * real protection, but it costs nothing and defeats the
-								 * simplest scrapers.
-								 */
-								?>
-								<p class="mmp-route__value">
-									<a href="<?php echo esc_url( 'mailto:' . $mmp_email ); ?>">
-										<?php echo esc_html( antispambot( $mmp_email ) ); ?>
-									</a>
-								</p>
-							</li>
+							<div class="mmp-contact-detail">
+								<dt><?php esc_html_e( 'Email', 'mmp-law-child' ); ?></dt>
+								<dd><a href="<?php echo esc_url( 'mailto:' . $mmp_email ); ?>"><?php echo esc_html( antispambot( $mmp_email ) ); ?></a></dd>
+							</div>
 						<?php endif; ?>
 
 						<?php if ( '' !== $mmp_address ) : ?>
-							<li class="mmp-route">
-								<h3 class="mmp-route__label"><?php esc_html_e( 'Office', 'mmp-law-child' ); ?></h3>
-
-								<?php
-								/*
-								 * The address is a plain textarea value, so nl2br() on the
-								 * escaped string is what turns the client's line breaks into
-								 * a postal layout. Escaped first, then formatted - never the
-								 * other way round.
-								 */
-								?>
-								<p class="mmp-route__value mmp-route__value--address">
-									<?php echo nl2br( esc_html( $mmp_address ) ); ?>
-								</p>
-
+							<div class="mmp-contact-detail">
+								<dt><?php esc_html_e( 'Office', 'mmp-law-child' ); ?></dt>
+								<dd><?php echo nl2br( esc_html( $mmp_address ) ); ?></dd>
 								<?php if ( '' !== $mmp_map ) : ?>
-									<?php
-									/*
-									 * A link out rather than an embedded map. An iframe from a
-									 * map provider sets third-party cookies and phones home on
-									 * every page view, which is a consent question the firm has
-									 * not been asked yet. A link moves that decision to the
-									 * moment the visitor chooses it.
-									 */
-									?>
-									<p class="mmp-route__aside">
-										<a class="mmp-link" href="<?php echo esc_url( $mmp_map ); ?>" target="_blank" rel="noopener noreferrer">
-											<?php esc_html_e( 'Open in maps', 'mmp-law-child' ); ?>
-											<span class="mmp-visually-hidden"><?php esc_html_e( '(opens in a new tab)', 'mmp-law-child' ); ?></span>
-										</a>
-									</p>
+									<a class="mmp-link" href="<?php echo esc_url( $mmp_map ); ?>" target="_blank" rel="noopener noreferrer">
+										<?php esc_html_e( 'Open in maps', 'mmp-law-child' ); ?>
+										<span class="mmp-visually-hidden"><?php esc_html_e( '(opens in a new tab)', 'mmp-law-child' ); ?></span>
+									</a>
 								<?php endif; ?>
-							</li>
+							</div>
 						<?php endif; ?>
 
 						<?php if ( '' !== $mmp_social ) : ?>
-							<li class="mmp-route">
-								<h3 class="mmp-route__label"><?php esc_html_e( 'Elsewhere', 'mmp-law-child' ); ?></h3>
-
-								<p class="mmp-route__value">
-									<a href="<?php echo esc_url( $mmp_social ); ?>" target="_blank" rel="noopener noreferrer">
-										<?php esc_html_e( 'The firm on LinkedIn', 'mmp-law-child' ); ?>
-										<span class="mmp-visually-hidden"><?php esc_html_e( '(opens in a new tab)', 'mmp-law-child' ); ?></span>
-									</a>
-								</p>
-							</li>
+							<div class="mmp-contact-detail">
+								<dt><?php esc_html_e( 'LinkedIn', 'mmp-law-child' ); ?></dt>
+								<dd><a href="<?php echo esc_url( $mmp_social ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Follow the firm', 'mmp-law-child' ); ?></a></dd>
+							</div>
 						<?php endif; ?>
-
-					</ul>
-
-				</div>
-			</section>
-			<?php
-		endif;
-		?>
-
-		<section class="mmp-enquiry" id="mmp-enquiry" aria-labelledby="mmp-enquiry-heading">
-			<div class="mmp-shell mmp-enquiry__inner">
-
-				<div class="mmp-enquiry__aside">
-					<p class="mmp-eyebrow"><?php esc_html_e( 'Make an enquiry', 'mmp-law-child' ); ?></p>
-
-					<h2 id="mmp-enquiry-heading" class="mmp-enquiry__heading">
-						<?php esc_html_e( 'Write to the firm.', 'mmp-law-child' ); ?>
-					</h2>
+					</dl>
 
 					<?php
-					/*
-					 * The page body sits here rather than in a band of its own: on a
-					 * contact page anything the client writes is context for the form,
-					 * not a separate essay.
-					 */
-					if ( '' !== trim( (string) get_the_content() ) ) :
-						?>
-						<div class="mmp-enquiry__prose entry-content">
-							<?php the_content(); ?>
-						</div>
-						<?php
-					endif;
-					?>
-
-					<?php
-					/*
-					 * PLACEHOLDER wording. The substance is standard practice for a law
-					 * firm's enquiry form, but it is a statement about the firm's
-					 * professional obligations, so it needs the client's own sign-off
-					 * before launch. Filterable so that sign-off does not require a
-					 * template edit.
-					 *
-					 * @param string $note Enquiry handling note.
-					 */
 					$mmp_note = (string) apply_filters(
 						'mmp_contact_note',
-						__( 'An enquiry sent here does not by itself make us your lawyers, and no lawyer-client relationship begins until we have run a conflict check and confirmed our engagement in writing. Please keep this first message to an outline, and leave anything confidential or time-critical for the conversation that follows.', 'mmp-law-child' )
+						__( 'Please keep the first message to an outline and do not send confidential or time-critical material. An enquiry does not create a lawyer-client relationship until conflicts are checked and an engagement is confirmed in writing.', 'mmp-law-child' )
 					);
-
-					if ( '' !== $mmp_note ) :
-						?>
-						<p class="mmp-enquiry__note"><?php echo esc_html( $mmp_note ); ?></p>
-						<?php
-					endif;
 					?>
-				</div>
+					<?php if ( '' !== $mmp_note ) : ?>
+						<p class="mmp-contact-details__note"><?php echo esc_html( $mmp_note ); ?></p>
+					<?php endif; ?>
+				</aside>
 
 				<div class="mmp-enquiry__form">
+					<p class="mmp-eyebrow"><?php esc_html_e( 'Make an enquiry', 'mmp-law-child' ); ?></p>
+					<h2 id="mmp-enquiry-heading" class="mmp-enquiry__heading"><?php esc_html_e( 'Write to the firm.', 'mmp-law-child' ); ?></h2>
 					<?php mmp_child_render_contact_form(); ?>
 				</div>
-
 			</div>
 		</section>
-
 		<?php
 	endwhile;
 	?>
-
 </main>
 
 <?php

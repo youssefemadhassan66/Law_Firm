@@ -54,7 +54,7 @@
  * takes over. It only ever carries small accent text there, never body copy.
  */
 .mmp-band--dark .mmp-eyebrow {
-	color: var(--mmp-color-copper);
+	color: var(--mmp-color-copper-light);
 }
 
 .mmp-rule {

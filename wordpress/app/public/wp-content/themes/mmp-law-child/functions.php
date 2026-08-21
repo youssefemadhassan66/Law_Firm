@@ -113,6 +113,10 @@ function mmp_child_canvas_templates(): array {
 		'front-page.php',
 		'page-about.php',
 		'page-contact.php',
+		'page-our-practices.php',
+		'page-people.php',
+		'page-latest-news.php',
+		'page-our-insights.php',
 	);
 }
 
@@ -138,6 +142,27 @@ function mmp_child_is_about(): bool {
  */
 function mmp_child_is_contact(): bool {
 	return mmp_child_is_template( 'page-contact.php' );
+}
+
+/**
+ * Whether the current request is one of the editorial directory templates.
+ *
+ * These pages share a page-specific stylesheet, while keeping their markup
+ * deliberately distinct: practice areas are a numbered directory, people is
+ * a dark portrait rail, and the two writing pages use different article
+ * rhythms.
+ */
+function mmp_child_is_editorial_landing(): bool {
+	return in_array(
+		basename( mmp_child_template() ),
+		array(
+			'page-our-practices.php',
+			'page-people.php',
+			'page-latest-news.php',
+			'page-our-insights.php',
+		),
+		true
+	);
 }
 
 /**
@@ -253,6 +278,12 @@ function mmp_child_style_manifest(): array {
 			'deps'      => array( 'mmp-site' ),
 			'condition' => 'mmp_child_is_contact',
 		),
+		array(
+			'handle'    => 'mmp-editorial-landings',
+			'file'      => 'assets/css/editorial-landings.css',
+			'deps'      => array( 'mmp-site' ),
+			'condition' => 'mmp_child_is_editorial_landing',
+		),
 	);
 }
 
@@ -331,6 +362,31 @@ function mmp_child_enqueue_scripts(): void {
 		get_stylesheet_directory_uri() . '/assets/js/nav.js',
 		array(),
 		(string) filemtime( $path ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	if ( ! mmp_child_is_template( 'page-people.php' ) ) {
+		return;
+	}
+
+	$people_marquee_path = get_stylesheet_directory() . '/assets/js/people-marquee.js';
+
+	if ( ! file_exists( $people_marquee_path ) ) {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			error_log( '[mmp-law-child] Missing script: assets/js/people-marquee.js' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
+		return;
+	}
+
+	wp_enqueue_script(
+		'mmp-people-marquee',
+		get_stylesheet_directory_uri() . '/assets/js/people-marquee.js',
+		array(),
+		(string) filemtime( $people_marquee_path ),
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',

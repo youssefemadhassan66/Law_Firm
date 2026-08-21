@@ -324,23 +324,51 @@ function mmp_child_person_card(): void {
 }
 
 /**
- * Latest posts, for the front-page insights band.
+ * Published articles, optionally limited to a WordPress category.
  *
- * Never falls back to placeholders, for the same reason as the people rail: a
- * firm cannot display writing it has not published.
+ * "News" and "Insights" are ordinary post categories rather than bespoke
+ * content types. The client can write in the familiar Posts editor, then
+ * choose the relevant category. The starter "Hello world" post is always
+ * excluded so a new WordPress install never presents sample content as a firm
+ * publication.
+ *
+ * @param string $category_slug Empty for all categories, otherwise a category slug.
+ * @param int    $limit         Maximum number of posts.
+ */
+function mmp_child_articles_query( string $category_slug = '', int $limit = 9 ): WP_Query {
+	$default_post_id = (int) get_option( 'default_post' );
+	$category_slug   = sanitize_title( $category_slug );
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => max( 1, $limit ),
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	);
+
+	if ( '' !== $category_slug ) {
+		$args['category_name'] = $category_slug;
+	}
+
+	if ( 0 < $default_post_id ) {
+		$args['post__not_in'] = array( $default_post_id );
+	}
+
+	return new WP_Query( $args );
+}
+
+/**
+ * Latest published posts, for the front-page insights band.
+ *
+ * Never falls back to placeholders, for the same reason as the people rail:
+ * a firm cannot display writing it has not published. The default WordPress
+ * sample post is excluded by mmp_child_articles_query().
  *
  * @param int $limit Maximum number of posts.
  */
 function mmp_child_insights_query( int $limit = 3 ): WP_Query {
-	return new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => $limit,
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-		)
-	);
+	return mmp_child_articles_query( '', $limit );
 }
 
 /**
