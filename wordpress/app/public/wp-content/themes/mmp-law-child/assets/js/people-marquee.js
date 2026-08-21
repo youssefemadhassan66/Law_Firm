@@ -34,6 +34,14 @@
 		var paused = false;
 		var previousTick = Date.now();
 		var loopLength = 0;
+		var dragging = false;
+		var dragStartX = 0;
+		var dragStartScroll = 0;
+		var dragMoved = false;
+
+		Array.prototype.forEach.call( rail.querySelectorAll( 'img' ), function ( image ) {
+			image.draggable = false;
+		} );
 
 		originals.forEach( function ( item, index ) {
 			var clone = item.cloneNode( true );
@@ -98,7 +106,9 @@
 		} );
 
 		rail.addEventListener( 'mouseleave', function () {
-			setPaused( false );
+			if ( ! dragging ) {
+				setPaused( false );
+			}
 		} );
 
 		rail.addEventListener( 'focusin', function () {
@@ -106,20 +116,84 @@
 		} );
 
 		rail.addEventListener( 'focusout', function () {
-			setPaused( false );
+			if ( ! dragging ) {
+				setPaused( false );
+			}
 		} );
 
-		rail.addEventListener( 'pointerdown', function () {
+		rail.addEventListener( 'pointerdown', function ( event ) {
+			if ( 'mouse' === event.pointerType && 0 !== event.button ) {
+				return;
+			}
+
+			dragging = true;
+			dragMoved = false;
+			dragStartX = event.clientX;
+			dragStartScroll = rail.scrollLeft;
+			rail.classList.add( 'is-mmp-dragging' );
+			rail.setPointerCapture( event.pointerId );
 			setPaused( true );
 		} );
 
-		rail.addEventListener( 'pointerup', function () {
-			setPaused( false );
+		rail.addEventListener( 'pointermove', function ( event ) {
+			var distance;
+			var nextScroll;
+
+			if ( ! dragging || loopLength <= 0 ) {
+				return;
+			}
+
+			distance = event.clientX - dragStartX;
+
+			if ( Math.abs( distance ) > 3 ) {
+				dragMoved = true;
+			}
+
+			nextScroll = dragStartScroll - distance;
+
+			while ( nextScroll < 0 ) {
+				nextScroll += loopLength;
+			}
+
+			while ( nextScroll >= loopLength ) {
+				nextScroll -= loopLength;
+			}
+
+			rail.scrollLeft = nextScroll;
+			event.preventDefault();
 		} );
 
-		rail.addEventListener( 'pointercancel', function () {
+		function finishDrag( event ) {
+			if ( ! dragging ) {
+				return;
+			}
+
+			dragging = false;
+			rail.classList.remove( 'is-mmp-dragging' );
+
+			if ( rail.hasPointerCapture( event.pointerId ) ) {
+				rail.releasePointerCapture( event.pointerId );
+			}
+
 			setPaused( false );
-		} );
+		}
+
+		rail.addEventListener( 'pointerup', finishDrag );
+		rail.addEventListener( 'pointercancel', finishDrag );
+
+		/*
+		 * A real profile card is a link. Suppress only the click that follows
+		 * a visible drag, while preserving ordinary one-click navigation.
+		 */
+		rail.addEventListener( 'click', function ( event ) {
+			if ( ! dragMoved ) {
+				return;
+			}
+
+			event.preventDefault();
+			event.stopPropagation();
+			dragMoved = false;
+		}, true );
 	}
 
 	Array.prototype.forEach.call( rails, startRail );

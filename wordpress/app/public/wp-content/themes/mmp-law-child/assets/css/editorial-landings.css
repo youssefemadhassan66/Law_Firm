@@ -430,12 +430,23 @@
 }
 
 .mmp-people-hero__rail.is-mmp-marquee {
+	cursor: grab;
 	scroll-snap-type: none;
 	scrollbar-width: none;
+	touch-action: pan-y;
 }
 
 .mmp-people-hero__rail.is-mmp-marquee::-webkit-scrollbar {
 	display: none;
+}
+
+.mmp-people-hero__rail.is-mmp-dragging {
+	cursor: grabbing;
+	user-select: none;
+}
+
+.mmp-people-hero__rail.is-mmp-dragging .mmp-person__image {
+	pointer-events: none;
 }
 
 .mmp-people-hero__rail .mmp-person__name {
