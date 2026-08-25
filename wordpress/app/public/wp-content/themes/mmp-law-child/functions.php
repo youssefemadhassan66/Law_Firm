@@ -117,6 +117,7 @@ function mmp_child_canvas_templates(): array {
 		'page-people.php',
 		'page-latest-news.php',
 		'page-our-insights.php',
+		'single.php',
 	);
 }
 
@@ -163,6 +164,16 @@ function mmp_child_is_editorial_landing(): bool {
 		),
 		true
 	);
+}
+
+/**
+ * Whether the current request is a firm publication.
+ *
+ * Posts use a dedicated template so the company news and insight pages do
+ * not fall back to GeneratePress's generic sidebar and comment layout.
+ */
+function mmp_child_is_editorial_article(): bool {
+	return is_singular( 'post' );
 }
 
 /**
@@ -284,6 +295,12 @@ function mmp_child_style_manifest(): array {
 			'deps'      => array( 'mmp-site' ),
 			'condition' => 'mmp_child_is_editorial_landing',
 		),
+		array(
+			'handle'    => 'mmp-editorial-article',
+			'file'      => 'assets/css/editorial-article.css',
+			'deps'      => array( 'mmp-site' ),
+			'condition' => 'mmp_child_is_editorial_article',
+		),
 	);
 }
 
@@ -367,6 +384,60 @@ function mmp_child_enqueue_scripts(): void {
 			'strategy'  => 'defer',
 		)
 	);
+
+	if ( mmp_child_is_canvas() && ! mmp_child_is_template( 'front-page.php' ) ) {
+		$scroll_reveal_path = get_stylesheet_directory() . '/assets/js/scroll-reveal.js';
+
+		if ( file_exists( $scroll_reveal_path ) ) {
+			wp_enqueue_script(
+				'mmp-scroll-reveal',
+				get_stylesheet_directory_uri() . '/assets/js/scroll-reveal.js',
+				array(),
+				(string) filemtime( $scroll_reveal_path ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			error_log( '[mmp-law-child] Missing script: assets/js/scroll-reveal.js' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+	}
+
+	if ( mmp_child_is_template( 'front-page.php' ) ) {
+		$hero_slider_path = get_stylesheet_directory() . '/assets/js/hero-slider.js';
+		$home_motion_path = get_stylesheet_directory() . '/assets/js/home-motion.js';
+
+		if ( file_exists( $hero_slider_path ) ) {
+			wp_enqueue_script(
+				'mmp-hero-slider',
+				get_stylesheet_directory_uri() . '/assets/js/hero-slider.js',
+				array(),
+				(string) filemtime( $hero_slider_path ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			error_log( '[mmp-law-child] Missing script: assets/js/hero-slider.js' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
+		if ( file_exists( $home_motion_path ) ) {
+			wp_enqueue_script(
+				'mmp-home-motion',
+				get_stylesheet_directory_uri() . '/assets/js/home-motion.js',
+				array(),
+				(string) filemtime( $home_motion_path ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			error_log( '[mmp-law-child] Missing script: assets/js/home-motion.js' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+	}
 
 	if ( ! mmp_child_is_template( 'page-people.php' ) ) {
 		return;

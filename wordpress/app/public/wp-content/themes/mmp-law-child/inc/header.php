@@ -78,6 +78,7 @@ function mmp_child_header_is_overlay(): bool {
 		'page-contact.php',
 		'page-people.php',
 		'page-our-insights.php',
+		'single.php',
 	);
 
 	/**

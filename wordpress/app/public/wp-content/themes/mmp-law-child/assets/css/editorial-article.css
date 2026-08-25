@@ -1,0 +1,240 @@
+/* ===========================================================================
+   Firm publication template.
+
+   Loaded only for standard WordPress Posts. The client writes one post and
+   chooses News or Insights; this presentation keeps the public article out
+   of the parent theme's generic blog and comment layout.
+   ========================================================================== */
+
+.mmp-article-page {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-article-page a:focus-visible {
+	outline: 2px solid var(--mmp-color-focus);
+	outline-offset: 3px;
+}
+
+.mmp-article-hero {
+	overflow: hidden;
+	padding-block: calc(var(--mmp-header-h) + var(--mmp-space-2xl)) var(--mmp-space-3xl);
+}
+
+.mmp-article-hero__back {
+	align-items: center;
+	color: var(--mmp-color-light-text);
+	display: inline-flex;
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	gap: var(--mmp-space-xs);
+	letter-spacing: 0.13em;
+	margin-block-end: var(--mmp-space-2xl);
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color var(--mmp-transition-fast), transform var(--mmp-transition-fast);
+}
+
+.mmp-article-hero__back:hover,
+.mmp-article-hero__back:focus-visible {
+	color: var(--mmp-color-copper);
+	transform: translateX(-0.2rem);
+}
+
+.mmp-article-hero__grid {
+	display: grid;
+	gap: var(--mmp-space-2xl);
+}
+
+.mmp-article-hero__copy {
+	align-self: center;
+}
+
+.mmp-article-hero__meta {
+	color: var(--mmp-color-copper-light);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	margin-block: 0 var(--mmp-space-lg);
+	text-transform: uppercase;
+}
+
+.mmp-article-hero__meta span {
+	color: color-mix(in srgb, var(--mmp-color-light-text) 45%, transparent);
+	margin-inline: var(--mmp-space-xs);
+}
+
+.mmp-article-hero__title {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(2.65rem, 5.4vw, 5.25rem);
+	font-weight: 400;
+	letter-spacing: -0.045em;
+	line-height: 0.98;
+	margin-block: 0;
+	max-inline-size: 14ch;
+	text-wrap: balance;
+}
+
+.mmp-article-hero__lede {
+	color: color-mix(in srgb, var(--mmp-color-light-text) 83%, transparent);
+	font-size: var(--mmp-text-lead);
+	line-height: 1.55;
+	margin-block: var(--mmp-space-xl) 0;
+	max-inline-size: 49ch;
+}
+
+.mmp-article-hero__media {
+	aspect-ratio: 4 / 3;
+	background: color-mix(in srgb, var(--mmp-color-navy-deep) 76%, black);
+	margin: 0;
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-article-hero__media::after {
+	background: linear-gradient(145deg, transparent 50%, rgb(4 17 43 / 52%));
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.mmp-article-hero__media img {
+	block-size: 100%;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+}
+
+.mmp-article-hero__mark {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: min(79%, 24rem);
+	inset-block-end: -3.75rem;
+	inset-inline-end: -1rem;
+	opacity: 0.86;
+	position: absolute;
+}
+
+.mmp-article-body {
+	background: var(--mmp-color-paper);
+	border-block-end: var(--mmp-line);
+	padding-block: var(--mmp-space-3xl) calc(var(--mmp-space-3xl) + var(--mmp-space-xl));
+}
+
+.mmp-article-body__inner {
+	display: grid;
+	gap: var(--mmp-space-xl);
+}
+
+.mmp-article-body__aside {
+	border-block-start: 2px solid var(--mmp-color-copper);
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	margin: 0;
+	padding-block-start: var(--mmp-space-md);
+	text-transform: uppercase;
+}
+
+.mmp-article-body__aside p,
+.mmp-article-body__aside time {
+	display: block;
+	margin-block: 0 var(--mmp-space-xs);
+}
+
+.mmp-article-body__content {
+	color: var(--mmp-color-ink-soft);
+	font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+	line-height: 1.72;
+	max-inline-size: 65ch;
+}
+
+.mmp-article-body__content > :first-child {
+	margin-block-start: 0;
+}
+
+.mmp-article-body__content > :last-child {
+	margin-block-end: 0;
+}
+
+.mmp-article-body__content h2,
+.mmp-article-body__content h3,
+.mmp-article-body__content h4 {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1.1;
+	margin-block: var(--mmp-space-2xl) var(--mmp-space-md);
+	text-wrap: balance;
+}
+
+.mmp-article-body__content h2 {
+	font-size: var(--mmp-text-h3);
+}
+
+.mmp-article-body__content h3 {
+	font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.mmp-article-body__content a {
+	color: var(--mmp-color-navy-deep);
+	text-decoration-color: var(--mmp-color-copper);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.mmp-article-body__content a:hover,
+.mmp-article-body__content a:focus-visible {
+	color: var(--mmp-color-copper-ink);
+}
+
+.mmp-article-body__content blockquote {
+	border-inline-start: 2px solid var(--mmp-color-copper);
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+	line-height: 1.35;
+	margin-inline: 0;
+	padding-inline-start: var(--mmp-space-lg);
+}
+
+.mmp-article-body__content figure {
+	margin-inline: 0;
+}
+
+.mmp-article-body__content figcaption {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+	margin-block-start: var(--mmp-space-sm);
+}
+
+.mmp-article-body__content img {
+	block-size: auto;
+	max-inline-size: 100%;
+}
+
+@media (min-width: 64rem) {
+
+	.mmp-article-hero__grid {
+		align-items: center;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+	}
+
+	.mmp-article-hero__media {
+		aspect-ratio: 4 / 5;
+	}
+
+	.mmp-article-body__inner {
+		align-items: start;
+		column-gap: clamp(3rem, 9vw, 9rem);
+		grid-template-columns: minmax(10rem, 0.18fr) minmax(0, 0.82fr);
+	}
+
+	.mmp-article-body__aside {
+		position: sticky;
+		inset-block-start: calc(var(--mmp-header-h) + var(--mmp-space-lg));
+	}
+}

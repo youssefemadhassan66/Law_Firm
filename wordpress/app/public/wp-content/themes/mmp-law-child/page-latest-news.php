@@ -29,6 +29,34 @@ while ( have_posts() ) :
 		: __( 'Updates, announcements and publications from Mohamed Mahmoud & Partners.', 'mmp-law-child' );
 	$mmp_category   = (string) apply_filters( 'mmp_news_category_slug', 'news' );
 	$mmp_news       = mmp_child_articles_query( $mmp_category, 9 );
+	$mmp_insights_url = mmp_child_page_url( 'our-insights' );
+
+	/**
+	 * Editorial desk overview.
+	 *
+	 * This keeps the landing page useful before the first News post is
+	 * published. The entries are filterable so firm settings can own them in a
+	 * future phase without changing this template.
+	 *
+	 * @param array<int, array{title: string, body: string}> $focus_items Desk entries.
+	 */
+	$mmp_focus_items = (array) apply_filters(
+		'mmp_news_focus_items',
+		array(
+			array(
+				'title' => __( 'Firm updates', 'mmp-law-child' ),
+				'body'  => __( 'Appointments, milestones and news from the practice.', 'mmp-law-child' ),
+			),
+			array(
+				'title' => __( 'Legal developments', 'mmp-law-child' ),
+				'body'  => __( 'Selected developments relevant to businesses, investors and institutions.', 'mmp-law-child' ),
+			),
+			array(
+				'title' => __( 'Selected commentary', 'mmp-law-child' ),
+				'body'  => __( 'Practical perspective when a development deserves a closer look.', 'mmp-law-child' ),
+			),
+		)
+	);
 	?>
 
 	<main id="mmp-news-page" class="mmp-editorial-page mmp-news-page">
@@ -114,6 +142,53 @@ while ( have_posts() ) :
 		<?php if ( '' !== trim( (string) get_the_content() ) ) : ?>
 			<section class="mmp-editorial-content" aria-label="<?php esc_attr_e( 'Additional news information', 'mmp-law-child' ); ?>">
 				<div class="mmp-shell entry-content"><?php the_content(); ?></div>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( array() !== $mmp_focus_items ) : ?>
+			<section class="mmp-news-focus mmp-band--dark" aria-labelledby="mmp-news-focus-heading">
+				<?php mmp_child_arches( 'mmp-news-focus__arches' ); ?>
+
+				<div class="mmp-shell mmp-news-focus__inner">
+					<div class="mmp-news-focus__intro">
+						<p class="mmp-eyebrow"><?php esc_html_e( 'Editorial desk', 'mmp-law-child' ); ?></p>
+						<h2 id="mmp-news-focus-heading" class="mmp-news-focus__heading">
+							<?php esc_html_e( 'Updates with a practical point of view.', 'mmp-law-child' ); ?>
+						</h2>
+						<p class="mmp-news-focus__lede">
+							<?php esc_html_e( 'We publish when there is something useful to share, not simply to add to the noise.', 'mmp-law-child' ); ?>
+						</p>
+
+						<?php if ( '' !== $mmp_insights_url ) : ?>
+							<p class="mmp-news-focus__more">
+								<a class="mmp-link" href="<?php echo esc_url( $mmp_insights_url ); ?>">
+									<?php esc_html_e( 'Explore our insights', 'mmp-law-child' ); ?>
+								</a>
+							</p>
+						<?php endif; ?>
+					</div>
+
+					<ol class="mmp-news-focus__list" role="list">
+						<?php $mmp_focus_index = 0; ?>
+						<?php foreach ( $mmp_focus_items as $mmp_focus_item ) : ?>
+							<?php if ( empty( $mmp_focus_item['title'] ) ) : ?>
+								<?php continue; ?>
+							<?php endif; ?>
+							<?php ++$mmp_focus_index; ?>
+							<li class="mmp-news-focus__item">
+								<span class="mmp-news-focus__index" aria-hidden="true">
+									<?php echo esc_html( str_pad( (string) $mmp_focus_index, 2, '0', STR_PAD_LEFT ) ); ?>
+								</span>
+								<div>
+									<h3 class="mmp-news-focus__title"><?php echo esc_html( (string) $mmp_focus_item['title'] ); ?></h3>
+									<?php if ( ! empty( $mmp_focus_item['body'] ) ) : ?>
+										<p class="mmp-news-focus__body"><?php echo esc_html( (string) $mmp_focus_item['body'] ); ?></p>
+									<?php endif; ?>
+								</div>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+				</div>
 			</section>
 		<?php endif; ?>
 
