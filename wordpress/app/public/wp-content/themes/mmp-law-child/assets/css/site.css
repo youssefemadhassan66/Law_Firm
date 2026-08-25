@@ -179,6 +179,43 @@
 	outline-color: var(--mmp-color-copper);
 }
 
+/* ===========================================================================
+   Editorial scroll reveal
+
+   The script adds this state only after it identifies any content already in
+   the opening view. As a result, JavaScript failure and reduced-motion users
+   always receive the normal, complete layout.
+   ========================================================================== */
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 1.25rem, 0);
+	transition:
+		opacity 700ms var(--mmp-ease-out),
+		transform 700ms var(--mmp-ease-out);
+}
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal]:not(.mmp-scroll-is-visible) {
+	will-change: opacity, transform;
+}
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal].mmp-scroll-is-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal-delay="1"] {
+	transition-delay: 90ms;
+}
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal-delay="2"] {
+	transition-delay: 180ms;
+}
+
+html.mmp-scroll-motion-ready [data-mmp-scroll-reveal-delay="3"] {
+	transition-delay: 270ms;
+}
+
 /* ==========================================================================
    People
 
@@ -535,9 +572,9 @@
 }
 
 /* ==========================================================================
-   Pill button
+   Secondary outlined button
 
-   The rounded counterpart to .mmp-button. Used where the call to action sits
+   The outlined counterpart to .mmp-button. Used where the call to action sits
    inside a column of text rather than at the end of a band - the footer
    enquiry link and the overlay menu - so it reads as an invitation rather
    than as the page's primary action.
@@ -545,7 +582,7 @@
 
 .mmp-pill {
 	border: 1px solid currentColor;
-	border-radius: 999px;
+	border-radius: 0;
 	color: inherit;
 	display: inline-block;
 	font-size: var(--mmp-text-sm);
@@ -561,9 +598,9 @@
 
 .mmp-pill:hover,
 .mmp-pill:focus-visible {
-	background: var(--mmp-color-copper);
-	border-color: var(--mmp-color-copper);
-	color: var(--mmp-color-navy-deep);
+	background: var(--mmp-color-copper-dark);
+	border-color: var(--mmp-color-copper-dark);
+	color: var(--mmp-color-light-text);
 }
 
 /* ==========================================================================

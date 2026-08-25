@@ -17,171 +17,405 @@
 	display: block;
 }
 
+/* ===========================================================================
+   Home motion
+
+   JavaScript adds the ready class only after it has marked opening content as
+   visible. Without JavaScript, unsupported IntersectionObserver, or a
+   reduced-motion preference, every section remains in its finished state.
+   ========================================================================== */
+
+html.mmp-motion-ready [data-mmp-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 1.25rem, 0);
+	transition:
+		opacity 700ms var(--mmp-ease-out),
+		transform 700ms var(--mmp-ease-out);
+}
+
+html.mmp-motion-ready [data-mmp-reveal]:not(.mmp-is-visible) {
+	will-change: opacity, transform;
+}
+
+html.mmp-motion-ready [data-mmp-reveal].mmp-is-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+html.mmp-motion-ready [data-mmp-reveal-delay="1"] {
+	transition-delay: 90ms;
+}
+
+html.mmp-motion-ready [data-mmp-reveal-delay="2"] {
+	transition-delay: 180ms;
+}
+
+html.mmp-motion-ready [data-mmp-reveal-delay="3"] {
+	transition-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmp-hero__slide,
+	.mmp-hero__image,
+	.mmp-hero__feature-icon,
+	.mmp-hero__slide .mmp-hero__eyebrow,
+	.mmp-hero__slide .mmp-hero__heading,
+	.mmp-hero__slide .mmp-hero__content .mmp-rule,
+	.mmp-hero__slide .mmp-hero__lede,
+	.mmp-hero__slide .mmp-hero__actions,
+	.mmp-hero__dot-ring,
+	.mmp-hero__dot-point {
+		animation: none !important;
+		transform: none !important;
+		transition: none !important;
+	}
+}
+
 /* ==========================================================================
    Hero
    ========================================================================== */
 
 .mmp-hero {
-	display: grid;
+	background: var(--mmp-color-navy-deep);
+	display: block;
 	isolation: isolate;
-	min-block-size: min(90svh, 46rem);
+	min-block-size: 100vh;
+	min-block-size: 100dvh;
 	overflow: hidden;
 	position: relative;
 }
 
 /*
- * The header image, when one is set, is a ground rather than a subject: it
- * sits behind everything at reduced opacity with a gradient over it, so the
- * heading keeps its contrast whatever photograph the client uploads. Until
- * one is set the band is simply deep navy, which is a finished look in its
- * own right rather than an obvious gap.
+ * Each slide shares the hero footprint. The first is fully usable without
+ * JavaScript; the remaining slides are unhidden only by the enhancement
+ * script, which cross-fades the editorial content and photograph together.
  */
-.mmp-hero__backdrop {
+.mmp-hero__slide {
 	block-size: 100%;
+	color: var(--mmp-color-light-text);
+	display: block;
+	inline-size: 100%;
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	position: absolute;
+	transition:
+		opacity 850ms cubic-bezier(0.25, 1, 0.5, 1),
+		visibility 0s linear 850ms;
+	visibility: hidden;
+	z-index: 1;
+}
+
+.mmp-hero__slide.is-active {
+	opacity: 1;
+	pointer-events: auto;
+	transition-delay: 0s;
+	visibility: visible;
+	z-index: 2;
+}
+
+.mmp-hero__image {
+	block-size: 100%;
+	display: block;
 	inline-size: 100%;
 	inset: 0;
 	object-fit: cover;
-	opacity: 0.34;
+	object-position: center 25%;
 	position: absolute;
-	z-index: 0;
+	transform: scale(1.08) translate3d(0, 0, 0);
+	transition: transform 7s cubic-bezier(0.25, 1, 0.5, 1);
+	will-change: transform;
 }
 
-.mmp-hero::after {
+.mmp-hero__slide::after {
 	background:
-		linear-gradient(
-			to bottom,
-			color-mix(in oklch, var(--mmp-color-navy-deep) 78%, transparent) 0%,
-			color-mix(in oklch, var(--mmp-color-navy-deep) 55%, transparent) 45%,
-			var(--mmp-color-navy-deep) 100%
-		);
+		linear-gradient(90deg, rgb(4 17 43 / 82%) 0%, rgb(4 17 43 / 68%) 38%, rgb(4 17 43 / 28%) 72%, rgb(4 17 43 / 38%) 100%),
+		linear-gradient(0deg, rgb(4 17 43 / 90%) 0%, rgb(4 17 43 / 45%) 22%, transparent 55%);
 	content: "";
 	inset: 0;
 	pointer-events: none;
 	position: absolute;
-	z-index: 1;
+	z-index: 0;
 }
 
-/*
- * The arch motif is anchored to the inline-end edge and bled off the bottom,
- * so it reads as architecture the page is standing in front of rather than a
- * decal placed on it.
- */
-.mmp-hero__arches {
-	block-size: auto;
-	color: var(--mmp-color-copper);
-	inline-size: clamp(14rem, 30vw, 26rem);
-	inset-block-end: -3rem;
-	inset-inline-end: clamp(-2rem, 2vw, 3rem);
-	opacity: 0.3;
-	pointer-events: none;
-	position: absolute;
-	z-index: 2;
-}
-
-@media (max-width: 47.999rem) {
-
-	.mmp-hero__arches {
-		display: none;
-	}
+.mmp-hero__slide.is-active .mmp-hero__image {
+	transform: scale(1) translate3d(0, 0, 0);
 }
 
 .mmp-hero__inner {
-	align-content: center;
-	display: grid;
-	padding-block: clamp(6rem, 16vh, 10rem) clamp(8rem, 20vh, 12rem);
+	align-items: center;
+	block-size: 100%;
+	box-sizing: border-box;
+	display: flex;
+	min-block-size: 100vh;
+	min-block-size: 100dvh;
+	padding-block-end: clamp(7.5rem, 16vh, 10.5rem);
+	padding-block-start: calc(var(--mmp-header-h) + var(--mmp-space-xl));
+	padding-inline-start: clamp(2.75rem, 5.5vw, 4.5rem);
 	position: relative;
-	z-index: 3;
+	z-index: 1;
+}
+
+.mmp-hero__content {
+	display: flex;
+	flex-direction: column;
+	max-inline-size: 44rem;
+}
+
+/*
+ * Staggered content entrance animations on slide switch.
+ */
+.mmp-hero__slide .mmp-hero__eyebrow,
+.mmp-hero__slide .mmp-hero__heading,
+.mmp-hero__slide .mmp-hero__content .mmp-rule,
+.mmp-hero__slide .mmp-hero__lede,
+.mmp-hero__slide .mmp-hero__actions {
+	opacity: 0;
+	transform: translate3d(0, 1.35rem, 0);
+	transition:
+		opacity 650ms var(--mmp-ease-out),
+		transform 650ms var(--mmp-ease-out);
+	will-change: opacity, transform;
+}
+
+.mmp-hero__slide .mmp-hero__content .mmp-rule {
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+.mmp-hero__slide.is-active .mmp-hero__eyebrow {
+	opacity: 0.85;
+	transform: translate3d(0, 0, 0);
+	transition-delay: 150ms;
+}
+
+.mmp-hero__slide.is-active .mmp-hero__heading {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	transition-delay: 260ms;
+}
+
+.mmp-hero__slide.is-active .mmp-hero__content .mmp-rule {
+	opacity: 1;
+	transform: scaleX(1);
+	transition-delay: 360ms;
+}
+
+.mmp-hero__slide.is-active .mmp-hero__lede {
+	opacity: 0.9;
+	transform: translate3d(0, 0, 0);
+	transition-delay: 440ms;
+}
+
+.mmp-hero__slide.is-active .mmp-hero__actions {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	transition-delay: 540ms;
 }
 
 .mmp-hero__eyebrow {
-	margin-block-end: var(--mmp-space-md);
+	margin-block-end: var(--mmp-space-sm);
+	letter-spacing: 0.14em;
+	opacity: 0.85;
 }
 
 .mmp-hero__heading {
-	color: inherit;
+	color: var(--mmp-color-light-text);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h1);
+	font-size: clamp(2.5rem, 5.2vw, 4.4rem);
 	font-weight: 400;
-	letter-spacing: -0.03em;
-	line-height: 1.02;
-	margin-block: 0;
-	max-inline-size: 15ch;
+	letter-spacing: -0.025em;
+	line-height: 1.1;
+	margin-block: 0 var(--mmp-space-md);
+	max-inline-size: 20ch;
 	text-wrap: balance;
 }
 
 .mmp-hero__lede {
 	color: var(--mmp-color-light-text);
 	font-size: var(--mmp-text-lead);
-	line-height: 1.5;
+	line-height: 1.6;
 	margin-block: 0;
 	max-inline-size: 44ch;
-	opacity: 0.86;
+	opacity: 0.9;
 }
 
 .mmp-hero__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--mmp-space-md);
-	margin-block: var(--mmp-space-2xl) 0;
+	margin-block: var(--mmp-space-xl) 0;
 }
 
-/*
- * Scroll cue. A link to the next section rather than a decorative glyph, so
- * it is reachable by keyboard and announces where it goes.
- */
-.mmp-hero__cue {
+/* ==========================================================================
+   Hero Navigation Dots (Left Vertical Stack)
+   ========================================================================== */
+
+.mmp-hero__dots {
 	align-items: center;
-	color: var(--mmp-color-light-text);
-	display: none;
-	gap: var(--mmp-space-sm);
-	inset-block-end: var(--mmp-space-2xl);
-	inset-inline-start: 50%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	inset-block-start: 50%;
+	inset-inline-start: clamp(1rem, 2.5vw, 2.5rem);
 	position: absolute;
-	text-decoration: none;
-	transform: translateX(-50%);
+	transform: translateY(-50%);
+	z-index: 6;
+}
+
+.mmp-hero__dot {
+	align-items: center;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	padding: 0.25rem;
+	transition: transform var(--mmp-transition-fast);
+}
+
+.mmp-hero__dot:focus-visible {
+	outline: 2px solid var(--mmp-color-copper);
+	outline-offset: 3px;
+}
+
+.mmp-hero__dot-ring {
+	align-items: center;
+	block-size: 1.5rem;
+	border: 1.5px solid transparent;
+	border-radius: 50%;
+	display: flex;
+	inline-size: 1.5rem;
+	justify-content: center;
+	transition:
+		border-color 350ms var(--mmp-ease-out),
+		transform 350ms var(--mmp-ease-out);
+}
+
+.mmp-hero__dot-point {
+	background: rgb(255 255 255 / 85%);
+	block-size: 0.5rem;
+	border-radius: 50%;
+	display: block;
+	inline-size: 0.5rem;
+	transition:
+		background-color 350ms var(--mmp-ease-out),
+		transform 350ms var(--mmp-ease-out),
+		box-shadow 350ms var(--mmp-ease-out);
+}
+
+.mmp-hero__dot:hover .mmp-hero__dot-ring {
+	border-color: rgb(230 137 78 / 45%);
+	transform: scale(1.08);
+}
+
+.mmp-hero__dot:hover .mmp-hero__dot-point {
+	background: var(--mmp-color-copper);
+	transform: scale(1.15);
+}
+
+.mmp-hero__dot.is-active .mmp-hero__dot-ring,
+.mmp-hero__dot[aria-current="true"] .mmp-hero__dot-ring {
+	border-color: var(--mmp-color-copper);
+	transform: scale(1.05);
+}
+
+.mmp-hero__dot.is-active .mmp-hero__dot-point,
+.mmp-hero__dot[aria-current="true"] .mmp-hero__dot-point {
+	background: var(--mmp-color-copper);
+	box-shadow: 0 0 8px rgb(230 137 78 / 50%);
+	transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Hero Bottom Highlights / Features
+   ========================================================================== */
+
+.mmp-hero__highlights {
+	background: rgb(3 12 32 / 78%);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-block-start: 1px solid rgb(255 255 255 / 12%);
+	inset-block-end: 0;
+	inset-inline: 0;
+	position: absolute;
 	z-index: 4;
 }
 
+.mmp-hero__features {
+	display: grid;
+	grid-template-columns: 1fr;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
 @media (min-width: 48rem) {
-
-	.mmp-hero__cue {
-		display: inline-flex;
-		flex-direction: column;
+	.mmp-hero__features {
+		grid-template-columns: repeat(3, 1fr);
 	}
 }
 
-.mmp-hero__cue-text {
-	font-size: var(--mmp-text-xs);
-	letter-spacing: 0.14em;
-	opacity: 0.7;
-	text-transform: uppercase;
-	transition: opacity var(--mmp-transition-fast);
+.mmp-hero__feature {
+	align-items: center;
+	color: var(--mmp-color-light-text);
+	display: flex;
+	gap: var(--mmp-space-md);
+	padding-block: var(--mmp-space-md);
+	padding-inline: var(--mmp-space-md);
+	position: relative;
+	text-decoration: none;
+	transition: background-color var(--mmp-transition-fast), color var(--mmp-transition-fast);
 }
 
-.mmp-hero__cue-line {
-	background: var(--mmp-color-copper);
-	block-size: 2.5rem;
-	display: block;
-	inline-size: 1px;
-	transform-origin: 50% 0;
-	animation: mmp-cue 2.4s var(--mmp-ease-out) infinite;
-}
-
-.mmp-hero__cue:hover .mmp-hero__cue-text,
-.mmp-hero__cue:focus-visible .mmp-hero__cue-text {
-	opacity: 1;
-}
-
-@keyframes mmp-cue {
-
-	0%,
-	100% {
-		transform: scaleY(0.35);
+@media (min-width: 48rem) {
+	.mmp-hero__feature {
+		padding-block: var(--mmp-space-lg);
+		padding-inline: var(--mmp-space-lg);
 	}
 
-	50% {
-		transform: scaleY(1);
+	.mmp-hero__feature:not(:last-child)::after {
+		background: rgb(255 255 255 / 14%);
+		block-size: 46%;
+		content: "";
+		inline-size: 1px;
+		inset-block-start: 27%;
+		inset-inline-end: 0;
+		position: absolute;
 	}
+}
+
+.mmp-hero__feature:hover,
+.mmp-hero__feature:focus-visible {
+	background: rgb(255 255 255 / 6%);
+}
+
+.mmp-hero__feature-icon {
+	align-items: center;
+	color: var(--mmp-color-copper);
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+	transition: transform var(--mmp-transition-fast), color var(--mmp-transition-fast);
+}
+
+.mmp-hero__feature:hover .mmp-hero__feature-icon,
+.mmp-hero__feature:focus-visible .mmp-hero__feature-icon {
+	color: var(--mmp-color-copper-light);
+	transform: translateY(-2px);
+}
+
+.mmp-hero__feature-title {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-body);
+	font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.35;
+	max-inline-size: 18ch;
 }
 
 /* ==========================================================================
@@ -237,12 +471,13 @@
 /* ==========================================================================
    Practice areas
 
-   An editorial numbered list, not a grid of identical cards. Each row is a
-   full-width band of its own with a hairline beneath it.
+   A card grid on the ivory band. Cards stay quiet until hover or keyboard
+   focus, when the summary expands and a copper rule draws in beneath the
+   card. On touch devices there is no hover, so summaries stay visible.
    ========================================================================== */
 
 .mmp-practices {
-	background: var(--mmp-color-paper);
+	background: var(--mmp-color-ivory);
 }
 
 .mmp-practices__inner {
@@ -262,49 +497,72 @@
 }
 
 .mmp-practices__list {
-	border-block-start: var(--mmp-line);
+	display: grid;
+	gap: var(--mmp-space-lg);
 	list-style: none;
 	margin-block: 0;
 	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
-.mmp-practice {
-	border-block-end: var(--mmp-line);
-	display: grid;
-	gap: var(--mmp-space-xs) var(--mmp-space-lg);
-	grid-template-columns: auto minmax(0, 1fr);
-	padding-block: var(--mmp-space-xl);
-	transition: background-color var(--mmp-transition-fast);
+@media (min-width: 45rem) {
+
+	.mmp-practices__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
-@media (min-width: 55rem) {
+@media (min-width: 64rem) {
+
+	.mmp-practices__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.mmp-practice {
+	background: var(--mmp-color-paper);
+	border-block-end: 2px solid transparent;
+	box-shadow: 0 1px 3px color-mix(in oklch, var(--mmp-color-ink) 6%, transparent);
+	display: flex;
+	flex-direction: column;
+	min-block-size: 10.5rem;
+	padding: var(--mmp-space-xl);
+	transition:
+		border-color 300ms var(--mmp-ease-out),
+		box-shadow 300ms var(--mmp-ease-out),
+		transform 300ms var(--mmp-ease-out);
+}
+
+@media (hover: hover) {
+
+	.mmp-practice:hover,
+	.mmp-practice:focus-within {
+		border-block-end-color: var(--mmp-color-copper);
+		box-shadow: 0 6px 18px color-mix(in oklch, var(--mmp-color-ink) 10%, transparent);
+		transform: translateY(-2px);
+	}
+}
+
+/*
+ * Touch devices have no hover: keep summaries open and skip the lift so
+ * nothing on the page depends on a pointer the reader does not have.
+ */
+@media (hover: none) {
 
 	.mmp-practice {
-		gap: var(--mmp-space-2xl);
-		grid-template-columns: 4rem minmax(0, 20rem) minmax(0, 1fr);
-	}
-
-	/*
-	 * At this width the title and summary become two columns of one row, so
-	 * the body wrapper is unwrapped into the row grid via display: contents.
-	 */
-	.mmp-practice__body {
-		display: contents;
+		border-block-end-color: var(--mmp-color-copper);
 	}
 }
 
-.mmp-practice:hover {
-	background: color-mix(in oklch, var(--mmp-color-copper) 7%, transparent);
-}
-
-.mmp-practice__number {
+.mmp-practice__icon {
 	color: var(--mmp-color-copper);
-	font-family: var(--mmp-font-display);
-	font-size: 1.125rem;
-	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.08em;
-	line-height: 1.6;
+	display: inline-block;
+	margin-block-end: auto;
+}
+
+.mmp-practice__icon-svg {
+	block-size: 2.5rem;
+	inline-size: 2.5rem;
 }
 
 .mmp-practice__title {
@@ -313,7 +571,7 @@
 	font-size: clamp(1.25rem, 2vw, 1.625rem);
 	font-weight: 400;
 	line-height: 1.2;
-	margin-block: 0;
+	margin-block: var(--mmp-space-md) 0;
 	text-wrap: balance;
 }
 
@@ -328,12 +586,138 @@
 	color: var(--mmp-color-copper-ink);
 }
 
+/*
+ * The reveal wrapper collapses via grid-template-rows so the card keeps its
+ * height until hover or focus-within expands it. The paragraph carries the
+ * spacing so nothing leaks outside the clipped row.
+ */
+.mmp-practice__reveal {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 450ms var(--mmp-ease-out),
+		opacity 350ms var(--mmp-ease-out);
+}
+
 .mmp-practice__summary {
 	color: var(--mmp-color-ink-soft);
 	font-size: var(--mmp-text-sm);
 	line-height: 1.6;
-	margin-block: 0;
+	margin-block: var(--mmp-space-sm) 0;
 	max-inline-size: 54ch;
+	overflow: hidden;
+}
+
+.mmp-practice:hover .mmp-practice__reveal,
+.mmp-practice:focus-within .mmp-practice__reveal {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+@media (hover: none) {
+
+	.mmp-practice__reveal {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+}
+
+/* ==========================================================================
+   Figures
+
+   A deep-navy statistics band. The office photograph sits underneath at
+   low opacity so the band has depth, while the numerals carry it in the
+   light brand text colour.
+   ========================================================================== */
+
+.mmp-figures {
+	background: var(--mmp-color-navy-deep);
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-figures::before {
+	background-image: url( '../images/about-office.jpg' );
+	background-position: center;
+	background-size: cover;
+	content: '';
+	inset: 0;
+	opacity: 0.1;
+	position: absolute;
+}
+
+.mmp-figures__inner {
+	padding-block: var(--mmp-space-section);
+	position: relative;
+}
+
+.mmp-figures__heading {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(2rem, 4vw, 3.25rem);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.08;
+	margin-block: 0 var(--mmp-space-3xl);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.mmp-figures__grid {
+	display: grid;
+	gap: var(--mmp-space-2xl) var(--mmp-space-xl);
+	margin-block: 0;
+	margin-inline: auto;
+	max-inline-size: 62rem;
+	text-align: center;
+}
+
+@media (min-width: 42rem) {
+
+	.mmp-figures__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+
+	.mmp-figures__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/*
+ * The label is the definition term and the number the definition, but the
+ * number reads first, so the pair is reversed visually while staying
+ * correct for screen readers and search engines.
+ */
+.mmp-figure {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: var(--mmp-space-xs);
+}
+
+.mmp-figure__value {
+	border-block-start: 1px solid color-mix(in oklch, var(--mmp-color-copper) 65%, transparent);
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(2.75rem, 5vw, 4rem);
+	font-variant-numeric: tabular-nums;
+	font-weight: 400;
+	line-height: 1.05;
+	margin-inline: auto;
+	padding-block-start: var(--mmp-space-md);
+}
+
+.mmp-figure__label {
+	color: color-mix(in oklch, var(--mmp-color-light-text) 78%, transparent);
+	font-size: var(--mmp-text-sm);
+	letter-spacing: 0.12em;
+	line-height: 1.5;
+	margin-inline: auto;
+	max-inline-size: 16ch;
+	text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -477,56 +861,205 @@
    ========================================================================== */
 
 .mmp-insights {
-	background: var(--mmp-color-paper);
+	background: var(--mmp-color-ivory);
+	border-block-start: var(--mmp-line);
 }
 
 .mmp-insights__inner {
-	padding-block: var(--mmp-space-section);
+	padding-block: var(--mmp-space-section) calc(var(--mmp-space-section) + var(--mmp-space-lg));
 }
 
 .mmp-insights__head {
-	align-items: baseline;
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--mmp-space-lg);
-	justify-content: space-between;
-	margin-block-end: var(--mmp-space-3xl);
+	align-items: end;
+	border-block-end: var(--mmp-line);
+	display: grid;
+	gap: var(--mmp-space-xl);
+	margin-block-end: var(--mmp-space-2xl);
+	padding-block-end: var(--mmp-space-xl);
 }
 
 .mmp-insights__heading {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h2);
+	font-size: clamp(2.3rem, 4.4vw, 4.5rem);
 	font-weight: 400;
-	letter-spacing: -0.02em;
-	line-height: 1.06;
+	letter-spacing: -0.04em;
+	line-height: 0.98;
 	margin-block: 0;
+	max-inline-size: 14ch;
 	text-wrap: balance;
 }
 
-.mmp-insights__head .mmp-eyebrow {
-	flex-basis: 100%;
-	margin-block-end: 0;
+.mmp-insights__intro .mmp-eyebrow {
+	margin-block-end: var(--mmp-space-lg);
 }
 
 .mmp-insights__more {
 	margin-block: 0;
 }
 
-.mmp-insight-list {
+
+.mmp-insights__more .mmp-link span,
+.mmp-insight-feature__link span {
+	display: inline-block;
+	margin-inline-start: var(--mmp-space-sm);
+	transition: transform var(--mmp-transition-fast);
+}
+
+.mmp-insights__more .mmp-link:hover span,
+.mmp-insights__more .mmp-link:focus-visible span,
+.mmp-insight-feature__link:hover span,
+.mmp-insight-feature__link:focus-visible span {
+	transform: translateX(0.3rem);
+}
+
+.mmp-insights__reading {
 	display: grid;
-	gap: var(--mmp-space-2xl);
+	gap: var(--mmp-space-lg);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.mmp-insight-feature {
+	background: var(--mmp-color-navy-deep);
+	display: grid;
+	overflow: hidden;
+}
+
+.mmp-insight-feature__copy {
+	align-self: center;
+	color: var(--mmp-color-light-text);
+	padding: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.mmp-insight-feature__kicker,
+.mmp-insight-feature__meta,
+.mmp-insight__meta {
+	color: var(--mmp-color-copper-light);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	margin-block: 0;
+	text-transform: uppercase;
+}
+
+.mmp-insight-feature__meta {
+	margin-block: var(--mmp-space-xl) var(--mmp-space-sm);
+}
+
+.mmp-insight-feature__meta span,
+.mmp-insight__meta span {
+	color: color-mix(in srgb, currentColor 45%, transparent);
+	margin-inline: var(--mmp-space-2xs);
+}
+
+.mmp-insight-feature__title {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(2rem, 3.6vw, 3.45rem);
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	line-height: 1.02;
+	margin-block: 0;
+	max-inline-size: 17ch;
+	text-wrap: balance;
+}
+
+.mmp-insight-feature__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.mmp-insight-feature__excerpt {
+	color: color-mix(in srgb, var(--mmp-color-light-text) 80%, transparent);
+	line-height: 1.6;
+	margin-block: var(--mmp-space-lg) var(--mmp-space-xl);
+	max-inline-size: 45ch;
+}
+
+.mmp-insight-feature__link {
+	color: var(--mmp-color-light-text);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.mmp-insight-feature__media {
+	aspect-ratio: 4 / 3;
+	background: color-mix(in srgb, var(--mmp-color-navy-deep) 76%, black);
+	display: block;
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-insight-feature__media::after {
+	background: linear-gradient(145deg, transparent 45%, rgb(4 17 43 / 52%));
+	content: '';
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.mmp-insight-feature__media img {
+	block-size: 100%;
+	display: block;
+	inline-size: 100%;
+	object-fit: cover;
+	transition: transform 600ms var(--mmp-ease-out);
+}
+
+.mmp-insight-feature:hover .mmp-insight-feature__media img,
+.mmp-insight-feature:focus-within .mmp-insight-feature__media img {
+	transform: scale(1.04);
+}
+
+.mmp-insight-feature__mark {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: min(78%, 23rem);
+	inset-block-end: -3.75rem;
+	inset-inline-end: -1rem;
+	opacity: 0.86;
+	position: absolute;
+}
+
+.mmp-insight-feature__number {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(3rem, 7vw, 6rem);
+	font-variant-numeric: tabular-nums;
+	inset-block-end: var(--mmp-space-lg);
+	inset-inline-start: var(--mmp-space-lg);
+	line-height: 0.8;
+	position: absolute;
+	z-index: 1;
+}
+
+.mmp-insight-list {
+	border-block-start: var(--mmp-line);
 	list-style: none;
 	margin-block: 0;
 	margin-inline: 0;
 	padding-inline-start: 0;
 }
 
-@media (min-width: 48rem) {
 
-	.mmp-insight-list {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
+.mmp-insight {
+	align-items: center;
+	border-block-end: var(--mmp-line);
+	display: grid;
+	gap: var(--mmp-space-md);
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	padding-block: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.mmp-insight__index {
+	color: var(--mmp-color-copper-ink);
+	font-family: var(--mmp-font-display);
+	font-size: 1.4rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
 }
 
 .mmp-insight__link {
@@ -535,47 +1068,163 @@
 	text-decoration: none;
 }
 
-.mmp-insight__media {
-	margin-block-end: var(--mmp-space-lg);
-	overflow: hidden;
-}
-
-.mmp-insight__image {
-	aspect-ratio: 3 / 2;
-	block-size: auto;
-	display: block;
-	inline-size: 100%;
-	object-fit: cover;
-	transition: transform 600ms var(--mmp-ease-out);
-}
-
-.mmp-insight__link:hover .mmp-insight__image,
-.mmp-insight__link:focus-visible .mmp-insight__image {
-	transform: scale(1.04);
-}
-
-.mmp-insight__date {
+.mmp-insight__meta {
 	color: var(--mmp-color-copper-ink);
-	display: block;
-	font-size: var(--mmp-text-xs);
-	letter-spacing: 0.1em;
 	margin-block-end: var(--mmp-space-xs);
-	text-transform: uppercase;
 }
 
 .mmp-insight__title {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: 1.25rem;
+	font-size: clamp(1.3rem, 2vw, 1.7rem);
 	font-weight: 400;
-	line-height: 1.3;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
 	margin-block: 0;
+	text-wrap: balance;
 }
 
-.mmp-insight__link:hover .mmp-insight__title,
-.mmp-insight__link:focus-visible .mmp-insight__title {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
+.mmp-insight__arrow {
+	color: var(--mmp-color-copper-ink);
+	font-size: 1.65rem;
+	line-height: 1;
+	text-decoration: none;
+	transition: color var(--mmp-transition-fast), transform var(--mmp-transition-fast);
+}
+
+.mmp-insight:hover .mmp-insight__arrow,
+.mmp-insight:focus-within .mmp-insight__arrow {
+	color: var(--mmp-color-navy-deep);
+	transform: translateX(0.25rem);
+}
+
+.mmp-insight:hover .mmp-insight__title,
+.mmp-insight:focus-within .mmp-insight__title {
+	color: var(--mmp-color-copper-ink);
+}
+
+@media (min-width: 64rem) {
+
+	.mmp-insights__head {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.mmp-insights__reading {
+		align-items: stretch;
+		gap: clamp(2rem, 5vw, 5rem);
+		grid-template-columns: minmax(0, 1.18fr) minmax(20rem, 0.82fr);
+	}
+
+	.mmp-insight-feature {
+		grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
+	}
+
+	.mmp-insight-feature__media {
+		aspect-ratio: auto;
+	}
+}
+
+/* ==========================================================================
+   Awards
+
+   Typographic recognition cards rather than a wall of borrowed logos. The
+   ranking body carries the authority in small letterspaced caps; the award
+   and year stay quiet beneath it.
+   ========================================================================== */
+
+.mmp-awards {
+	background: var(--mmp-color-paper);
+}
+
+.mmp-awards__inner {
+	padding-block: var(--mmp-space-section);
+	text-align: center;
+}
+
+.mmp-awards__heading {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.08;
+	margin-block: 0 var(--mmp-space-3xl);
+	margin-inline: auto;
+	max-inline-size: 22ch;
+	text-wrap: balance;
+}
+
+.mmp-awards__grid {
+	display: grid;
+	gap: var(--mmp-space-lg);
+	list-style: none;
+	margin-block: 0;
+	margin-inline: 0;
+	padding-inline-start: 0;
+}
+
+@media (min-width: 45rem) {
+
+	.mmp-awards__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+
+	.mmp-awards__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.mmp-award {
+	background: var(--mmp-color-ivory);
+	border-block-start: 2px solid var(--mmp-color-copper);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmp-space-xs);
+	min-block-size: 9.5rem;
+	padding: var(--mmp-space-xl) var(--mmp-space-lg);
+	transition: box-shadow var(--mmp-transition-fast), transform var(--mmp-transition-fast);
+}
+
+@media (hover: hover) {
+
+	.mmp-award:hover {
+		box-shadow: 0 6px 18px color-mix(in oklch, var(--mmp-color-ink) 10%, transparent);
+		transform: translateY(-2px);
+	}
+}
+
+.mmp-award__body {
+	color: var(--mmp-color-copper-ink);
+	font-size: var(--mmp-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-block: 0 var(--mmp-space-md);
+	text-transform: uppercase;
+}
+
+.mmp-award__title {
+	color: var(--mmp-color-navy-deep);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+	font-weight: 400;
+	line-height: 1.25;
+	margin-block: auto;
+	text-wrap: balance;
+}
+
+.mmp-award__year {
+	color: var(--mmp-color-ink-soft);
+	font-size: var(--mmp-text-sm);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.08em;
+	margin-block: var(--mmp-space-sm) 0;
+}
+
+.mmp-awards__more {
+	margin-block: var(--mmp-space-3xl) 0;
 }
 
 /* ==========================================================================
@@ -583,11 +1232,6 @@
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
-	.mmp-hero__cue-line {
-		animation: none;
-		transform: scaleY(1);
-	}
 
 	.mmp-insight__image,
 	.mmp-insight__link:hover .mmp-insight__image,
@@ -597,9 +1241,14 @@
 	}
 
 	.mmp-practice,
-	.mmp-practice__title a,
-	.mmp-hero__cue-text {
+	.mmp-practice__reveal,
+	.mmp-practice__title a {
 		transition: none;
+	}
+
+	.mmp-practice:hover,
+	.mmp-practice:focus-within {
+		transform: none;
 	}
 
 	.mmp-people__rail {

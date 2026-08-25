@@ -96,13 +96,53 @@ function mmp_child_page_url( string $slug ): string {
  * @param string $class Class attribute for the SVG element.
  */
 function mmp_child_arches( string $class ): void {
+		printf(
+			'<svg class="%s" viewBox="0 0 200 300" fill="none" aria-hidden="true" focusable="false">'
+				. '<path d="M9 300V109a91 91 0 0 1 182 0v191" stroke="currentColor" stroke-width="1.5" />'
+				. '<path d="M41 300V125a59 59 0 0 1 118 0v175" stroke="currentColor" stroke-width="1.5" />'
+				. '<path d="M73 300V141a27 27 0 0 1 54 0v159" stroke="currentColor" stroke-width="1.5" />'
+				. '</svg>',
+			esc_attr( $class )
+		);
+}
+
+/**
+ * Line icon for a practice area, keyed by slug.
+ *
+ * Static inline SVG rather than an icon font or sprite so the icons inherit
+ * currentColor and cost no extra request. Matching is substring-based on the
+ * slug, so real mmp_practice slugs such as "corporate-and-commercial" resolve
+ * without an exact map entry. Unknown or empty slugs fall back to the scales,
+ * which read as "law" in every context.
+ *
+ * Decorative: hidden from assistive technology at every call site.
+ *
+ * @param string $slug Practice slug.
+ */
+function mmp_child_practice_icon( string $slug ): void {
+	$slug = strtolower( $slug );
+
+	if ( str_contains( $slug, 'bank' ) || str_contains( $slug, 'financ' ) ) {
+		$path = '<path d="m12 2 8 5H4l8-5Z" /><path d="M5 10v7" /><path d="M9.5 10v7" /><path d="M14.5 10v7" /><path d="M19 10v7" /><path d="M3 20h18" />';
+	} elseif ( str_contains( $slug, 'merger' ) || str_contains( $slug, 'acquisition' ) || str_contains( $slug, 'transaction' ) ) {
+		$path = '<path d="M17 8H7" /><path d="m10 5-3 3 3 3" /><path d="M7 16h10" /><path d="m14 13 3 3-3 3" />';
+	} elseif ( str_contains( $slug, 'estate' ) || str_contains( $slug, 'construction' ) || str_contains( $slug, 'property' ) ) {
+		$path = '<rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h2" /><path d="M13 7h2" /><path d="M9 11h2" /><path d="M13 11h2" /><path d="M9 15h2" /><path d="M13 15h2" /><path d="M10 21v-3h4v3" />';
+	} elseif ( str_contains( $slug, 'employment' ) || str_contains( $slug, 'labour' ) || str_contains( $slug, 'labor' ) ) {
+		$path = '<circle cx="12" cy="7" r="4" /><path d="M19 21v-1a6 6 0 0 0-6-6h-2a6 6 0 0 0-6 6v1" />';
+	} elseif ( str_contains( $slug, 'dispute' ) || str_contains( $slug, 'litigation' ) || str_contains( $slug, 'arbitration' ) ) {
+		$path = '<path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10" /><path d="m16 16 6-6" /><path d="m8 8 6-6" /><path d="m9 7 8 8" /><path d="m21 11-8-8" />';
+	} elseif ( str_contains( $slug, 'family' ) || str_contains( $slug, 'personal' ) ) {
+		$path = '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />';
+	} else {
+		// Corporate, commercial, and anything unrecognised.
+		$path = '<rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 12h18" />';
+	}
+
 	printf(
-		'<svg class="%s" viewBox="0 0 200 300" fill="none" aria-hidden="true" focusable="false">'
-			. '<path d="M9 300V109a91 91 0 0 1 182 0v191" stroke="currentColor" stroke-width="1.5" />'
-			. '<path d="M41 300V125a59 59 0 0 1 118 0v175" stroke="currentColor" stroke-width="1.5" />'
-			. '<path d="M73 300V141a27 27 0 0 1 54 0v159" stroke="currentColor" stroke-width="1.5" />'
-			. '</svg>',
-		esc_attr( $class )
+		'<svg class="mmp-practice__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+			. ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+		$path
 	);
 }
 
@@ -116,7 +156,7 @@ function mmp_child_arches( string $class ): void {
  * as a link to nowhere.
  *
  * @param int $limit Maximum number of items.
- * @return array<int, array{title: string, summary: string, url: string}>
+ * @return array<int, array{title: string, summary: string, url: string, slug: string}>
  */
 function mmp_child_practice_items( int $limit = 6 ): array {
 	$query = new WP_Query(
@@ -147,6 +187,7 @@ function mmp_child_practice_items( int $limit = 6 ): array {
 			'title'   => get_the_title( $practice ),
 			'summary' => has_excerpt( $practice ) ? get_the_excerpt( $practice ) : '',
 			'url'     => is_string( $permalink ) ? $permalink : '',
+			'slug'    => $practice->post_name,
 		);
 	}
 
@@ -159,7 +200,7 @@ function mmp_child_practice_items( int $limit = 6 ): array {
 	 *
 	 * PLACEHOLDER - shown only while no mmp_practice entries are published.
 	 *
-	 * @param array<int, array{title: string, summary: string, url: string}> $items Placeholder list.
+	 * @param array<int, array{title: string, summary: string, url: string, slug: string}> $items Placeholder list.
 	 */
 	return (array) apply_filters(
 		'mmp_home_practice_placeholders',
@@ -168,31 +209,37 @@ function mmp_child_practice_items( int $limit = 6 ): array {
 				'title'   => __( 'Corporate and commercial', 'mmp-law-child' ),
 				'summary' => __( 'Formation, governance, shareholder arrangements and the everyday contracts a business actually runs on.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'corporate-commercial',
 			),
 			array(
 				'title'   => __( 'Banking and finance', 'mmp-law-child' ),
 				'summary' => __( 'Lending, security packages and regulatory questions, for borrowers and financiers alike.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'banking-finance',
 			),
 			array(
 				'title'   => __( 'Mergers and acquisitions', 'mmp-law-child' ),
 				'summary' => __( 'Diligence that finds the real risk, and documentation that puts it where it belongs.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'mergers-acquisitions',
 			),
 			array(
 				'title'   => __( 'Real estate and construction', 'mmp-law-child' ),
 				'summary' => __( 'Acquisition, development and the contractual chain that keeps a project moving.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'real-estate-construction',
 			),
 			array(
 				'title'   => __( 'Employment and labour', 'mmp-law-child' ),
 				'summary' => __( 'Workforce structuring, exits, and the disputes that follow when they are handled badly elsewhere.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'employment-labour',
 			),
 			array(
 				'title'   => __( 'Dispute resolution and arbitration', 'mmp-law-child' ),
 				'summary' => __( 'Litigation and arbitration led by the people who will argue it, not delegated after the pitch.', 'mmp-law-child' ),
 				'url'     => '',
+				'slug'    => 'dispute-resolution-arbitration',
 			),
 		)
 	);
@@ -359,7 +406,7 @@ function mmp_child_articles_query( string $category_slug = '', int $limit = 9 ):
 }
 
 /**
- * Latest published posts, for the front-page insights band.
+ * Latest published Insights, for the front-page insights band.
  *
  * Never falls back to placeholders, for the same reason as the people rail:
  * a firm cannot display writing it has not published. The default WordPress
@@ -368,7 +415,9 @@ function mmp_child_articles_query( string $category_slug = '', int $limit = 9 ):
  * @param int $limit Maximum number of posts.
  */
 function mmp_child_insights_query( int $limit = 3 ): WP_Query {
-	return mmp_child_articles_query( '', $limit );
+	$category_slug = (string) apply_filters( 'mmp_home_insights_category_slug', 'insights' );
+
+	return mmp_child_articles_query( $category_slug, $limit );
 }
 
 /**

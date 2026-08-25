@@ -742,6 +742,112 @@
 }
 
 /* ==========================================================================
+   News: editorial desk
+
+   A structured interlude between the current bulletin and the contact band.
+   It describes the role of the News desk without relying on placeholder
+   articles, and stays useful until the client has published its first update.
+   ========================================================================== */
+
+.mmp-news-focus {
+	overflow: hidden;
+	position: relative;
+}
+
+.mmp-news-focus__arches {
+	block-size: auto;
+	color: var(--mmp-color-copper);
+	inline-size: clamp(14rem, 28vw, 23rem);
+	inset-block-end: -5rem;
+	inset-inline-end: clamp(-2rem, 3vw, 3rem);
+	opacity: 0.3;
+	pointer-events: none;
+	position: absolute;
+}
+
+.mmp-news-focus__inner {
+	display: grid;
+	gap: var(--mmp-space-3xl);
+	padding-block: var(--mmp-space-section);
+	position: relative;
+	z-index: 1;
+}
+
+.mmp-news-focus__heading {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: var(--mmp-text-h2);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1.06;
+	margin-block: 0 var(--mmp-space-lg);
+	max-inline-size: 14ch;
+	text-wrap: balance;
+}
+
+.mmp-news-focus__lede {
+	color: color-mix(in srgb, var(--mmp-color-light-text) 80%, transparent);
+	line-height: 1.6;
+	margin-block: 0;
+	max-inline-size: 42ch;
+}
+
+.mmp-news-focus__more {
+	color: var(--mmp-color-light-text);
+	margin-block: var(--mmp-space-xl) 0;
+}
+
+.mmp-news-focus__list {
+	border-block-start: 1px solid color-mix(in srgb, var(--mmp-color-light-text) 25%, transparent);
+	list-style: none;
+	margin-block: 0;
+	margin-inline: 0;
+	padding-inline-start: 0;
+}
+
+.mmp-news-focus__item {
+	border-block-end: 1px solid color-mix(in srgb, var(--mmp-color-light-text) 25%, transparent);
+	display: grid;
+	gap: var(--mmp-space-lg);
+	grid-template-columns: auto minmax(0, 1fr);
+	padding-block: var(--mmp-space-xl);
+}
+
+.mmp-news-focus__index {
+	color: var(--mmp-color-copper-light);
+	font-family: var(--mmp-font-display);
+	font-size: 1.4rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.mmp-news-focus__title {
+	color: var(--mmp-color-light-text);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	margin-block: 0 var(--mmp-space-sm);
+	text-wrap: balance;
+}
+
+.mmp-news-focus__body {
+	color: color-mix(in srgb, var(--mmp-color-light-text) 76%, transparent);
+	line-height: 1.55;
+	margin-block: 0;
+	max-inline-size: 42ch;
+}
+
+@media (min-width: 64rem) {
+
+	.mmp-news-focus__inner {
+		align-items: start;
+		grid-template-columns: minmax(15rem, 0.76fr) minmax(20rem, 1.24fr);
+	}
+}
+
+/* ==========================================================================
    Insights: navy opening and long-form archive
    ========================================================================== */
 
@@ -766,12 +872,12 @@
 
 .mmp-insights-hero__heading {
 	font-family: var(--mmp-font-display);
-	font-size: clamp(3rem, 5vw, 5.25rem);
+	font-size: clamp(2.75rem, 3.9vw, 4.5rem);
 	font-weight: 400;
 	letter-spacing: -0.035em;
 	line-height: 1;
 	margin-block: 0;
-	max-inline-size: 12ch;
+	max-inline-size: 17ch;
 	text-wrap: balance;
 }
 
@@ -779,9 +885,28 @@
 	color: var(--mmp-color-light-text);
 	font-size: var(--mmp-text-lead);
 	line-height: 1.55;
-	margin-block: 0;
+	margin-block: var(--mmp-space-lg) 0;
 	max-inline-size: 43ch;
 	opacity: 0.86;
+}
+
+.mmp-insights-hero__cta {
+	margin-block: var(--mmp-space-xl) 0;
+}
+
+/*
+ * Arrow trailing an uppercase text link. Nudges outward on hover without
+ * shifting the label.
+ */
+.mmp-link-arrow {
+	display: inline-block;
+	margin-inline-start: 0.6em;
+	transition: transform var(--mmp-transition-fast);
+}
+
+.mmp-editorial-page a:hover .mmp-link-arrow,
+.mmp-editorial-page a:focus-visible .mmp-link-arrow {
+	transform: translateX(0.3rem);
 }
 
 .mmp-insights-hero__media {
@@ -793,8 +918,17 @@
 
 .mmp-insights-hero__frame {
 	block-size: 100%;
-	border-start-start-radius: clamp(7rem, 14vw, 13rem);
+	border-start-start-radius: clamp(9rem, 20vw, 17rem);
 	overflow: hidden;
+	position: relative;
+}
+
+.mmp-insights-hero__frame::after {
+	background: linear-gradient(to right, rgb(4 17 43 / 32%), transparent 28%);
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
 }
 
 .mmp-insights-hero__frame img {
@@ -802,11 +936,11 @@
 	display: block;
 	inline-size: 100%;
 	object-fit: cover;
-	object-position: 56% 50%;
+	object-position: 78% 50%;
 }
 
 .mmp-insights-hero__arch-lines {
-	--mmp-insight-arch-radius: clamp(7rem, 14vw, 13rem);
+	--mmp-insight-arch-radius: clamp(9rem, 20vw, 17rem);
 	block-size: 100%;
 	inset: 0;
 	pointer-events: none;
@@ -814,82 +948,108 @@
 	z-index: 1;
 }
 
+/*
+ * Concentric copper arches straddling the photograph's curved edge: the
+ * outermost sits just clear of it on the navy field, the rest step inward
+ * so the group reads as one motif overlapping the image.
+ */
 .mmp-insights-hero__arch-lines span {
 	border-block-start: 1.5px solid var(--mmp-color-copper);
 	border-inline-start: 1.5px solid var(--mmp-color-copper);
 	border-start-start-radius: var(--mmp-insight-arch-radius);
-	block-size: calc(var(--mmp-insight-arch-radius) + 5rem);
+	block-size: 100%;
 	inset-block-start: 0;
-	inset-inline-start: 0;
+	inset-inline-start: -6rem;
 	position: absolute;
-	transform: translateX(-1px);
-	inline-size: calc(var(--mmp-insight-arch-radius) + 5rem);
+	inline-size: calc(var(--mmp-insight-arch-radius) + 6rem);
 }
 
 .mmp-insights-hero__arch-lines span:nth-child(2) {
-	inset-block-start: 0.7rem;
-	inset-inline-start: 0.7rem;
+	inset-inline-start: -4rem;
+	inline-size: calc(var(--mmp-insight-arch-radius) + 4rem);
 }
 
 .mmp-insights-hero__arch-lines span:nth-child(3) {
-	inset-block-start: 1.4rem;
-	inset-inline-start: 1.4rem;
+	inset-inline-start: -2rem;
+	inline-size: calc(var(--mmp-insight-arch-radius) + 2rem);
 }
 
 .mmp-insights-hero__arch-lines span:nth-child(4) {
-	inset-block-start: 2.1rem;
-	inset-inline-start: 2.1rem;
+	inset-inline-start: 0;
+	inline-size: var(--mmp-insight-arch-radius);
 }
 
 .mmp-insights-listing {
 	background: var(--mmp-color-paper);
 }
 
+/*
+ * Sawtooth frieze closing the band, echoing the geometric border in the
+ * approved design. Drawn with two crossed gradients so no image is needed.
+ */
+.mmp-insights-listing::after {
+	background:
+		linear-gradient(135deg, var(--mmp-color-line) 25%, transparent 25%) 0 0 / 12px 12px,
+		linear-gradient(225deg, var(--mmp-color-line) 25%, transparent 25%) 0 0 / 12px 12px;
+	block-size: 12px;
+	content: "";
+	display: block;
+	opacity: 0.7;
+}
+
 .mmp-insights-listing__inner {
-	display: grid;
-	gap: var(--mmp-space-3xl);
 	padding-block: var(--mmp-space-3xl);
 }
 
-.mmp-insight-feature {
+/*
+ * The board from the approved design: featured essay copy, the numbered
+ * photograph, and the running list, all in one row on wide screens and
+ * stacked in that order on narrow ones.
+ */
+.mmp-insights-board {
 	display: grid;
 	gap: var(--mmp-space-2xl);
 }
 
-.mmp-insight-feature__copy {
+.mmp-insights-board__essay {
 	align-self: center;
 }
 
-.mmp-insight-feature__copy .mmp-eyebrow {
-	margin-block-end: var(--mmp-space-sm);
+.mmp-insights-board__essay .mmp-eyebrow {
+	margin-block-end: var(--mmp-space-md);
 }
 
 .mmp-insight-feature__title {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: var(--mmp-text-h2);
+	font-size: clamp(1.9rem, 3vw, 2.7rem);
 	font-weight: 400;
-	line-height: 1.08;
-	margin-block: 0 var(--mmp-space-lg);
-	max-inline-size: 15ch;
+	line-height: 1.12;
+	margin-block: 0;
+	max-inline-size: 17ch;
 	text-wrap: balance;
+}
+
+.mmp-rule--short {
+	inline-size: 3rem;
+	margin-block: var(--mmp-space-lg);
 }
 
 .mmp-insight-feature__excerpt {
 	color: var(--mmp-color-ink-soft);
 	line-height: 1.65;
 	margin-block: 0 var(--mmp-space-xl);
-	max-inline-size: 43ch;
+	max-inline-size: 38ch;
 }
 
-.mmp-insight-feature__media {
+.mmp-insights-board__media {
 	background: var(--mmp-color-navy-deep);
 	display: block;
 	overflow: hidden;
 	position: relative;
 }
 
-.mmp-insight-feature__media img {
+.mmp-insights-board__media img {
 	aspect-ratio: 4 / 5;
 	block-size: auto;
 	display: block;
@@ -898,8 +1058,8 @@
 	transition: transform 600ms var(--mmp-ease-out);
 }
 
-.mmp-insight-feature__media:hover img,
-.mmp-insight-feature__media:focus-visible img {
+.mmp-insights-board__media:hover img,
+.mmp-insights-board__media:focus-visible img {
 	transform: scale(1.04);
 }
 
@@ -913,8 +1073,32 @@
 	position: absolute;
 }
 
+/*
+ * Ordinal plate over the featured photograph: navy glass, copper keyline,
+ * display-serif numeral, as in the approved design.
+ */
+.mmp-insights-board__index {
+	align-items: center;
+	background: color-mix(in oklch, var(--mmp-color-navy) 78%, transparent);
+	border: 1px solid var(--mmp-color-copper);
+	color: var(--mmp-color-light-text);
+	display: inline-flex;
+	font-family: var(--mmp-font-display);
+	font-size: 1.35rem;
+	inline-size: 3.1rem;
+	inset-block-end: var(--mmp-space-lg);
+	inset-inline-start: var(--mmp-space-lg);
+	justify-content: center;
+	line-height: 1;
+	padding-block: 0.8rem;
+	position: absolute;
+}
+
+.mmp-insights-board__side {
+	align-self: center;
+}
+
 .mmp-insight-feed {
-	border-block-start: var(--mmp-line);
 	list-style: none;
 	margin-block: 0;
 	margin-inline: 0;
@@ -925,35 +1109,46 @@
 	align-items: start;
 	border-block-end: var(--mmp-line);
 	display: grid;
-	gap: var(--mmp-space-md);
-	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: var(--mmp-space-xs) var(--mmp-space-lg);
+	grid-template-columns: auto minmax(0, 1fr);
 	padding-block: var(--mmp-space-xl);
 }
 
+.mmp-insight-feed__item:last-child {
+	border-block-end: 0;
+}
+
+.mmp-insight-feed__index {
+	color: var(--mmp-color-copper);
+	font-family: var(--mmp-font-display);
+	font-size: clamp(1.5rem, 2vw, 1.9rem);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.15;
+}
+
 .mmp-insight-feed__item .mmp-article-meta {
-	margin-block-end: var(--mmp-space-sm);
+	margin-block-end: var(--mmp-space-xs);
 }
 
 .mmp-insight-feed__title {
 	color: var(--mmp-color-navy-deep);
 	font-family: var(--mmp-font-display);
-	font-size: clamp(1.25rem, 2vw, 1.65rem);
+	font-size: clamp(1.15rem, 1.8vw, 1.45rem);
 	font-weight: 400;
-	line-height: 1.2;
+	line-height: 1.25;
 	margin-block: 0;
 	text-wrap: balance;
 }
 
-.mmp-insight-feed__arrow {
-	grid-column: 3;
-	grid-row: 1;
-}
-
-@media (min-width: 58rem) {
+@media (min-width: 64rem) {
 
 	.mmp-insights-hero__inner {
 		gap: 0;
-		grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.52fr);
+		grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
+		inline-size: auto;
+		margin-inline-end: 0;
+		margin-inline-start: max(0px, calc((100vw - var(--mmp-content-max)) / 2));
+		max-inline-size: none;
 		padding-inline-end: 0;
 	}
 
@@ -963,23 +1158,19 @@
 	}
 
 	.mmp-insights-hero__media {
-		block-size: clamp(24rem, 36vw, 35rem);
+		block-size: clamp(26rem, 38vw, 36rem);
 		min-block-size: 0;
 	}
 
-	.mmp-insights-listing__inner {
-		align-items: start;
-		column-gap: clamp(3rem, 6vw, 7rem);
-		grid-template-columns: minmax(0, 1.22fr) minmax(17rem, 0.78fr);
+	.mmp-insights-board {
+		align-items: stretch;
+		column-gap: clamp(2.5rem, 5vw, 5.5rem);
+		grid-template-columns: minmax(0, 1.05fr) minmax(14rem, 0.8fr) minmax(0, 1.15fr);
 	}
 
-	.mmp-insight-feature {
-		align-items: center;
-		grid-template-columns: minmax(0, 0.9fr) minmax(13rem, 1.1fr);
-	}
-
-	.mmp-insight-feed {
-		border-block-start: 0;
+	.mmp-insights-board__side {
+		border-inline-start: var(--mmp-line);
+		padding-inline-start: clamp(2rem, 4vw, 4rem);
 	}
 
 	.mmp-archive-empty {
@@ -1000,10 +1191,9 @@
 	.mmp-news-feature__title a,
 	.mmp-news-feed__title a,
 	.mmp-news-feed__arrow,
-	.mmp-insight-feature__media img,
+	.mmp-insights-board__media img,
 	.mmp-insight-feature__title a,
-	.mmp-insight-feed__title a,
-	.mmp-insight-feed__arrow {
+	.mmp-link-arrow {
 		transition: none;
 	}
 
@@ -1011,12 +1201,10 @@
 	.mmp-people-hero__rail .mmp-person__link:focus-visible,
 	.mmp-news-feature__media:hover img,
 	.mmp-news-feature__media:focus-visible img,
-	.mmp-insight-feature__media:hover img,
-	.mmp-insight-feature__media:focus-visible img,
+	.mmp-insights-board__media:hover img,
+	.mmp-insights-board__media:focus-visible img,
 	.mmp-news-feed__item:hover .mmp-news-feed__arrow,
-	.mmp-news-feed__item:focus-within .mmp-news-feed__arrow,
-	.mmp-insight-feed__item:hover .mmp-insight-feed__arrow,
-	.mmp-insight-feed__item:focus-within .mmp-insight-feed__arrow {
+	.mmp-news-feed__item:focus-within .mmp-news-feed__arrow {
 		transform: none;
 	}
 

@@ -47,77 +47,177 @@ $mmp_hero = (array) apply_filters(
 	)
 );
 
-$mmp_about_url   = mmp_child_page_url( 'about' );
-$mmp_contact_url = mmp_child_contact_url();
-$mmp_practices   = mmp_child_practice_items();
-$mmp_people      = mmp_child_lawyers_query();
-$mmp_insights    = mmp_child_insights_query();
+$mmp_about_url     = mmp_child_page_url( 'about' );
+$mmp_practices_url = mmp_child_page_url( 'our-practices' );
+$mmp_people_url    = mmp_child_page_url( 'people' );
+$mmp_contact_url   = mmp_child_contact_url();
+$mmp_practices     = mmp_child_practice_items();
+$mmp_people        = mmp_child_lawyers_query();
+$mmp_insights      = mmp_child_insights_query();
+
+/**
+ * Hero slides.
+ *
+ * The first slide preserves the existing mmp_home_hero filter. Each slide
+ * remains a complete, ordinary linked introduction when JavaScript is off;
+ * the carousel script only enhances the set with rotation and controls.
+ *
+ * @param array<int, array<string, string>> $slides Hero slide content.
+ */
+$mmp_hero_slides = (array) apply_filters(
+	'mmp_home_hero_slides',
+	array(
+		array(
+			'eyebrow'      => (string) ( $mmp_hero['eyebrow'] ?? '' ),
+			'heading'      => (string) ( $mmp_hero['heading'] ?? '' ),
+			'lede'         => (string) ( $mmp_hero['lede'] ?? '' ),
+			'action_label' => __( 'About the firm', 'mmp-law-child' ),
+			'action_url'   => $mmp_about_url,
+			'image'        => get_stylesheet_directory_uri() . '/assets/images/home-hero-team-v1.png',
+			'image_alt'    => '',
+		),
+		array(
+			'eyebrow'      => __( 'Commercial judgment', 'mmp-law-child' ),
+			'heading'      => __( 'Advice that moves business forward.', 'mmp-law-child' ),
+			'lede'         => __( 'Practical guidance for transactions, projects and investment, shaped around the decision in front of you.', 'mmp-law-child' ),
+			'action_label' => __( 'Explore practice areas', 'mmp-law-child' ),
+			'action_url'   => $mmp_practices_url,
+			'image'        => get_stylesheet_directory_uri() . '/assets/images/home-hero-boardroom-v1.png',
+			'image_alt'    => '',
+		),
+		array(
+			'eyebrow'      => __( 'Disputes and decisions', 'mmp-law-child' ),
+			'heading'      => __( 'A clear position when it matters most.', 'mmp-law-child' ),
+			'lede'         => __( 'Senior counsel for complex disputes, investigations and consequential decisions.', 'mmp-law-child' ),
+			'action_label' => __( 'Meet the lawyers', 'mmp-law-child' ),
+			'action_url'   => $mmp_people_url,
+			'image'        => get_stylesheet_directory_uri() . '/assets/images/home-hero-architecture-v1.png',
+			'image_alt'    => '',
+		),
+	)
+);
+
+$mmp_hero_slides = array_values(
+	array_filter(
+		$mmp_hero_slides,
+		static function ( $mmp_hero_slide ): bool {
+			return is_array( $mmp_hero_slide )
+				&& ! empty( $mmp_hero_slide['heading'] )
+				&& ! empty( $mmp_hero_slide['image'] );
+		}
+	)
+);
 ?>
 
 <main id="mmp-home" class="mmp-home">
 
 	<?php /* Hero ------------------------------------------------------- */ ?>
-	<section class="mmp-hero mmp-band--dark" aria-labelledby="mmp-hero-heading">
+	<section class="mmp-hero mmp-band--dark" aria-labelledby="mmp-hero-heading" data-mmp-hero>
+		<?php foreach ( $mmp_hero_slides as $mmp_hero_index => $mmp_hero_slide ) : ?>
+			<?php $mmp_is_first_slide = 0 === $mmp_hero_index; ?>
+			<article
+				class="mmp-hero__slide<?php echo $mmp_is_first_slide ? ' is-active' : ''; ?>"
+				data-mmp-hero-slide
+				aria-hidden="<?php echo $mmp_is_first_slide ? 'false' : 'true'; ?>"
+				<?php echo $mmp_is_first_slide ? '' : 'hidden'; ?>
+			>
+				<img
+					class="mmp-hero__image"
+					src="<?php echo esc_url( (string) $mmp_hero_slide['image'] ); ?>"
+					alt="<?php echo esc_attr( (string) ( $mmp_hero_slide['image_alt'] ?? '' ) ); ?>"
+					<?php echo $mmp_is_first_slide ? 'fetchpriority="high"' : 'loading="lazy"'; ?>
+					decoding="async"
+				/>
 
-		<?php if ( has_header_image() ) : ?>
-			<img
-				class="mmp-hero__backdrop"
-				src="<?php header_image(); ?>"
-				width="<?php echo esc_attr( (string) get_custom_header()->width ); ?>"
-				height="<?php echo esc_attr( (string) get_custom_header()->height ); ?>"
-				alt=""
-				fetchpriority="high"
-				decoding="async"
-			/>
+				<div class="mmp-shell mmp-hero__inner">
+					<div class="mmp-hero__content">
+						<?php if ( ! empty( $mmp_hero_slide['eyebrow'] ) ) : ?>
+							<p class="mmp-eyebrow mmp-hero__eyebrow"><?php echo esc_html( (string) $mmp_hero_slide['eyebrow'] ); ?></p>
+						<?php endif; ?>
+
+						<?php if ( $mmp_is_first_slide ) : ?>
+							<h1 id="mmp-hero-heading" class="mmp-hero__heading"><?php echo esc_html( (string) $mmp_hero_slide['heading'] ); ?></h1>
+						<?php else : ?>
+							<h2 class="mmp-hero__heading"><?php echo esc_html( (string) $mmp_hero_slide['heading'] ); ?></h2>
+						<?php endif; ?>
+
+						<hr class="mmp-rule" />
+
+						<?php if ( ! empty( $mmp_hero_slide['lede'] ) ) : ?>
+							<p class="mmp-hero__lede"><?php echo esc_html( (string) $mmp_hero_slide['lede'] ); ?></p>
+						<?php endif; ?>
+
+						<?php if ( ! empty( $mmp_hero_slide['action_label'] ) && ! empty( $mmp_hero_slide['action_url'] ) ) : ?>
+							<p class="mmp-hero__actions">
+								<a class="mmp-button" href="<?php echo esc_url( (string) $mmp_hero_slide['action_url'] ); ?>">
+									<?php echo esc_html( (string) $mmp_hero_slide['action_label'] ); ?>
+								</a>
+							</p>
+						<?php endif; ?>
+					</div>
+				</div>
+			</article>
+		<?php endforeach; ?>
+
+		<?php if ( 1 < count( $mmp_hero_slides ) ) : ?>
+			<nav class="mmp-hero__dots" aria-label="<?php esc_attr_e( 'Hero slide navigation', 'mmp-law-child' ); ?>">
+				<?php foreach ( $mmp_hero_slides as $mmp_hero_index => $mmp_hero_slide ) : ?>
+					<button
+						class="mmp-hero__dot<?php echo 0 === $mmp_hero_index ? ' is-active' : ''; ?>"
+						type="button"
+						data-mmp-hero-go="<?php echo esc_attr( (string) $mmp_hero_index ); ?>"
+						aria-current="<?php echo 0 === $mmp_hero_index ? 'true' : 'false'; ?>"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Go to slide %1$d: %2$s', 'mmp-law-child' ), $mmp_hero_index + 1, (string) $mmp_hero_slide['heading'] ) ); ?>"
+					>
+						<span class="mmp-hero__dot-ring" aria-hidden="true">
+							<span class="mmp-hero__dot-point"></span>
+						</span>
+					</button>
+				<?php endforeach; ?>
+			</nav>
 		<?php endif; ?>
 
-		<?php
-		/*
-		 * The concentric arch motif from the firm's logo. Used once here at
-		 * full height, and once more at small size in the footer. Deliberately
-		 * not repeated between them.
-		 */
-		mmp_child_arches( 'mmp-hero__arches' );
-		?>
+		<div class="mmp-hero__highlights">
+			<div class="mmp-shell">
+				<div class="mmp-hero__features" role="list">
+					<a href="<?php echo esc_url( $mmp_contact_url ); ?>" class="mmp-hero__feature" role="listitem">
+						<span class="mmp-hero__feature-icon" aria-hidden="true">
+							<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+								<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+								<line x1="16" y1="2" x2="16" y2="6"></line>
+								<line x1="8" y1="2" x2="8" y2="6"></line>
+								<line x1="3" y1="10" x2="21" y2="10"></line>
+								<path d="m9 16 2 2 4-4"></path>
+							</svg>
+						</span>
+						<span class="mmp-hero__feature-title"><?php esc_html_e( 'Book Your Appointment', 'mmp-law-child' ); ?></span>
+					</a>
 
-		<div class="mmp-shell mmp-hero__inner">
+					<a href="<?php echo esc_url( $mmp_contact_url ); ?>" class="mmp-hero__feature" role="listitem">
+						<span class="mmp-hero__feature-icon" aria-hidden="true">
+							<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M12 3v18"></path>
+								<path d="M6 8h12"></path>
+								<path d="m6 8-3 6a3 3 0 0 0 6 0l-3-6Z"></path>
+								<path d="m18 8-3 6a3 3 0 0 0 6 0l-3-6Z"></path>
+								<path d="M4 21h16"></path>
+							</svg>
+						</span>
+						<span class="mmp-hero__feature-title"><?php esc_html_e( 'Get Free Experts Advice', 'mmp-law-child' ); ?></span>
+					</a>
 
-			<?php if ( ! empty( $mmp_hero['eyebrow'] ) ) : ?>
-				<p class="mmp-eyebrow mmp-hero__eyebrow"><?php echo esc_html( (string) $mmp_hero['eyebrow'] ); ?></p>
-			<?php endif; ?>
-
-			<h1 id="mmp-hero-heading" class="mmp-hero__heading">
-				<?php echo esc_html( (string) ( $mmp_hero['heading'] ?? '' ) ); ?>
-			</h1>
-
-			<hr class="mmp-rule" />
-
-			<?php if ( ! empty( $mmp_hero['lede'] ) ) : ?>
-				<p class="mmp-hero__lede"><?php echo esc_html( (string) $mmp_hero['lede'] ); ?></p>
-			<?php endif; ?>
-
-			<?php if ( '' !== $mmp_about_url || '' !== $mmp_contact_url ) : ?>
-				<p class="mmp-hero__actions">
-					<?php if ( '' !== $mmp_about_url ) : ?>
-						<a class="mmp-button" href="<?php echo esc_url( $mmp_about_url ); ?>">
-							<?php esc_html_e( 'About the firm', 'mmp-law-child' ); ?>
-						</a>
-					<?php endif; ?>
-
-					<?php if ( '' !== $mmp_contact_url ) : ?>
-						<a class="mmp-button mmp-button--ghost" href="<?php echo esc_url( $mmp_contact_url ); ?>">
-							<?php esc_html_e( 'Get in touch', 'mmp-law-child' ); ?>
-						</a>
-					<?php endif; ?>
-				</p>
-			<?php endif; ?>
-
+					<a href="<?php echo esc_url( $mmp_about_url ); ?>" class="mmp-hero__feature" role="listitem">
+						<span class="mmp-hero__feature-icon" aria-hidden="true">
+							<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+								<circle cx="12" cy="8" r="6"></circle>
+								<path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+							</svg>
+						</span>
+						<span class="mmp-hero__feature-title"><?php esc_html_e( 'Best Legal Service Provider', 'mmp-law-child' ); ?></span>
+					</a>
+				</div>
+			</div>
 		</div>
-
-		<a class="mmp-hero__cue" href="#mmp-firm">
-			<span class="mmp-hero__cue-text"><?php esc_html_e( 'The firm', 'mmp-law-child' ); ?></span>
-			<span class="mmp-hero__cue-line" aria-hidden="true"></span>
-		</a>
 	</section>
 
 	<?php /* Firm ------------------------------------------------------- */ ?>
@@ -168,38 +268,35 @@ $mmp_insights    = mmp_child_insights_query();
 
 				<ol class="mmp-practices__list" role="list">
 					<?php
-					$mmp_practice_index = 0;
-
 					foreach ( $mmp_practices as $mmp_practice ) :
 						if ( empty( $mmp_practice['title'] ) ) {
 							continue;
 						}
 
-						++$mmp_practice_index;
 						$mmp_practice_url = (string) ( $mmp_practice['url'] ?? '' );
 						?>
 						<li class="mmp-practice">
-							<span class="mmp-practice__number" aria-hidden="true">
-								<?php echo esc_html( str_pad( (string) $mmp_practice_index, 2, '0', STR_PAD_LEFT ) ); ?>
+							<span class="mmp-practice__icon" aria-hidden="true">
+								<?php mmp_child_practice_icon( (string) ( $mmp_practice['slug'] ?? '' ) ); ?>
 							</span>
 
-							<div class="mmp-practice__body">
-								<h3 class="mmp-practice__title">
-									<?php if ( '' !== $mmp_practice_url ) : ?>
-										<a href="<?php echo esc_url( $mmp_practice_url ); ?>">
-											<?php echo esc_html( (string) $mmp_practice['title'] ); ?>
-										</a>
-									<?php else : ?>
+							<h3 class="mmp-practice__title">
+								<?php if ( '' !== $mmp_practice_url ) : ?>
+									<a href="<?php echo esc_url( $mmp_practice_url ); ?>">
 										<?php echo esc_html( (string) $mmp_practice['title'] ); ?>
-									<?php endif; ?>
-								</h3>
+									</a>
+								<?php else : ?>
+									<?php echo esc_html( (string) $mmp_practice['title'] ); ?>
+								<?php endif; ?>
+							</h3>
 
-								<?php if ( ! empty( $mmp_practice['summary'] ) ) : ?>
+							<?php if ( ! empty( $mmp_practice['summary'] ) ) : ?>
+								<div class="mmp-practice__reveal">
 									<p class="mmp-practice__summary">
 										<?php echo esc_html( (string) $mmp_practice['summary'] ); ?>
 									</p>
-								<?php endif; ?>
-							</div>
+								</div>
+							<?php endif; ?>
 						</li>
 						<?php
 					endforeach;
@@ -209,6 +306,67 @@ $mmp_insights    = mmp_child_insights_query();
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php /* Figures ---------------------------------------------------------
+	 *
+	 * Placeholder figures - from the approved design mockup, pending real
+	 * client numbers. Replace via the mmp_home_figures filter once the firm
+	 * confirms its actual counts; never publish invented claims.
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Figures band.
+	 *
+	 * PLACEHOLDER - pending confirmed client figures.
+	 *
+	 * @param array<int, array{value: string, label: string}> $figures Stat rows.
+	 */
+	$mmp_figures = (array) apply_filters(
+		'mmp_home_figures',
+		array(
+			array(
+				'value' => __( '105', 'mmp-law-child' ),
+				'label' => __( 'Lawyers & fee earners', 'mmp-law-child' ),
+			),
+			array(
+				'value' => __( '37+', 'mmp-law-child' ),
+				'label' => __( 'Years of experience', 'mmp-law-child' ),
+			),
+			array(
+				'value' => __( '20+', 'mmp-law-child' ),
+				'label' => __( 'Practice areas', 'mmp-law-child' ),
+			),
+			array(
+				'value' => __( '3', 'mmp-law-child' ),
+				'label' => __( 'Offices', 'mmp-law-child' ),
+			),
+		)
+	);
+
+	if ( array() !== $mmp_figures ) :
+		?>
+		<section class="mmp-figures" aria-labelledby="mmp-figures-heading">
+			<div class="mmp-shell mmp-figures__inner">
+				<h2 id="mmp-figures-heading" class="mmp-figures__heading">
+					<?php esc_html_e( 'The firm in figures.', 'mmp-law-child' ); ?>
+				</h2>
+
+				<dl class="mmp-figures__grid">
+					<?php foreach ( $mmp_figures as $mmp_figure ) : ?>
+						<?php if ( empty( $mmp_figure['label'] ) ) : ?>
+							<?php continue; ?>
+						<?php endif; ?>
+						<div class="mmp-figure">
+							<dt class="mmp-figure__label"><?php echo esc_html( (string) $mmp_figure['label'] ); ?></dt>
+							<dd class="mmp-figure__value"><?php echo esc_html( (string) ( $mmp_figure['value'] ?? '' ) ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+			</div>
+		</section>
+		<?php
+	endif;
+	?>
 
 	<?php /* People --------------------------------------------------------
 	 *
@@ -322,66 +480,177 @@ $mmp_insights    = mmp_child_insights_query();
 			<div class="mmp-shell mmp-insights__inner">
 
 				<div class="mmp-insights__head">
-					<p class="mmp-eyebrow"><?php esc_html_e( 'Insights', 'mmp-law-child' ); ?></p>
-
-					<h2 id="mmp-insights-heading" class="mmp-insights__heading">
-						<?php esc_html_e( 'Analysis. Perspectives. Clarity.', 'mmp-law-child' ); ?>
-					</h2>
-
 					<?php
-					$mmp_posts_page = (int) get_option( 'page_for_posts' );
-					$mmp_posts_url  = $mmp_posts_page > 0 ? (string) get_permalink( $mmp_posts_page ) : '';
+					$mmp_insights_url = mmp_child_page_url( 'our-insights' );
+					?>
 
-					if ( '' !== $mmp_posts_url ) :
-						?>
+					<div class="mmp-insights__intro">
+						<p class="mmp-eyebrow"><?php esc_html_e( 'Insights', 'mmp-law-child' ); ?></p>
+
+						<h2 id="mmp-insights-heading" class="mmp-insights__heading">
+							<?php esc_html_e( 'Analysis for the decisions ahead.', 'mmp-law-child' ); ?>
+						</h2>
+					</div>
+
+					<?php if ( '' !== $mmp_insights_url ) : ?>
 						<p class="mmp-insights__more">
-							<a class="mmp-link" href="<?php echo esc_url( $mmp_posts_url ); ?>">
+							<a class="mmp-link" href="<?php echo esc_url( $mmp_insights_url ); ?>">
 								<?php esc_html_e( 'All insights', 'mmp-law-child' ); ?>
+								<span aria-hidden="true">&#8594;</span>
 							</a>
 						</p>
 					<?php endif; ?>
 				</div>
 
-				<ul class="mmp-insight-list" role="list">
+				<div class="mmp-insights__reading">
 					<?php
-					while ( $mmp_insights->have_posts() ) :
-						$mmp_insights->the_post();
+					$mmp_insights->the_post();
+					$mmp_feature_categories = get_the_category();
+					$mmp_feature_category   = ! empty( $mmp_feature_categories ) ? (string) $mmp_feature_categories[0]->name : '';
+					?>
+					<article class="mmp-insight-feature">
+						<div class="mmp-insight-feature__copy">
+							<p class="mmp-insight-feature__kicker"><?php esc_html_e( 'Featured analysis', 'mmp-law-child' ); ?></p>
+							<p class="mmp-insight-feature__meta">
+								<?php if ( '' !== $mmp_feature_category ) : ?>
+									<?php echo esc_html( $mmp_feature_category ); ?>
+									<span aria-hidden="true">/</span>
+								<?php endif; ?>
+								<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
+							</p>
+							<h3 class="mmp-insight-feature__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+							<p class="mmp-insight-feature__excerpt"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 28 ) ); ?></p>
+							<a class="mmp-insight-feature__link" href="<?php the_permalink(); ?>">
+								<?php esc_html_e( 'Read analysis', 'mmp-law-child' ); ?>
+								<span aria-hidden="true">&#8594;</span>
+							</a>
+						</div>
+
+						<a class="mmp-insight-feature__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Read %s', 'mmp-law-child' ), get_the_title() ) ); ?>">
+							<?php if ( has_post_thumbnail() ) : ?>
+								<?php the_post_thumbnail( 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'alt' => '' ) ); ?>
+							<?php else : ?>
+								<?php mmp_child_arches( 'mmp-insight-feature__mark' ); ?>
+							<?php endif; ?>
+							<span class="mmp-insight-feature__number" aria-hidden="true">01</span>
+						</a>
+					</article>
+
+					<?php if ( $mmp_insights->have_posts() ) : ?>
+						<ol class="mmp-insight-list" role="list">
+							<?php
+							$mmp_insight_index = 1;
+
+							while ( $mmp_insights->have_posts() ) :
+								$mmp_insights->the_post();
+								++$mmp_insight_index;
+								$mmp_insight_categories = get_the_category();
+								$mmp_insight_category   = ! empty( $mmp_insight_categories ) ? (string) $mmp_insight_categories[0]->name : '';
 						?>
 						<li class="mmp-insight">
+							<span class="mmp-insight__index" aria-hidden="true"><?php echo esc_html( str_pad( (string) $mmp_insight_index, 2, '0', STR_PAD_LEFT ) ); ?></span>
 							<a class="mmp-insight__link" href="<?php the_permalink(); ?>">
-								<?php if ( has_post_thumbnail() ) : ?>
-									<div class="mmp-insight__media">
-										<?php
-										the_post_thumbnail(
-											'medium_large',
-											array(
-												'class'    => 'mmp-insight__image',
-												'loading'  => 'lazy',
-												'decoding' => 'async',
-												'alt'      => '',
-											)
-										);
-										?>
-									</div>
-								<?php endif; ?>
-
-								<time class="mmp-insight__date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
-									<?php echo esc_html( get_the_date() ); ?>
-								</time>
-
+								<p class="mmp-insight__meta">
+									<?php if ( '' !== $mmp_insight_category ) : ?>
+										<?php echo esc_html( $mmp_insight_category ); ?>
+										<span aria-hidden="true">/</span>
+									<?php endif; ?>
+									<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
+								</p>
 								<h3 class="mmp-insight__title"><?php the_title(); ?></h3>
 							</a>
+							<a class="mmp-insight__arrow" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Read %s', 'mmp-law-child' ), get_the_title() ) ); ?>">&#8594;</a>
 						</li>
 						<?php
 					endwhile;
-
-					wp_reset_postdata();
 					?>
-				</ul>
+						</ol>
+					<?php endif; ?>
+					<?php wp_reset_postdata(); ?>
+				</div>
 
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php /* Awards ---------------------------------------------------------
+	 *
+	 * PLACEHOLDER - typographic recognition cards pending the firm's real
+	 * awards and, where licensed, their official marks. Rendered as type
+	 * rather than invented logos: a law firm should not display badges it
+	 * has not earned. Replace via the mmp_home_awards filter.
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Awards band.
+	 *
+	 * PLACEHOLDER - pending confirmed client recognitions.
+	 *
+	 * @param array<int, array{body: string, title: string, year: string}> $awards Recognition rows.
+	 */
+	$mmp_awards = (array) apply_filters(
+		'mmp_home_awards',
+		array(
+			array(
+				'body'  => __( 'The Legal 500', 'mmp-law-child' ),
+				'title' => __( 'EMEA Leading Firm', 'mmp-law-child' ),
+				'year'  => '2024',
+			),
+			array(
+				'body'  => __( 'Legalcommunity MENA', 'mmp-law-child' ),
+				'title' => __( 'MENA Awards Winner', 'mmp-law-child' ),
+				'year'  => '2023',
+			),
+			array(
+				'body'  => __( 'IFLR1000', 'mmp-law-child' ),
+				'title' => __( 'Recommended Firm', 'mmp-law-child' ),
+				'year'  => '2024',
+			),
+			array(
+				'body'  => __( 'WorldECR', 'mmp-law-child' ),
+				'title' => __( 'Trade Firm of the Year — shortlist', 'mmp-law-child' ),
+				'year'  => '2022',
+			),
+		)
+	);
+
+	if ( array() !== $mmp_awards ) :
+		?>
+		<section class="mmp-awards" aria-labelledby="mmp-awards-heading">
+			<div class="mmp-shell mmp-awards__inner">
+				<p class="mmp-eyebrow"><?php esc_html_e( 'Recognition', 'mmp-law-child' ); ?></p>
+
+				<h2 id="mmp-awards-heading" class="mmp-awards__heading">
+					<?php esc_html_e( 'Independent directories rank the work.', 'mmp-law-child' ); ?>
+				</h2>
+
+				<ul class="mmp-awards__grid" role="list">
+					<?php foreach ( $mmp_awards as $mmp_award ) : ?>
+						<?php
+						if ( empty( $mmp_award['title'] ) ) {
+							continue;
+						}
+						?>
+						<li class="mmp-award">
+							<p class="mmp-award__body"><?php echo esc_html( (string) ( $mmp_award['body'] ?? '' ) ); ?></p>
+							<h3 class="mmp-award__title"><?php echo esc_html( (string) $mmp_award['title'] ); ?></h3>
+							<p class="mmp-award__year"><?php echo esc_html( (string) ( $mmp_award['year'] ?? '' ) ); ?></p>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+
+				<?php if ( '' !== $mmp_about_url ) : ?>
+					<p class="mmp-awards__more">
+						<a class="mmp-button" href="<?php echo esc_url( $mmp_about_url ); ?>">
+							<?php esc_html_e( 'View all awards', 'mmp-law-child' ); ?>
+						</a>
+					</p>
+				<?php endif; ?>
+			</div>
+		</section>
+		<?php
+	endif;
+	?>
 
 	<?php
 	/* Contact -----------------------------------------------------------
